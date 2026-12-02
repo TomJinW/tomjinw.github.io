@@ -1,0 +1,921 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>宝可梦存档版本转换</title>
+<style>
+:root {
+  --bg: #f6f5f1; --panel: #ffffff; --ink: #1f2328; --muted: #656d76; --line: #d8d6cf;
+  --accent: #b8860b; --accent-ink: #ffffff; --ok: #1a7f37; --bad: #cf222e; --warn: #9a6700; --chip: #efece4;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #16181c; --panel: #1f2228; --ink: #e6e6e6; --muted: #9aa1aa; --line: #343841;
+    --accent: #d9a62e; --accent-ink: #16181c; --ok: #4ac26b; --bad: #ff7b72; --warn: #d29922; --chip: #2a2e36; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 15px/1.6 -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", sans-serif; }
+main { max-width: 880px; margin: 0 auto; padding: 24px 16px 64px; }
+h1 { font-size: 22px; margin: 0 0 4px; }
+.sub { color: var(--muted); margin: 0 0 20px; }
+section { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin: 0 0 16px; }
+h2 { font-size: 16px; margin: 0 0 10px; }
+.drop { border: 2px dashed var(--line); border-radius: 10px; padding: 24px; text-align: center; color: var(--muted); cursor: pointer; }
+.drop.over { border-color: var(--accent); color: var(--ink); }
+.ok { color: var(--ok); } .bad { color: var(--bad); } .warn { color: var(--warn); }
+.row { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin: 6px 0; }
+label { cursor: pointer; }
+select, input[type=text] { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; }
+input[type=text] { width: 10em; }
+input.invalid { border-color: var(--bad); }
+button { font: inherit; border: 1px solid var(--line); background: var(--chip); color: var(--ink); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); padding: 8px 18px; font-weight: 600; }
+.hint { color: var(--muted); font-size: 13px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+th { color: var(--muted); font-weight: 500; }
+.scroll { overflow-x: auto; }
+details summary { cursor: pointer; color: var(--muted); margin: 8px 0; }
+.chip { display: inline-block; background: var(--chip); border-radius: 4px; padding: 0 6px; font-size: 13px; }
+.hidden { display: none; }
+.ed { display: inline-flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+@media (max-width: 600px) {
+  #otTable thead { display: none; }
+  #otTable tr { display: block; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  #otTable td { display: block; border: 0; padding: 2px 0; }
+}
+</style>
+</head>
+<body>
+<main>
+<h1>宝可梦存档版本转换</h1>
+<p class="sub">在日版和美版《宝可梦 红/绿/蓝/黄》（含美版汉化）之间，以及日版、美版和韩版《宝可梦 金/银》（含各自的汉化版）之间转换存档。暂不支持《宝可梦 水晶》的存档。宝可梦、道具、进度等原样保留，名字按下面的设置重写。全部在浏览器本地处理，不上传任何文件。</p>
+<p class="sub warn">注意：新日版汉化金/银暂未发布。</p>
+
+<section>
+  <h2>1. 选择存档</h2>
+  <div class="drop" id="drop">点击选择或拖入 .sav 文件（红绿蓝黄或金银，32 KB 或 64 KB，带时钟数据或 3DS VC 的存档也可以；不支持水晶）<input type="file" id="file" accept=".sav,.srm,.sa1,.dat" hidden></div>
+  <div id="status" style="margin-top:10px"></div>
+  <div class="row hidden" id="variantRow"><span>这是：</span><span id="variantOpts"></span></div>
+  <p class="hint hidden" id="variantHint"></p>
+</section>
+
+<div id="editor" class="hidden">
+<section>
+  <h2>2. 转换成</h2>
+  <div class="row">
+    <label><input type="radio" name="target" value="JP"> 日版<span id="jpChsNote">（含日版汉化）</span></label>
+    <label><input type="radio" name="target" value="EN"> 美版（含美版汉化）</label>
+    <label><input type="radio" name="target" value="KR"> 韩版（含韩版汉化）</label>
+  </div>
+  <div class="row"><span>目标游戏：</span><span id="defOpts"></span></div>
+  <p class="hint">选汉化版时，名字可以写入该汉化版才能显示的汉字，默认名也用汉化版的。</p>
+  <div class="hidden" id="g1Warp">
+    <div class="row"><label><input type="checkbox" id="g1WarpBox" checked> 继续游戏时传送到真新镇（推荐）</label></div>
+    <p class="hint">红绿蓝黄的存档里保存了当前地图在原游戏 ROM 里的地址，日版、美版和各汉化版的地址都不同，直接继续游戏会死机。勾选后，继续游戏时游戏会自己从名人堂传送到真新镇，重新读取地图。<span class="warn" id="g1WarpHof"></span></p>
+    <div class="hint" id="g1NoWarp">不勾选时，建议转换前用下面任一方法存档，如果一种方法死机就换另一种：
+      <ol style="margin:4px 0 0; padding-left:1.5em">
+        <li>在宝可梦中心门口的垫子处存档，转换完进入游戏后立刻按下键出门。</li>
+        <li>在城镇外的宝可梦中心门口存档，转换完进入游戏后立刻使用飞天。</li>
+      </ol></div>
+  </div>
+  <p class="hint" id="boxNote"></p>
+  <p class="hint" id="mailNote"></p>
+</section>
+
+<section>
+  <h2>3. 宝可梦昵称</h2>
+  <div class="row" id="nickModes"></div>
+  <p class="hint" id="nickHint"></p>
+  <details><summary>查看全部宝可梦（<span id="monCount">0</span> 只）</summary>
+    <div class="scroll"><table id="monTable"><thead><tr><th>位置</th><th>种类</th><th>原昵称</th><th>新昵称</th><th>新位置</th></tr></thead><tbody></tbody></table></div>
+  </details>
+</section>
+
+<section>
+  <h2>4. 玩家和劲敌</h2>
+  <div class="row"><span>玩家：<span class="chip" id="oldPlayer"></span></span><span>ID：<span class="chip" id="playerID"></span></span></div>
+  <div id="playerEd"></div>
+  <div class="row" style="margin-top:10px"><span>劲敌：<span class="chip" id="oldRival"></span></span></div>
+  <div id="rivalEd"></div>
+  <div class="hidden" id="g1RivalRow">
+    <div class="row" style="margin-top:10px"><span>劲敌的起始宝可梦：</span><select id="g1RivalStarter"></select><span class="chip" id="g1RivalCur"></span></div>
+    <p class="hint">决定之后和劲敌对战时的队伍。红绿蓝存的是劲敌起始宝可梦的种类，黄存的是伊布的进化（1 雷伊布、2 火伊布、3 水伊布），两边互换存档时这个值不对，和劲敌对战会死机或队伍不对。存档和目标游戏不是同一类时，请改成目标游戏的值。</p>
+  </div>
+</section>
+
+<section>
+  <h2>5. 初训家</h2>
+  <p class="hint">按初训家 ID 和原名字分组。"自动"会逐字转换编码，转换不了的（如日文假名转美版、韩版）会改为 ???。</p>
+  <div class="scroll"><table id="otTable"><thead><tr><th>ID</th><th>原名字</th><th>宝可梦</th><th>改为</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section>
+  <h2>6. 其他名字</h2>
+  <div class="row" id="boxNameRow">
+    <span>盒子名：</span>
+    <label><input type="radio" name="boxes" value="auto" checked> 自动转换（转换不了的恢复默认）</label>
+    <label><input type="radio" name="boxes" value="default"> 全部恢复默认</label>
+  </div>
+  <p class="hint" id="otherHint">妈妈、红、绿、鲤鱼王纪录保持者、对战记录和神秘礼物交换对象的名字自动转换，转换不了的改为目标游戏的默认名或 ???。</p>
+  <p class="hint">默认名取自该版本新开游戏时写入的名字<span id="defList"></span>。</p>
+</section>
+
+<section>
+  <div class="row"><button class="primary" id="convert">转换并下载</button><span id="convertMsg"></span></div>
+</section>
+</div>
+</main>
+
+<script src="data.js"></script>
+<script>
+'use strict';
+// D is the data of the loaded save's generation: SAVDATA (Gold/Silver) or SAVDATA.g1 (Red/Green/Blue/Yellow)
+let D = SAVDATA, GEN = 2;
+const C = SAVDATA.constants, TERM = 0x50, EGG = 0xfd;
+const LAYOUTS = ['JP', 'EN', 'KR'], LAYOUTS1 = ['JP', 'EN'];
+const VNAME = { JP: '日版', EN: '美版', KR: '韩版', JPCHS: '日版汉化', ENCHS: '美版汉化', KRCHS: '韩版汉化' };
+const variants = V => [V, V + 'CHS'].filter(v => D.names[v]); // a version and its CHS build, where one exists
+const monLabel = sp => (GEN === 1 ? D.labels.ENCHS : D.labels.KRCHS)[sp] || '?';
+const $ = id => document.getElementById(id);
+const base = V => V.slice(0, 2);
+const hex = x => x.toString(16).padStart(2, '0');
+let buf = null, fileName = '', SV = null, SVAR = null, G = null; // source layout, source variant, source game block
+let mons = [], otGroups = [], playerEd, rivalEd;
+
+// ---------- text ----------
+const FULLWIDTH = { '?': '？', '!': '！', '-': '－', ',': '，', '.': '．', '(': '（', ')': '）', '/': '／', ':': '：', "'": '’', '&': '＆', ' ': '　' };
+const HALFWIDTH = Object.fromEntries(Object.entries(FULLWIDTH).map(([a, b]) => [b, a]));
+let CM, DEC, ENC;
+function setGen(g) {
+  GEN = g; D = g === 1 ? SAVDATA.g1 : SAVDATA; CM = D.charmaps;
+  DEC = { JP: CM.JP.dec, JPCHS: CM.JP.dec, EN: CM.EN.dec, ENCHS: { ...CM.EN.dec, ...CM.ENCHS.dec } };
+  // a target takes its own text and the Chinese characters of its CHS build (their codes do not clash)
+  ENC = { JP: CM.JP.enc, JPCHS: CM.JP.enc, EN: CM.EN.enc, ENCHS: { ...CM.ENCHS.enc, ...CM.EN.enc } };
+  if (CM.KR) { DEC.KR = CM.KR.dec; DEC.KRCHS = { ...CM.KR.dec, ...CM.KRCHS.dec }; ENC.KR = CM.KR.enc; ENC.KRCHS = { ...CM.KRCHS.enc, ...CM.KR.enc }; }
+}
+setGen(2);
+function decodeChars(bytes, V) {
+  // -> array of chars, or null if a byte is unknown
+  const dec = DEC[V], out = [];
+  for (let i = 0; i < bytes.length; i++) {
+    const b = bytes[i];
+    if (b === TERM || b === 0) break; // some editors end names with $00
+    if (V === 'JPCHS' && b === 0x78 && i + 2 < bytes.length) { // ぉ: species name token
+      const sp = ((bytes[i + 1] & 15) << 4) | (bytes[i + 2] & 15);
+      out.push(...(D.labels.JPCHS[sp] || '?')); i += 4; continue;
+    }
+    if (V === 'JPCHS' && b === 0x77) { // ぇ: Japanese name token
+      const rest = bytes.slice(i + 1);
+      const t = D.jpTokens.find(([jp]) => jp.every((x, k) => rest[k] === x));
+      if (t) { out.push(...t[1]); i += t[0].length; continue; }
+    }
+    const twoByte = V === 'ENCHS' ? b < TERM : (V === 'KR' || V === 'KRCHS') && b >= 1 && b <= 0x0b;
+    if (twoByte && i + 1 < bytes.length && (hex(b) + hex(bytes[i + 1])) in dec) { out.push(dec[hex(b) + hex(bytes[i + 1])]); i++; continue; }
+    if (!(hex(b) in dec)) return null;
+    out.push(dec[hex(b)]);
+  }
+  return out;
+}
+function encodeStr(chars, T) {
+  const enc = ENC[T], out = [];
+  for (const ch of chars) {
+    const e = enc[ch] || enc[FULLWIDTH[ch]] || enc[HALFWIDTH[ch]];
+    if (!e) return null;
+    out.push(...e);
+  }
+  return out;
+}
+const nameBytes = (b, off, len) => { const r = []; for (let i = 0; i < len; i++) { if (b[off + i] === TERM || b[off + i] === 0) break; r.push(b[off + i]); } return r; };
+function show(bytes, V) {
+  const c = decodeChars(bytes, V);
+  if (c) return c.join('') || '（空）';
+  return bytes.map(hex).join(' ');
+}
+// a name in another version's encoding; null if it cannot be represented in max bytes
+function convertName(bytes, from, to, max) {
+  if (from === to || to === from + 'CHS') return bytes.length <= max ? bytes : null;
+  if (from === 'JPCHS' && to === 'JP') bytes = jpUntoken(bytes); // CHS name tokens -> the Japanese text
+  const c = decodeChars(bytes, from);
+  if (!c) return null;
+  const e = encodeStr(c, to);
+  return e && e.length <= max ? e : null;
+}
+// Japanese CHS: ぇ + Japanese name -> the name; ぉ species token -> the Japanese species name
+function jpUntoken(bytes) {
+  const out = [];
+  for (let i = 0; i < bytes.length; i++) {
+    if (bytes[i] === 0x78 && i + 2 < bytes.length) { out.push(...D.names.JP[((bytes[i + 1] & 15) << 4) | (bytes[i + 2] & 15)]); i += 4; continue; }
+    if (bytes[i] === 0x77) continue;
+    out.push(bytes[i]);
+  }
+  return out;
+}
+function writeName(b, off, bytes, len) { for (let i = 0; i < len; i++) b[off + i] = i < bytes.length ? bytes[i] : TERM; }
+const qmarks = V => encodeStr([...'???'], V);
+
+// ---------- save layout ----------
+const rd16le = (b, o) => b[o] | (b[o + 1] << 8);
+const sum16 = (b, o, n) => { let s = 0; for (let i = 0; i < n; i++) s = (s + b[o + i]) & 0xffff; return s; };
+function readGame(b, V, backup) {
+  const L = D[V], g = new Uint8Array(L.gameLen);
+  if (!backup) g.set(b.subarray(L.gameData, L.gameData + L.gameLen));
+  else for (const [k, [off, n]] of Object.entries(L.parts)) g.set(b.subarray(L.backup[k], L.backup[k] + n), off);
+  return g;
+}
+// Gen 1: one save with an 8-bit checksum; also ask for a sane party so a 1-in-256 match is not taken
+function check1(b, V) {
+  const L = D[V], P = L.party, po = L.partyData, n = b[po + P.count];
+  return cpl8(b, L.gameData, L.gameEnd - L.gameData) === b[L.checksum] && n <= 6 && b[po + P.species + n] === 0xff &&
+    b.subarray(L.playerName, L.playerName + L.nameLen + 1).includes(TERM);
+}
+function check(b, V) {
+  const L = D[V];
+  const main = b[L.checkValue1] === C.SAVE_CHECK_VALUE_1 && b[L.checkValue2] === C.SAVE_CHECK_VALUE_2 &&
+    sum16(b, L.gameData, L.gameLen) === rd16le(b, L.checksum);
+  let back = b[L.backupCheckValue1] === C.SAVE_CHECK_VALUE_1 && b[L.backupCheckValue2] === C.SAVE_CHECK_VALUE_2;
+  if (back) { const g = readGame(b, V, true); back = sum16(g, 0, g.length) === rd16le(b, L.backupChecksum); }
+  return { main, back };
+}
+const gOff = (V, name) => D[V].game[name] ? D[V].game[name][0] : null;
+const nameField = V => D[V].nameLen + 1;
+const mailLen = V => 2 * D[V].mailLine + 1 + D[V].nameLen + 4;
+const hofMon = V => 6 + D[V].nameLen, hofTeam = V => 1 + 6 * hofMon(V) + 1;
+const linkRec = V => 2 + D[V].nameLen + 6;
+// boxes must be repacked one by one when the box format differs (Japanese: 9 x 30, others: 14 x 20)
+const repack = (S, T) => S !== T && (S === 'JP' || T === 'JP');
+
+// ---------- collecting the source's Pokémon ----------
+// Gen 1 wRivalStarter: Red/Green/Blue keep the rival's starter species, Yellow the Eevee evolution (1-3)
+const G1_RIVAL_STARTERS = [
+  [0xb0, '红绿蓝：小火龙'], [0xb1, '红绿蓝：杰尼龟'], [0x99, '红绿蓝：妙蛙种子'],
+  [1, '黄：雷伊布（1）'], [2, '黄：火伊布（2）'], [3, '黄：水伊布（3）'],
+];
+const g1RivalName = v => (G1_RIVAL_STARTERS.find(([x]) => x === v) || [0, `未知（$${hex(v)}，还没选起始宝可梦时为 0）`])[1];
+function drawRivalStarter() {
+  const cur = G[gOff(SV, 'wRivalStarter')], sel = $('g1RivalStarter');
+  sel.textContent = '';
+  for (const [v, t] of [[-1, '不修改'], ...G1_RIVAL_STARTERS]) {
+    const o = document.createElement('option'); o.value = v; o.textContent = t; sel.appendChild(o);
+  }
+  sel.value = -1;
+  $('g1RivalCur').textContent = '存档里现在是 ' + g1RivalName(cur);
+}
+// Gen 1: party block, current box (sCurBoxData), the other boxes from banks 2-3; day care in the game block
+const G1_BOX_STRUCT = 33, G1_PARTY_STRUCT = 44, G1_OTID = 12, G1_BOXES_USED = 0x80; // BIT_HAS_CHANGED_BOXES
+function collect1() {
+  mons = [];
+  const L = D[SV], g = G, B = L.box, P = L.party, NF = nameField(SV), po = L.partyData;
+  const add = m => { if (D.valid.includes(m.species)) mons.push(m); };
+  const pc = buf[po + P.count];
+  if (pc <= 6) for (let i = 0; i < pc; i++) {
+    const st = po + P.mons + i * G1_PARTY_STRUCT;
+    add({ where: `队伍 ${i + 1}`, kind: 'party', i, egg: false, species: buf[st], id: (buf[st + G1_OTID] << 8) | buf[st + G1_OTID + 1],
+      nick: nameBytes(buf, po + P.nicks + i * NF, NF), ot: nameBytes(buf, po + P.ots + i * NF, NF) });
+  }
+  // until the player first changes boxes, the box banks are never initialised: only the current box counts
+  const cb = g[gOff(SV, 'wCurrentBoxNum')], cur = cb & 0x7f, used = cb & G1_BOXES_USED;
+  for (let bx = 0; bx < L.numBoxes; bx++) {
+    if (bx !== cur && !used) continue;
+    const o = bx === cur ? L.curBox : L.boxes[bx];
+    const n = buf[o + B.count];
+    if (n > B.per) continue;
+    for (let i = 0; i < n; i++) {
+      const st = o + B.mons + i * G1_BOX_STRUCT;
+      add({ where: `盒子 ${bx + 1} - ${i + 1}`, kind: 'box', box: bx, i, egg: false, species: buf[o + B.species + i],
+        struct: buf.slice(st, st + G1_BOX_STRUCT), id: (buf[st + G1_OTID] << 8) | buf[st + G1_OTID + 1],
+        nick: nameBytes(buf, o + B.nicks + i * NF, NF), ot: nameBytes(buf, o + B.ots + i * NF, NF) });
+    }
+  }
+  if (g[gOff(SV, 'wDayCareInUse')]) {
+    const s = gOff(SV, 'wDayCareMon');
+    add({ where: '培育屋', kind: 'game', nickLabel: 'wDayCareMonName', otLabel: 'wDayCareMonOT', egg: false, species: g[s],
+      id: (g[s + G1_OTID] << 8) | g[s + G1_OTID + 1], nick: nameBytes(g, gOff(SV, 'wDayCareMonName'), NF), ot: nameBytes(g, gOff(SV, 'wDayCareMonOT'), NF) });
+  }
+}
+function collect() {
+  if (GEN === 1) return collect1();
+  mons = [];
+  const L = D[SV], g = G, B = L.box, NF = nameField(SV);
+  const add = (m) => { if (m.species >= 1 && m.species <= 251) mons.push(m); };
+  const pc = g[gOff(SV, 'wPartyCount')];
+  if (pc <= 6) for (let i = 0; i < pc; i++) {
+    const st = gOff(SV, 'wPartyMons') + i * 48;
+    add({ where: `队伍 ${i + 1}`, kind: 'party', i, egg: g[gOff(SV, 'wPartySpecies') + i] === EGG, species: g[st],
+      id: (g[st + 6] << 8) | g[st + 7], nick: nameBytes(g, gOff(SV, 'wPartyMonNicknames') + i * NF, NF),
+      ot: nameBytes(g, gOff(SV, 'wPartyMonOTs') + i * NF, NF) });
+  }
+  // boxes: the current box from its working copy (bank 1), the others from their banks
+  const cur = g[gOff(SV, 'wCurBox')];
+  for (let bx = 0; bx < L.numBoxes; bx++) {
+    const o = bx === cur ? L.curBox : L.boxes[bx];
+    const n = buf[o + B.count];
+    if (n > B.per) continue;
+    for (let i = 0; i < n; i++) {
+      const st = o + B.mons + i * 32;
+      add({ where: `盒子 ${bx + 1} - ${i + 1}`, kind: 'box', box: bx, i, egg: buf[o + B.species + i] === EGG, species: buf[st],
+        struct: buf.slice(st, st + 32), id: (buf[st + 6] << 8) | buf[st + 7],
+        nick: nameBytes(buf, o + B.nicks + i * NF, NF), ot: nameBytes(buf, o + B.ots + i * NF, NF) });
+    }
+  }
+  const man = g[gOff(SV, 'wDayCareMan')], lady = g[gOff(SV, 'wDayCareLady')];
+  const dc = (flag, label, nk, ot, st, egg) => {
+    if (!flag) return;
+    const s = gOff(SV, st);
+    add({ where: label, kind: 'game', nickLabel: nk, otLabel: ot, egg, species: g[s], id: (g[s + 6] << 8) | g[s + 7],
+      nick: nameBytes(g, gOff(SV, nk), NF), ot: nameBytes(g, gOff(SV, ot), NF) });
+  };
+  dc(man & 1, '培育屋（老爷爷）', 'wBreedMon1Nickname', 'wBreedMon1OT', 'wBreedMon1Species', false);
+  dc(lady & 1, '培育屋（老奶奶）', 'wBreedMon2Nickname', 'wBreedMon2OT', 'wBreedMon2Species', false);
+  dc(man & 0x40, '培育屋（蛋）', 'wEggMonNickname', 'wEggMonOT', 'wEggMonSpecies', true);
+}
+// where each boxed Pokémon goes: the same box and slot, or repacked in order (null: no room)
+function boxPlan(T) {
+  const L = D[T], boxed = mons.filter(m => m.kind === 'box');
+  if (!repack(SV, T)) return boxed.map(m => ({ m, box: m.box, i: m.i }));
+  return boxed.map((m, k) => k < L.numBoxes * L.box.per ? { m, box: Math.floor(k / L.box.per), i: k % L.box.per } : { m, box: null });
+}
+
+// ---------- nickname modes ----------
+const MODES = {
+  JP: [['keep', '不转换'], ['JP', '原始日文'], ['JPCHS', '日版汉化']],
+  EN: [['keep', '不转换'], ['EN', '原始英文'], ['EN5', '原始英文（前 5 个字母）'], ['ENCHS', '美版汉化']],
+  KR: [['keep', '不转换'], ['KR', '原始韩文'], ['KRCHS', '韩版汉化'], ['EN', '原始英文'], ['EN5', '原始英文（前 5 个字母）']],
+};
+const MODES1 = { JP: [['keep', '不转换'], ['JP', '原始日文']], EN: [['keep', '不转换'], ['EN', '原始英文'], ['ENCHS', '美版汉化']] };
+const nickMode = () => (document.querySelector('input[name=nick]:checked') || {}).value || 'keep';
+const target = () => (document.querySelector('input[name=target]:checked') || {}).value;
+// nicknames can stay only within one encoding family: Japanese <-> Japanese, or English/Korean among themselves
+const keepAllowed = T => !repack(SV, T);
+function newNick(species, egg, mode) {
+  if (mode === 'keep') return null;
+  const src = mode === 'EN5' ? 'EN' : mode;
+  if (egg) return D.eggs[src];
+  const n = D.names[src][species];
+  return mode === 'EN5' ? n.slice(0, 5) : n;
+}
+function nickLabel(species, egg, mode) {
+  if (mode === 'keep') return '（不变）';
+  if (mode.endsWith('CHS')) return egg ? '蛋' : D.labels[mode][species];
+  return show(newNick(species, egg, mode), base(mode));
+}
+function drawModes() {
+  const T = target(), box = $('nickModes'), cur = nickMode();
+  box.textContent = '';
+  const modes = (GEN === 1 ? MODES1 : MODES)[T].filter(([v]) => v !== 'keep' || keepAllowed(T));
+  for (const [v, t] of modes) {
+    const l = document.createElement('label');
+    l.innerHTML = `<input type="radio" name="nick" value="${v}"> ${t}`;
+    box.appendChild(l);
+  }
+  const keep = modes.some(([v]) => v === cur) ? cur : T;
+  box.querySelector(`input[value=${keep}]`).checked = true;
+  box.querySelectorAll('input').forEach(r => r.onchange = () => { renderMons(); drawDefaults(); refreshEditors(); });
+  $('nickHint').textContent = (GEN === 1 ? '队伍、所有盒子、培育屋和名人堂里的宝可梦都改成所选的种类名。'
+    : '队伍、所有盒子、培育屋和名人堂里的宝可梦都改成所选的种类名，蛋改成目标版本的"蛋"。') +
+    (keepAllowed(T) ? '选"不转换"则保留原来的字节。' : GEN === 1 ? '日版和美版的文字互不相通，昵称只能改成种类名。' : '日版和美版、韩版的文字互不相通，昵称只能改成种类名。');
+  const dropMail = GEN === 2 && SV !== T && (SV === 'JP' || T === 'JP' || (SV === 'KR' && T === 'EN'));
+  $('mailNote').textContent = dropMail ? `注意：${VNAME[SV]}的信件内容无法转换成${VNAME[T]}，所有信件正文都会清空，信箱里的信件会被丢弃（宝可梦携带的信件道具保留，内容为空）。`
+    : GEN === 2 && SV === 'EN' && T === 'KR' ? '信件正文会转换成韩版格式保留。' : '';
+  const plan = boxPlan(T), lost = plan.filter(p => p.box === null);
+  const hofS = D[SV].hofTeams, hofT = D[T].hofTeams;
+  $('boxNote').innerHTML = (repack(SV, T)
+    ? `盒子规格不同（${VNAME[SV]} ${D[SV].numBoxes} 个 × ${D[SV].box.per} 只，${VNAME[T]} ${D[T].numBoxes} 个 × ${D[T].box.per} 只），盒子里的 ${plan.length} 只宝可梦会按顺序重新放进盒子 1 起。`
+    : '') + (lost.length ? `<br><span class="bad">${VNAME[T]}的盒子最多放 ${D[T].numBoxes * D[T].box.per} 只，以下 ${lost.length} 只放不下，转换后会丢失：${lost.map(p => p.m.where + ' ' + (p.m.egg ? '蛋' : monLabel(p.m.species))).join('、')}。如需保留，请先在游戏里把它们放进队伍或放生其他宝可梦。</span>` : '')
+    + (hofS > hofT ? `<br>名人堂最多保留 ${hofT} 次记录（${VNAME[SV]}可存 ${hofS} 次），较早的记录会被丢弃。` : '');
+  renderMons(); drawDefaults();
+}
+function renderMons() {
+  const tb = $('monTable').tBodies[0]; tb.textContent = '';
+  const mode = nickMode(), T = target();
+  const plan = new Map(boxPlan(T).map(p => [p.m, p]));
+  $('monCount').textContent = mons.length;
+  for (const m of mons) {
+    const tr = tb.insertRow(), p = plan.get(m);
+    const to = !p ? '' : p.box === null ? '（放不下，丢失）' : `盒子 ${p.box + 1} - ${p.i + 1}`;
+    [m.where, m.egg ? '蛋' : monLabel(m.species), show(m.nick, SVAR), nickLabel(m.species, m.egg, mode), to]
+      .forEach(t => { tr.insertCell().textContent = t; });
+  }
+}
+
+// ---------- default names ----------
+const tvar = () => defVariant(); // the target game: original or CHS
+const defVariant = () => (document.querySelector('input[name=defv]:checked') || {}).value || target();
+let defTouched = false; // until the player picks one, the defaults follow the nickname mode
+function drawDefaults() {
+  const T = target(), box = $('defOpts'), cur = defVariant();
+  box.textContent = '';
+  const want = defTouched && [T, T + 'CHS'].includes(cur) ? cur : (nickMode().endsWith('CHS') ? T + 'CHS' : T);
+  const vs = variants(T);
+  for (const v of vs) {
+    const l = document.createElement('label');
+    l.innerHTML = `<input type="radio" name="defv" value="${v}"${v === want || vs.length === 1 ? ' checked' : ''}> ${VNAME[v]} `;
+    box.appendChild(l);
+  }
+  const show1 = () => { const v = defVariant(), d = D.defaults[v], b = D.defaults[base(v)];
+    if (GEN === 1) { $('defList').textContent = `（${VNAME[v]}：劲敌 ${show(d.rival, v)}）`; return; }
+    // a CHS build that kept the original's bytes (Korean CHS: Mom, Red, Green; never shown in the game)
+    const nm = k => v.endsWith('CHS') && d[k].join() === b[k].join() ? `${show(b[k], base(v))}（同原版字节）` : show(d[k], v);
+    $('defList').textContent = `（${VNAME[v]}：盒子名 ${show(d.box, v)}1…，妈妈 ${nm('mom')}，红 ${nm('red')}，绿 ${nm('green')}，劲敌 ${nm('rival')}）`; };
+  box.querySelectorAll('input').forEach(r => r.onchange = () => { defTouched = true; show1(); refreshEditors(); }); show1();
+}
+
+// ---------- name editors ----------
+function editor(container, modes, def, checkInput) {
+  const wrap = document.createElement('span'); wrap.className = 'ed';
+  const sel = document.createElement('select');
+  const labels = { auto: '自动转换', same: '同玩家新名字', preset: '游戏预设名', custom: '自定义', default: '目标版本默认名' };
+  for (const m of modes) { const o = document.createElement('option'); o.value = m; o.textContent = labels[m]; sel.appendChild(o); }
+  sel.value = def;
+  const pre = document.createElement('select');
+  const inp = document.createElement('input'); inp.type = 'text';
+  const msg = document.createElement('span'); msg.className = 'hint';
+  let preT = null;
+  const fillPresets = () => {
+    // the preset names of the target's original and CHS games (gold and silver)
+    const T = target(); if (T === preT) return; preT = T;
+    pre.textContent = '';
+    for (const v of variants(T)) D.presets[v].forEach((bytes, i) => {
+      const o = document.createElement('option'); o.value = v + ':' + i;
+      o.textContent = `${show(bytes, v)}（${VNAME[v]}）`; pre.appendChild(o);
+    });
+  };
+  const sync = () => {
+    fillPresets();
+    const T = target();
+    inp.placeholder = `最多 ${D[T].nameLen} 字节`;
+    const TV = tvar();
+    inp.title = T === 'JP' ? '日版只能输入假名等日文字符' : TV.endsWith('CHS') ? `可以输入${VNAME[TV]}支持的字母、汉字${T === 'KR' ? '、韩文' : ''}（汉字和韩文各占 2 字节）` : `只能输入${VNAME[TV]}支持的字${T === 'KR' ? '（字母、韩文）' : '（字母、数字和符号）'}`;
+    inp.style.display = sel.value === 'custom' ? '' : 'none';
+    pre.style.display = sel.value === 'preset' ? '' : 'none';
+    validate();
+  };
+  function validate() {
+    msg.textContent = ''; msg.className = 'hint'; inp.classList.remove('invalid');
+    const r = checkInput(sel.value, inp.value);
+    if (r && r.error) { msg.textContent = r.error; msg.className = 'hint bad'; if (sel.value === 'custom') inp.classList.add('invalid'); return false; }
+    if (r && r.note) { msg.textContent = r.note; msg.className = 'hint warn'; }
+    return true;
+  }
+  let touched = false; // the player picked a mode: automatic choices leave it alone
+  sel.onchange = () => { touched = true; sync(); }; inp.oninput = validate;
+  wrap.append(sel, pre, inp, msg); container.appendChild(wrap); sync();
+  return { get mode() { return sel.value; }, get text() { return inp.value; }, get touched() { return touched; }, validate, refresh: sync,
+    set mode(v) { sel.value = v; sync(); },
+    get preset() { const [v, i] = pre.value.split(':'); return D.presets[v][+i]; } };
+}
+function customBytes(text, T) {
+  if (!text) return { error: '请输入名字' };
+  const e = encodeStr([...text], T);
+  if (!e) return { error: `含有${VNAME[T]}不支持的字` };
+  const L = D[base(T)];
+  if (e.length > L.nameLen) return { error: `太长（${e.length} 字节，最多 ${L.nameLen}）` };
+  return { bytes: e };
+}
+function buildEditors() {
+  const g = G, NF = nameField(SV);
+  const pName = nameBytes(g, gOff(SV, 'wPlayerName'), NF), rName = nameBytes(g, gOff(SV, 'wRivalName'), NF);
+  $('oldPlayer').textContent = show(pName, SVAR);
+  $('playerID').textContent = String((g[gOff(SV, 'wPlayerID')] << 8) | g[gOff(SV, 'wPlayerID') + 1]).padStart(5, '0');
+  $('oldRival').textContent = show(rName, SVAR);
+  $('playerEd').textContent = ''; $('rivalEd').textContent = '';
+  const autoCheck = (bytes) => (mode, text) => {
+    const T = target();
+    if (mode === 'custom') return customBytes(text, tvar());
+    if (mode === 'auto' && !convertName(bytes, SVAR, tvar(), D[T].nameLen)) return { note: `无法自动转换成${VNAME[tvar()]}，将显示为 ???` };
+    return null;
+  };
+  playerEd = editor($('playerEd'), ['auto', 'preset', 'custom'], 'auto', autoCheck(pName));
+  rivalEd = editor($('rivalEd'), ['auto', 'default', 'preset', 'custom'], 'auto', autoCheck(rName));
+  const pid = (g[gOff(SV, 'wPlayerID')] << 8) | g[gOff(SV, 'wPlayerID') + 1];
+  const map = new Map();
+  for (const m of mons) {
+    const key = m.id + '|' + m.ot.join(',');
+    if (!map.has(key)) map.set(key, { key, id: m.id, bytes: m.ot, mons: [], isPlayer: m.id === pid && m.ot.join(',') === pName.join(',') });
+    map.get(key).mons.push(m);
+  }
+  otGroups = [...map.values()].sort((a, b) => (b.isPlayer - a.isPlayer) || (b.mons.length - a.mons.length));
+  const tb = $('otTable').tBodies[0]; tb.textContent = '';
+  for (const grp of otGroups) {
+    const tr = tb.insertRow();
+    tr.insertCell().textContent = String(grp.id).padStart(5, '0');
+    tr.insertCell().textContent = show(grp.bytes, SVAR) + (grp.isPlayer ? '（玩家）' : '');
+    const names = grp.mons.map(m => m.egg ? '蛋' : monLabel(m.species));
+    tr.insertCell().textContent = `${grp.mons.length} 只：` + names.slice(0, 3).join('、') + (names.length > 3 ? '…' : '');
+    grp.ed = editor(tr.insertCell(), ['auto', 'same', 'preset', 'custom'], grp.isPlayer ? 'same' : 'auto', autoCheck(grp.bytes));
+  }
+}
+// names that cannot be converted automatically: start on a preset (player) instead of ???
+// and back to automatic when the target changes to one that can take the name
+function autoDefaults() {
+  if (!playerEd || playerEd.touched) return;
+  const pName = nameBytes(G, gOff(SV, 'wPlayerName'), nameField(SV));
+  const ok = !!convertName(pName, SVAR, tvar(), D[target()].nameLen);
+  if (ok !== (playerEd.mode === 'auto')) playerEd.mode = ok ? 'auto' : 'preset';
+}
+
+// ---------- conversion ----------
+const cpl8 = (b, o, n) => { let s = 0; for (let i = 0; i < n; i++) s = (s + b[o + i]) & 0xff; return ~s & 0xff; }; // Gen 1 CalcCheckSum
+function convert1() {
+  const T = target(), mode = nickMode(), S = SV, LS = D[S], LT = D[T];
+  const NS = nameField(S), NT = nameField(T), maxT = LT.nameLen;
+  const eds = [playerEd, rivalEd, ...otGroups.map(g => g.ed)];
+  if (!eds.every(e => e.validate())) { $('convertMsg').innerHTML = '<span class="bad">有名字没填对，请检查标红的输入框。</span>'; return; }
+  // 32 KB SRAM; anything after it (emulator or VC footer) is kept
+  const out = new Uint8Array(0x8000 + Math.max(0, buf.length - 0x8000));
+  out.set(buf.subarray(0x8000), 0x8000);
+  out.set(buf.subarray(0, LS.hallOfFame), 0);         // bank 0 sprite buffers (scratch)
+  out.set(buf.subarray(0x2000, LS.gameData), 0x2000);  // bank 1 below the game data: CHS sENGNameMark, sColorPalette
+  if (S === 'JP') out.fill(0, 0x2000, 0x2002);         // not set in a Japanese save: CHS default (Chinese names, palette 0)
+  const TV = tvar();
+  const conv = (bytes, fb, max = maxT) => convertName(bytes, SVAR, TV, max) || fb;
+  const qq = qmarks(TV), def = D.defaults[TV];
+  const pick = (ed, fallback) => ed.mode === 'custom' ? customBytes(ed.text, TV).bytes : ed.mode === 'preset' ? ed.preset : fallback();
+  const gs = name => nameBytes(G, gOff(S, name), NS);
+  const playerBytes = pick(playerEd, () => conv(gs('wPlayerName'), qq));
+  const rivalBytes = pick(rivalEd, () => rivalEd.mode === 'default' ? def.rival : conv(gs('wRivalName'), def.rival));
+  const otFor = (id, bytes) => {
+    const grp = otGroups.find(g => g.key === id + '|' + bytes.join(','));
+    if (grp && grp.ed.mode === 'same') return playerBytes;
+    return grp ? pick(grp.ed, () => conv(bytes, qq)) : conv(bytes, qq);
+  };
+  const nickFor = (species, bytes) => newNick(species, false, mode) ||
+    (base(SVAR) === T && bytes.length <= maxT ? bytes : conv(bytes, newNick(species, false, T) || qq));
+
+  // --- player name + main data, field by field (the Japanese fields are the same, with 5-letter names) ---
+  const H = new Uint8Array(LT.gameLen), done = new Set();
+  for (const [name, [toff, tsz]] of Object.entries(LT.game)) {
+    const s = LS.game[name];
+    if (!s || done.has(toff)) continue;
+    done.add(toff);
+    H.set(G.subarray(s[0], s[0] + Math.min(s[1], tsz)), toff);
+  }
+  const hw = (name, bytes, len = NT) => { const o = gOff(T, name); if (o !== null) writeName(H, o, bytes, len); };
+  hw('wPlayerName', playerBytes); hw('wRivalName', rivalBytes);
+  for (let i = 1; i <= 6; i++) { hw(`wEnemyMon${i}OT`, []); hw(`wEnemyMon${i}Nick`, []); } // battle leftovers
+  const rs = +$('g1RivalStarter').value;
+  if (rs >= 0) H[gOff(T, 'wRivalStarter')] = rs;
+  const dc = mons.find(m => m.kind === 'game');
+  if (dc) { hw('wDayCareMonName', nickFor(dc.species, dc.nick)); hw('wDayCareMonOT', otFor(dc.id, dc.ot)); }
+
+  // --- party ---
+  const PS = LS.party, PT = LT.party, po = LS.partyData, pt = LT.partyData;
+  const party = new Uint8Array(LT.partyLen);
+  party.set(buf.subarray(po, po + PS.ots), 0); // count, species list, 6 party structs (same in both)
+  for (let i = 0; i < 6; i++) {
+    const m = mons.find(x => x.kind === 'party' && x.i === i);
+    writeName(party, PT.ots + i * NT, m ? otFor(m.id, m.ot) : [], NT);
+    writeName(party, PT.nicks + i * NT, m ? nickFor(m.species, m.nick) : [], NT);
+  }
+  out.set(party, pt);
+  out.set(buf.subarray(LS.spriteData, LS.spriteData + LS.spriteLen), LT.spriteData);
+  out[LT.tileAnim] = buf[LS.tileAnim];
+
+  // --- boxes: the current box lives in sCurBoxData; its bank copy is left empty, as the game does ---
+  const BT = LT.box, plan = boxPlan(T), cbo = gOff(T, 'wCurrentBoxNum');
+  let curT = H[cbo] & 0x7f;
+  if (repack(S, T)) {
+    curT = 0;
+    const others = plan.some(p => p.box !== null && p.box > 0);
+    H[cbo] = (others || (G[gOff(S, 'wCurrentBoxNum')] & G1_BOXES_USED)) ? G1_BOXES_USED : 0;
+  }
+  const boxOf = bx => {
+    const b = new Uint8Array(BT.size), here = plan.filter(p => p.box === bx).sort((a, c) => a.i - c.i);
+    b[BT.count] = here.length;
+    here.forEach((p, k) => {
+      const m = p.m;
+      b[BT.species + k] = m.species;
+      b.set(m.struct, BT.mons + k * G1_BOX_STRUCT);
+      writeName(b, BT.nicks + k * NT, nickFor(m.species, m.nick), NT);
+      writeName(b, BT.ots + k * NT, otFor(m.id, m.ot), NT);
+    });
+    b[BT.species + here.length] = 0xff;
+    return b;
+  };
+  for (let bx = 0; bx < LT.numBoxes; bx++) {
+    if (bx === curT) { out.set(boxOf(bx), LT.curBox); const e = new Uint8Array(BT.size); e[BT.species] = 0xff; out.set(e, LT.boxes[bx]); }
+    else out.set(boxOf(bx), LT.boxes[bx]);
+  }
+  const half = LT.numBoxes / 2;
+  for (let k = 0; k < 2; k++) {
+    const start = LT.boxes[k * half], ck = LT.bankChecksums[k];
+    out[ck] = 0;
+    // Japanese: the game sums the checksum byte too (its old value); English: up to the byte before it
+    out[ck] = cpl8(out, start, ck - start + (LT.boxChecksums ? 0 : 1));
+    if (LT.boxChecksums) for (let i = 0; i < half; i++) out[LT.boxChecksums[k] + i] = cpl8(out, LT.boxes[k * half + i], BT.size);
+  }
+
+  // --- Hall of Fame: 50 teams of 6 x (species, level, name, padding) ---
+  const NHS = LS.nameLen + 1;
+  for (let t = 0; t < LT.hofTeams; t++) for (let j = 0; j < 6; j++) {
+    const so = LS.hallOfFame + (t * 6 + j) * LS.hofMon, to = LT.hallOfFame + (t * 6 + j) * LT.hofMon, sp = buf[so];
+    out[to] = sp; out[to + 1] = buf[so + 1];
+    if (D.valid.includes(sp)) writeName(out, to + 2, nickFor(sp, nameBytes(buf, so + 2, NHS)), NT);
+    else for (let k = 0; k < NT; k++) out[to + 2 + k] = buf[so + 2 + Math.min(k, NHS - 1)];
+  }
+
+  // --- continue in the Hall of Fame: MainMenu then fly-warps to Pallet Town (wDestinationMap = 0), which
+  // loads the map header, tileset and objects from the target ROM. Continuing anywhere else keeps the
+  // saved map header (LoadSAVCheckSum sets BIT_NO_PREVIOUS_MAP), whose ROM pointers belong to the source ROM.
+  if ($('g1WarpBox').checked) {
+    H[gOff(T, 'wCurMap')] = 0x76; // HALL_OF_FAME (same in every Gen 1 version)
+    const nh = gOff(T, 'wNumHoFTeams');
+    if (!H[nh]) { // the warp needs a Hall of Fame record: write the current party as one
+      H[nh] = 1;
+      const n = Math.min(party[PT.count], 6), to = LT.hallOfFame;
+      out.fill(0, to, to + 6 * LT.hofMon);
+      for (let j = 0; j < 6; j++) {
+        const o = to + j * LT.hofMon;
+        if (j >= n) { out[o] = 0xff; break; }
+        out[o] = party[PT.species + j]; out[o + 1] = party[PT.mons + j * G1_PARTY_STRUCT + 0x21]; // level
+        out.set(party.subarray(PT.nicks + j * NT, PT.nicks + (j + 1) * NT), o + 2);
+      }
+    }
+  }
+
+  // --- game data and its checksum ---
+  out.set(H, LT.playerName);
+  out[LT.checksum] = cpl8(out, LT.gameData, LT.gameEnd - LT.gameData);
+
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([out], { type: 'application/octet-stream' }));
+  a.download = fileName.replace(/(\.[^.]+)?$/, `_${T}$1`);
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  $('convertMsg').innerHTML = `<span class="ok">已生成 ${a.download}（${VNAME[T]}）</span>`;
+  return out;
+}
+function convert() {
+  if (GEN === 1) return convert1();
+  const T = target(), mode = nickMode(), S = SV, LS = D[S], LT = D[T];
+  const NS = nameField(S), NT = nameField(T), maxT = LT.nameLen;
+  const eds = [playerEd, rivalEd, ...otGroups.map(g => g.ed)];
+  if (!eds.every(e => e.validate())) { $('convertMsg').innerHTML = '<span class="bad">有名字没填对，请检查标红的输入框。</span>'; return; }
+  // SRAM size: Japanese and Korean ROMs have 32 KB; an English (Chinese) ROM may have 64 KB (MBC30),
+  // so keep the source's size there. The RTC / VC footer follows the SRAM.
+  const srcSram = buf.length >= 0x10000 ? 0x10000 : 0x8000;
+  const dstSram = T === 'EN' ? srcSram : 0x8000;
+  const footer = buf.subarray(srcSram);
+  const out = new Uint8Array(dstSram + footer.length);
+  if (dstSram > 0x8000) out.set(buf.subarray(0x8000, dstSram), 0x8000); // banks 4-7 (runtime data)
+  out.set(footer, dstSram);
+  out.set(buf.subarray(0, 0x600), 0);    // scratch
+  const TV = tvar();
+  const conv = (bytes, fb, max = maxT) => convertName(bytes, SVAR, TV, max) || fb;
+  const qq = qmarks(TV);
+  const def = D.defaults[TV];
+  const pick = (ed, fallback) => ed.mode === 'custom' ? customBytes(ed.text, TV).bytes : ed.mode === 'preset' ? ed.preset : fallback();
+  const gs = name => nameBytes(G, gOff(S, name), NS);
+  const playerBytes = pick(playerEd, () => conv(gs('wPlayerName'), qq));
+  const rivalBytes = pick(rivalEd, () => rivalEd.mode === 'default' ? def.rival : conv(gs('wRivalName'), def.rival));
+  const otFor = (id, bytes) => {
+    const grp = otGroups.find(g => g.key === id + '|' + bytes.join(','));
+    if (grp && grp.ed.mode === 'same') return playerBytes;
+    return grp ? pick(grp.ed, () => conv(bytes, qq)) : conv(bytes, qq);
+  };
+  const nickFor = (species, egg, bytes) => newNick(species, egg, mode) ||
+    (base(SVAR) === T && bytes.length <= maxT ? bytes : conv(bytes, newNick(species, egg, T) || qq));
+
+  // --- main game data, field by field ---
+  const H = new Uint8Array(LT.gameLen), done = new Set();
+  for (const [name, [toff, tsz]] of Object.entries(LT.game)) {
+    const s = LS.game[name];
+    if (!s || done.has(toff)) continue; // aliases come after the field's own name
+    done.add(toff);
+    H.set(G.subarray(s[0], s[0] + Math.min(s[1], tsz)), toff);
+  }
+  const hw = (name, bytes, len = NT) => { const o = gOff(T, name); if (o !== null) writeName(H, o, bytes, len); };
+  hw('wPlayerName', playerBytes); hw('wRivalName', rivalBytes);
+  hw('wMomsName', conv(gs('wMomsName'), def.mom));
+  hw('wRedsName', conv(gs('wRedsName'), def.red));
+  hw('wGreensName', conv(gs('wGreensName'), def.green));
+  hw('wMagikarpRecordHoldersName', conv(gs('wMagikarpRecordHoldersName'), qq));
+  // box names
+  const bnS = LS.boxNameLen, bnT = LT.boxNameLen, boxMode = document.querySelector('input[name=boxes]:checked').value;
+  for (let i = 0; i < LT.numBoxes; i++) {
+    const dflt = [...def.box, ...encodeStr([...String(i + 1)], TV)];
+    const src = i < LS.numBoxes ? nameBytes(G, gOff(S, 'wBoxNames') + i * bnS, bnS) : null;
+    writeName(H, gOff(T, 'wBoxNames') + i * bnT, boxMode === 'default' || !src ? dflt : conv(src, dflt, bnT - 1), bnT);
+  }
+  // Magikarp record: feet/inches (English) or millimetres (Japanese, Korean)
+  const mmOf = (V, g) => {
+    if (V === 'EN') return Math.round((g[gOff('EN', 'wBestMagikarpLengthFeet')] * 12 + g[gOff('EN', 'wBestMagikarpLengthInches')]) * 25.4);
+    const o = gOff(V, V === 'JP' ? 'wBestMagikarpLengthMM' : 'wBestMagikarpLength'); return (g[o] << 8) | g[o + 1];
+  };
+  if (S !== T) {
+    const mm = mmOf(S, G);
+    if (T === 'EN') { const inches = Math.round(mm / 25.4); H[gOff('EN', 'wBestMagikarpLengthFeet')] = Math.floor(inches / 12); H[gOff('EN', 'wBestMagikarpLengthInches')] = inches % 12; }
+    else { const o = gOff(T, T === 'JP' ? 'wBestMagikarpLengthMM' : 'wBestMagikarpLength'); H[o] = mm >> 8; H[o + 1] = mm & 0xff; }
+  }
+  // party, day care
+  for (const m of mons) {
+    if (m.kind === 'party') {
+      writeName(H, gOff(T, 'wPartyMonNicknames') + m.i * NT, nickFor(m.species, m.egg, m.nick), NT);
+      writeName(H, gOff(T, 'wPartyMonOTs') + m.i * NT, otFor(m.id, m.ot), NT);
+    } else if (m.kind === 'game') {
+      hw(m.nickLabel, nickFor(m.species, m.egg, m.nick));
+      hw(m.otLabel, m.egg ? playerBytes : otFor(m.id, m.ot));
+    }
+  }
+
+  // --- boxes ---
+  const BT = LT.box, plan = boxPlan(T);
+  const curT = repack(S, T) ? 0 : H[gOff(T, 'wCurBox')];
+  if (repack(S, T)) H[gOff(T, 'wCurBox')] = 0;
+  const boxBytes = [];
+  for (let bx = 0; bx < LT.numBoxes; bx++) {
+    const b = new Uint8Array(BT.size), here = plan.filter(p => p.box === bx).sort((a, c) => a.i - c.i);
+    b[BT.count] = here.length;
+    here.forEach((p, k) => {
+      const m = p.m;
+      b[BT.species + k] = m.egg ? EGG : m.species;
+      b.set(m.struct, BT.mons + k * 32);
+      writeName(b, BT.nicks + k * NT, nickFor(m.species, m.egg, m.nick), NT);
+      writeName(b, BT.ots + k * NT, otFor(m.id, m.ot), NT);
+    });
+    b[BT.species + here.length] = 0xff;
+    boxBytes.push(b);
+  }
+  boxBytes.forEach((b, bx) => out.set(b, LT.boxes[bx]));
+  out.set(boxBytes[curT], LT.curBox);
+
+  // --- SRAM fields outside the game data ---
+  const skip = /^s(PlayerData|PlayerData[123]|CurMapData|PokemonData|GameData|GameDataEnd|Checksum|CheckValue[12]|Backup(GameData|GameDataEnd|PlayerData[123]?|PokemonData|CurMapData|Options|Checksum|CheckValue[12])|PartyMail|PartyMailBackup|Mailbox|Mailboxes|MailboxCount|MailboxCountBackup|MailboxesBackup|WindowStack|WindowStackBottom|WindowStackTop|Scratch|DecompressScratch|DecompressBuffer|LinkBattleRecord|HallOfFame|HallOfFameEnd|LinkBattleStatsEnd|MysteryGiftPartnerName|DFS.*|Dummy|StackTop|IMELine.*|TmpSpace|MenuBuffer)$/;
+  for (const [name, [toff, tsz]] of Object.entries(LT.sram)) {
+    if (skip.test(name)) continue;
+    const s = LS.sram[name]; if (!s) continue;
+    out.set(buf.subarray(s[0], s[0] + Math.min(s[1], tsz)), toff);
+  }
+  writeName(out, LT.mgPartnerName, conv(nameBytes(buf, LS.mgPartnerName, NS), qq), NT);
+  // link battle records: 5 x (ID 2, name, wins/losses/draws 6)
+  for (let i = 0; i < 5; i++) {
+    const so = LS.linkRecord + i * linkRec(S), to = LT.linkRecord + i * linkRec(T);
+    out.set(buf.subarray(so, so + 2), to);
+    const nb = nameBytes(buf, so + 2, LS.nameLen);
+    const nn = nb.length ? conv(nb, qq) : [];
+    for (let k = 0; k < LT.nameLen; k++) out[to + 2 + k] = k < nn.length ? nn[k] : (nb.length ? TERM : buf[so + 2]);
+    out.set(buf.subarray(so + 2 + LS.nameLen, so + 2 + LS.nameLen + 6), to + 2 + LT.nameLen);
+  }
+  // Hall of Fame: teams of (win count, 6 x (species, ID, DVs, level, nickname), end); the newest come first
+  for (let t = 0; t < Math.min(LS.hofTeams, LT.hofTeams); t++) {
+    const st = LS.hallOfFame + t * hofTeam(S), tt = LT.hallOfFame + t * hofTeam(T);
+    out[tt] = buf[st];
+    for (let j = 0; j < 6; j++) {
+      const so = st + 1 + j * hofMon(S), to = tt + 1 + j * hofMon(T), sp = buf[so];
+      out.set(buf.subarray(so, so + 6), to);
+      if (sp >= 1 && sp <= 251) writeName(out, to + 6, nickFor(sp, false, nameBytes(buf, so + 6, LS.nameLen)), LT.nameLen);
+      else for (let k = 0; k < LT.nameLen; k++) out[to + 6 + k] = buf[so + 6 + Math.min(k, LS.nameLen - 1)];
+    }
+    out[tt + hofTeam(T) - 1] = buf[st + hofTeam(S) - 1];
+  }
+
+  // --- mail ---
+  const dropMail = S !== T && (S === 'JP' || T === 'JP' || (S === 'KR' && T === 'EN'));
+  const lS = LS.mailLine, lT = LT.mailLine, NEXT = (CM[T].enc['<NEXT>'] || [0x4e])[0];
+  const convMail = (so, to) => {
+    const line = (off) => { const b = nameBytes(buf, off, lS); return S === T ? b : (convertName(b, SVAR, TV, lT) || []); };
+    writeName(out, to, line(so), lT);
+    out[to + lT] = NEXT;
+    writeName(out, to + lT + 1, line(so + lS + 1), lT);
+    const ao = so + 2 * lS + 1, at = to + 2 * lT + 1;
+    writeName(out, at, conv(nameBytes(buf, ao, LS.nameLen), qq), LT.nameLen);
+    out.set(buf.subarray(ao + LS.nameLen, ao + LS.nameLen + 4), at + LT.nameLen); // author ID, species, type
+  };
+  const emptyMail = (so, to) => {
+    for (let k = 0; k < mailLen(T); k++) out[to + k] = TERM;
+    out[to + lT] = NEXT;
+    out.set(buf.subarray(so + 2 * lS + 1 + LS.nameLen, so + 2 * lS + 1 + LS.nameLen + 4), to + 2 * lT + 1 + LT.nameLen);
+  };
+  for (const k of ['partyMail', 'partyMailBackup'])
+    for (let i = 0; i < 6; i++) (dropMail ? emptyMail : convMail)(LS[k] + i * mailLen(S), LT[k] + i * mailLen(T));
+  for (const [c, m] of [['mailboxCount', 'mailboxes'], ['mailboxCountBackup', 'mailboxesBackup']]) {
+    const n = dropMail ? 0 : Math.min(buf[LS[c]], 10);
+    out[LT[c]] = n;
+    for (let i = 0; i < 10; i++) {
+      const to = LT[m] + i * mailLen(T);
+      if (i < n) convMail(LS[m] + i * mailLen(S), to);
+      else for (let k = 0; k < mailLen(T); k++) out[to + k] = 0;
+    }
+  }
+
+  // --- main save, backup, checksums ---
+  out.set(H, LT.gameData);
+  const sum = sum16(H, 0, H.length);
+  out[LT.checksum] = sum & 0xff; out[LT.checksum + 1] = sum >> 8;
+  out[LT.checkValue1] = C.SAVE_CHECK_VALUE_1; out[LT.checkValue2] = C.SAVE_CHECK_VALUE_2;
+  out.set(buf.subarray(LS.options, LS.options + 8), LT.options);
+  out.set(out.subarray(LT.options, LT.options + 8), LT.backupOptions);
+  for (const [k, [off, n]] of Object.entries(LT.parts)) out.set(H.subarray(off, off + n), LT.backup[k]);
+  out[LT.backupChecksum] = sum & 0xff; out[LT.backupChecksum + 1] = sum >> 8;
+  out[LT.backupCheckValue1] = C.SAVE_CHECK_VALUE_1; out[LT.backupCheckValue2] = C.SAVE_CHECK_VALUE_2;
+
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([out], { type: 'application/octet-stream' }));
+  a.download = fileName.replace(/(\.[^.]+)?$/, `_${T}$1`);
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  $('convertMsg').innerHTML = `<span class="ok">已生成 ${a.download}（${VNAME[T]}）</span>`;
+  return out;
+}
+
+// ---------- source variant ----------
+function guessVariant() {
+  const names = [...mons.flatMap(m => [m.nick, m.ot]), nameBytes(G, gOff(SV, 'wPlayerName'), nameField(SV))];
+  const eq = (a, b) => a && b && a.length === b.length && a.every((x, i) => x === b[i]);
+  if (SV === 'EN') {
+    // English CHS names have two-byte codes below the terminator, which English text never has
+    const chs = names.some(n => n.some(b => b > 0 && b < TERM) && decodeChars(n, 'ENCHS'));
+    return { v: chs ? 'ENCHS' : 'EN', sure: true };
+  }
+  if (SV === 'JP' && GEN === 1) return { v: 'JP', sure: true }; // no Japanese-based Gen 1 CHS
+  if (SV === 'JP') {
+    // Japanese CHS names use the name tokens ぇ ($77) and ぉ ($78)
+    const chs = names.some(n => n[0] === 0x77 || n[0] === 0x78);
+    return { v: chs ? 'JPCHS' : 'JP', sure: true };
+  }
+  // Korean and Korean CHS share all codes: compare with the species and preset names of each
+  let kr = 0, chs = 0;
+  for (const m of mons) { if (eq(m.nick, D.names.KR[m.species])) kr++; if (eq(m.nick, D.names.KRCHS[m.species])) chs++; }
+  const p = names[names.length - 1];
+  if (D.presets.KR.some(x => eq(x, p))) kr += 5;
+  if (D.presets.KRCHS.some(x => eq(x, p))) chs += 5;
+  return { v: chs > kr ? 'KRCHS' : 'KR', sure: chs !== kr, kr, chs };
+}
+function drawVariant(g) {
+  const box = $('variantOpts'); box.textContent = '';
+  for (const v of variants(SV)) {
+    const l = document.createElement('label');
+    l.innerHTML = `<input type="radio" name="variant" value="${v}"${v === SVAR ? ' checked' : ''}> ${VNAME[v]}存档 `;
+    box.appendChild(l);
+  }
+  box.querySelectorAll('input').forEach(r => r.onchange = () => { SVAR = r.value; buildEditors(); autoDefaults(); drawModes(); });
+  $('variantRow').classList.remove('hidden');
+  const h = $('variantHint'); h.classList.remove('hidden');
+  h.textContent = GEN === 1 && SV === 'JP' ? '日版红绿蓝黄没有基于日版的汉化，按日版原版处理。'
+    : SV !== 'KR'
+    ? `按名字的编码判断为${VNAME[g.v]}存档。名字只用来显示和转换，选错不影响宝可梦等数据。`
+    : `韩版和韩版汉化的存档格式与编码完全相同，无法从文件区分，请按实际情况选择。` +
+      (g.sure ? `（根据昵称和名字猜测为${VNAME[g.v]}：韩文种类名 ${g.kr} 个、汉化种类名 ${g.chs} 个）` : '（存档里没有可供判断的昵称，默认按韩版）');
+}
+
+// ---------- loading ----------
+function load(file) {
+  fileName = file.name;
+  const r = new FileReader();
+  r.onload = () => {
+    buf = new Uint8Array(r.result);
+    const st = $('status');
+    if (buf.length < 0x8000) { st.innerHTML = '<span class="bad">文件太小：存档至少有 32 KB。</span>'; $('editor').classList.add('hidden'); return; }
+    setGen(2);
+    const res = Object.fromEntries(LAYOUTS.map(v => [v, check(buf, v)]));
+    SV = LAYOUTS.find(v => res[v].main) || LAYOUTS.find(v => res[v].back);
+    if (SV) {
+      G = readGame(buf, SV, !res[SV].main);
+      st.innerHTML = `<span class="ok">读取成功：${file.name}，识别为${VNAME[SV]}金银格式的存档。</span>` + (res[SV].main ? '' : '<br><span class="warn">主存档损坏，改用备份存档。</span>');
+    } else {
+      setGen(1);
+      SV = LAYOUTS1.find(v => check1(buf, v));
+      if (!SV) { setGen(2); st.innerHTML = '<span class="bad">无法识别：不是有效的红绿蓝黄（日版、美版）或金银（日版、美版、韩版）存档。暂不支持水晶的存档。</span>'; $('editor').classList.add('hidden'); return; }
+      G = buf.slice(D[SV].playerName, D[SV].playerName + D[SV].gameLen);
+      st.innerHTML = `<span class="ok">读取成功：${file.name}，识别为${VNAME[SV]}红绿蓝黄格式的存档。</span>`;
+    }
+    document.querySelector('input[name=target][value=KR]').parentElement.classList.toggle('hidden', GEN === 1);
+    $('boxNameRow').classList.toggle('hidden', GEN === 1);
+    $('otherHint').classList.toggle('hidden', GEN === 1);
+    $('jpChsNote').classList.toggle('hidden', GEN === 1);
+    $('g1Warp').classList.toggle('hidden', GEN !== 1);
+    $('g1RivalRow').classList.toggle('hidden', GEN !== 1);
+    if (GEN === 1) drawRivalStarter();
+    if (GEN === 1) {
+      $('g1WarpBox').checked = true; $('g1NoWarp').classList.add('hidden');
+      $('g1WarpHof').textContent = G[gOff(SV, 'wNumHoFTeams')] ? '' :
+        '这个存档还没有名人堂记录，传送需要名人堂次数至少为 1：转换时会用当前队伍写入一条名人堂记录。' +
+        '游戏不会因此当作已经通关（剧情进度看的是事件，不看名人堂次数），只有两点不同：电脑里提前出现「宝可梦联盟」，可以看到这条记录；' +
+        '以后真正打败冠军时，那次的记录会排在第 2 条。';
+    }
+    collect();
+    const g = guessVariant(); SVAR = g.v; drawVariant(g); defTouched = false;
+    document.querySelector(`input[name=target][value=${SV !== 'EN' ? 'EN' : GEN === 1 ? 'JP' : 'KR'}]`).checked = true;
+    buildEditors(); autoDefaults();
+    drawModes();
+    $('editor').classList.remove('hidden');
+    $('convertMsg').textContent = '';
+  };
+  r.readAsArrayBuffer(file);
+}
+const drop = $('drop'), fileInput = $('file');
+drop.onclick = () => fileInput.click();
+fileInput.onchange = () => fileInput.files[0] && load(fileInput.files[0]);
+drop.ondragover = e => { e.preventDefault(); drop.classList.add('over'); };
+drop.ondragleave = () => drop.classList.remove('over');
+drop.ondrop = e => { e.preventDefault(); drop.classList.remove('over'); if (e.dataTransfer.files[0]) load(e.dataTransfer.files[0]); };
+document.querySelectorAll('input[name=target]').forEach(r => r.onchange = () => {
+  drawModes(); playerEd.refresh(); rivalEd.refresh(); otGroups.forEach(g => g.ed.refresh()); autoDefaults();
+});
+function refreshEditors() { if (!playerEd) return; playerEd.refresh(); rivalEd.refresh(); otGroups.forEach(g => g.ed.refresh()); autoDefaults(); }
+$('convert').onclick = () => convert();
+$('g1WarpBox').onchange = () => $('g1NoWarp').classList.toggle('hidden', $('g1WarpBox').checked);
+</script>
+</body>
+</html>
