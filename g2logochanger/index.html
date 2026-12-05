@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>汉化版 Logo 切换</title>
+<style>
+:root {
+  --bg: #f6f5f2; --card: #ffffff; --text: #1d1d1f; --muted: #6b6b70; --line: #e2e0da;
+  --accent: #c8102e; --accent-text: #ffffff; --ok: #1f7a3d; --warn: #9a5b00; --err: #b3261e;
+  --sel: #fbeaec;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #17171a; --card: #222226; --text: #ececef; --muted: #a0a0a8; --line: #36363c;
+    --accent: #ff5a6e; --accent-text: #1a0a0d; --ok: #6fd08f; --warn: #f0b45a; --err: #ff8a80;
+    --sel: #3a2226;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #17171a; --card: #222226; --text: #ececef; --muted: #a0a0a8; --line: #36363c;
+  --accent: #ff5a6e; --accent-text: #1a0a0d; --ok: #6fd08f; --warn: #f0b45a; --err: #ff8a80;
+  --sel: #3a2226;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 15px/1.6 -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 32px 16px 48px; }
+h1 { font-size: 24px; margin: 0 0 6px; }
+.sub { color: var(--muted); margin: 0 0 20px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px; margin-bottom: 16px; }
+.card h2 { font-size: 16px; margin: 0 0 10px; }
+ul.support { margin: 0; padding-left: 20px; }
+ul.support li { margin: 2px 0; }
+.drop { display: block; border: 2px dashed var(--line); border-radius: 12px; padding: 28px 16px; text-align: center; cursor: pointer; }
+.drop.over { border-color: var(--accent); background: var(--sel); }
+.drop input { display: none; }
+.drop strong { display: block; font-size: 16px; margin-bottom: 4px; }
+.drop span { color: var(--muted); font-size: 13px; }
+.info { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 14px 0 0; }
+.info dt { color: var(--muted); }
+.info dd { margin: 0; word-break: break-all; }
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.choice { border: 2px solid var(--line); border-radius: 10px; padding: 10px; cursor: pointer; text-align: center; background: var(--card); color: var(--text); font: inherit; }
+.choice img { width: 100%; max-width: 240px; image-rendering: pixelated; border-radius: 4px; display: block; margin: 0 auto 8px; }
+.choice.on { border-color: var(--accent); background: var(--sel); }
+.choice .tag { font-size: 12px; color: var(--muted); }
+button.go { margin-top: 14px; width: 100%; padding: 12px; border: 0; border-radius: 10px; background: var(--accent); color: var(--accent-text); font: inherit; font-weight: 600; cursor: pointer; }
+button.go:disabled { opacity: .4; cursor: default; }
+.msg { margin: 10px 0 0; font-size: 14px; }
+.msg.ok { color: var(--ok); } .msg.warn { color: var(--warn); } .msg.err { color: var(--err); }
+.hidden { display: none; }
+.note { color: var(--muted); font-size: 13px; }
+.note p { margin: 4px 0; }
+@media (max-width: 520px) { .choices { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>汉化版 Logo 切换</h1>
+  <p class="sub">把 ROM 标题画面的 logo 在「精灵宝可梦」和「宝可梦」之间切换。全部在浏览器里完成，ROM 不会上传。</p>
+
+  <section class="card">
+    <h2>支持的 ROM</h2>
+    <ul class="support">
+      <li>美版汉化金、银（pokegoldCHS）</li>
+      <li>美版汉化水晶 v1.3.0 及以后的版本</li>
+    </ul>
+    <p class="note">更早的水晶汉化没有 logo 开关，日版汉化也不适用；这类 ROM 会被识别出来并拒绝修改。虚拟主机（VC）版的 ROM 同样可以改。</p>
+  </section>
+
+  <section class="card">
+    <label class="drop" id="drop">
+      <input type="file" id="file" accept=".gbc,.gb">
+      <strong>选择或拖入 ROM（.gbc）</strong>
+      <span>文件只在本机读取</span>
+    </label>
+    <dl class="info hidden" id="info"></dl>
+    <p class="msg hidden" id="loadMsg"></p>
+  </section>
+
+  <section class="card hidden" id="pick">
+    <h2>选择 logo</h2>
+    <div class="choices">
+      <button class="choice" type="button" data-v="0">
+        <img id="img0" alt="精灵宝可梦 logo 的标题画面">
+        <div>精灵宝可梦</div>
+        <div class="tag" id="tag0"></div>
+      </button>
+      <button class="choice" type="button" data-v="160">
+        <img id="img1" alt="宝可梦 logo 的标题画面">
+        <div>宝可梦</div>
+        <div class="tag" id="tag1"></div>
+      </button>
+    </div>
+    <button class="go" id="go" type="button" disabled>保存修改后的 ROM</button>
+    <p class="msg hidden" id="saveMsg"></p>
+  </section>
+
+  <section class="card note">
+    <h2 style="color:var(--text)">说明</h2>
+    <p>logo 由 ROM 地址 $3FFF 的一个字节决定：$00 为「精灵宝可梦」，$A0 为「宝可梦」。</p>
+    <p>改完这个字节后，本工具会重新计算 N64《宝可梦竞技场 金银》（Pokémon Stadium 2）用来识别卡带的校验数据（ROM 末尾的 N64PS3 块，水晶还有其前面的 base 块），以及卡带头部的全局校验和，算法与 pret 的 tools/stadium 相同。只改字节、不重算这些数据的话，竞技场可能把它当成改动过的卡带。</p>
+    <p>保存的文件名和原文件相同，替换原 ROM 后存档（.sav）照常使用。</p>
+  </section>
+</main>
+
+<script>
+const IMGS = {"gold_00": "data:image/png;base64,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", "gold_a0": "data:image/png;base64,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", "silver_00": "data:image/png;base64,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", "silver_a0": "data:image/png;base64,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", "crystal_00": "data:image/png;base64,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", "crystal_a0": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACQCAIAAAAA1/fXAAAH00lEQVR4nO2dq3bkRhCGBQMD9xUCA0MDAw2XBs4jmAYuDJxXCNzXMMwrLAwMnOi443a5bir1Rd3S/t/ps2dG0+pLfV0teWbWXhYAAAAAAAAAsHlantcyehSgD6va+28POL4mye6Xn74mwXB8KbLdnMFwfBGSyGyXZjA0n55VXvYKx1fDspsKHJ8b3y4cn5uIXUvz6LEDlyQpbhepfCbY3fKmVzg+EzV24Xh26u3C8by0sovbrumQ71LV20Uqz0LB3TIcn4Ziu/nnKDielxq7+b1oOJ6USrvp48JdjqXm0TG4Lszuj5/+TeWXAMkuzeBix+vT0ZGYmGzFKeqJNL7Ubtvir5LUddoG1EmtdQ6J4qzEoyzPZftkqvnQ8CVVroC8E/jz+k5N5/haYoKZRKupTbVC7VEVnEairiFWc+/WdQ7YzK2AFuyoXQXHByZHIrO5bOsaSfHWtyuO/jbb2awyMHW+juDNmrS10Uo/UnxJqwx3ZDNoSNmSsoIjazpLYXxOp6HcbrfH48/Dytodideh3fXoMZ4Yx3m9EcYKvjXC6ojZPWaystPU7zDBx2RSwZLfc9UIRfng1UzHcJxd5riJYJZPfjSHCB6SymPSlwmO7NKqvOLQO/uz70CuHmeB5pesxg9L3wF2pWBrwnt1+tdF2p20u5n66hIJCi5LXNZIWfoOsMscB7dTJqNgUTutWSO5GRtMfIveXMTBMUdWQx7nyM1ZCq6Zf0E2bAretCtbqxG8uVjjkblpl7Bhgu8ENqb1yD/ffm9VZBfrU/bxQ65Au5ZH5KupqJ3m0/NjWU0eT/Vr5juLYOpYrrsykcFLtfyuheqADSbVaSWYjlYel45V8VagaONTCFaTmLGZ4o5g1oi06wtWXfqCWddyofiTtaa2uQGwl9YTZxFspbIlTBW8ub/tEqyaUF8KCvZnFBm5Fa5JBUvHTvJF/Pnl/rb7Sbt37RrMRN6NC/BewcXjl0vZWpp5AIPtOoLro1AmONK1XIibgh0TTYq1wYzW+0bXKEiF1PHe5cXamUpwdjyd4EXcURdsxb4emXb5Yqw6lgNQW4gL3nvRoaFwqvkDG22V8EJIg6OPZVlf+vbyMy3OS2tRm0qCXz5i9ZiKbFkt7zpfv4RV1qw/X3XiJxDsByIiOGLCEdzEcR5kElwwndyOo5bZleMfbfWVuNTgio4LyFdi6Vhlr+D8PdkmYw7apUMd7fYVKlgOtG1ELMG7HG+OiqVvdtx2Ok7QVkZb/UinBW6VvKTYOx5BwX4Ss6svS+K246d2UyTnErwrcDXhoF3kIt+RVjWr45RrkbWf07ftBGUvUucsdpdY4FrplMUSnHOO/iciOVTn5uCFbM5NBMtO2RKcl8okjuuUoWkuOFegO3PZCnb6evnIQHch1O9w//3XopbNb3uz4nyz3LJrCWZD9aGCI19SL57LKGv7kCFYH1Cj9ToPE8xurJjjw9TS0+nBLv42kYKb62Q4dp/cX+5eYJclcRMiUU06s2Mm+2jo6JvrlN35gmWxhvp4k5r/c3dXwbtCmr2yf8dAp1GjM9id41L95SnMMfNHf4lHD8FlIZVSRwpe9tzCVM58sQU7vyAnO2by2GXbKvE5NgjlnBw8c8euo1na9Tdn9Wbt++XIhbxpV3Uc35Zl+oJDidiVmnclLgSP4fHDbS1xu6m+WiJ2U011DPI4qGWN6fMfj7Vkx5t2/6+vYjvOCnN3tLw3CMdteQ/um+AUcV9wqq8YMgRTr7kmXyjI4CbIfZUKZk89wXsymHllD6C2GYqej4Fm2Sw37ZoM9gVDcxukEvlgsX8srs1ggt4OHNejZi21m8l2nTtn/146vaeh5iu9sWLLC5Rj7clOfM07Z/s4fbtqO31htxXOLRV7yTrLWhZOFjqXA2fzALthAtgdE3tKP1Ewr7v28dSjvC8zH0BwJWp6McGW44IMtu66WcpGLhAgCvs5hGUPeyeS3j8XZLAvWO7ncNwF+tOn//mgerdsHaen5zcp5RvRcsHBbneCHwNHPlWUPw3j72/MQlyzWgdqz4GVoFKw8zUdqJ2dzW93WJ8PQu2ZsDRD7aWQmqH2glDNUHtZnsifPhw9FgAAAAAAAAAAAAAAwOV5/vWxltGjAB1IatsK7tEm2A3V0MQEaxCOh6E6KFAiT7Ecw/dBWBEvkOFUhuMx7LVbYA4ZPAY/1k20wfQwJlQLu21wgjtQLey2YaxCa0mNjspVGG4U+dqRFNb7stynMT06JNdiErujw3BRJtEJzV3o5IweiScrBLfnyJ22vgIoQQ1rK81B96xmx9kCSo/8VhXC7jB6O4ba8fRzDK9TALvXB4KvDxxfHwi+OLB7fSKeIPis7DIEu2eiwBPsnoDKbRaCp0ZVUqAKjidFmiiWBMcnoF6PtQ30GS8I0zDtkMTT0dwH7E5EDxmwOxE9TMDuZcHmfGVg9+LALgCvfP58z38McH08ejigNatX+jg5ZsrlIpBH8lPZPn1JPVEdEjtRbY0+ZcNwuqPnspYbBXUaWBQW4ZvFwnmwaDFyjmwGWo34ZuV4BcsoWxB0iWwHdDZUqYuYVb1g9kA2ngKqHpfC1DpqBvvdbQ5VndSZeBgZrIbVfyDPCp5oda1GNj6wXSOPjMea49QktfnpI3wlU2/NHCXFgfbja7UW6S4o2NrMTgPuogE4mv8AcevGDZGLUokAAAAASUVORK5CYII="};
+const BASE_CRCS = {"base0_crcs": [38480, 32825, 11663, 55130, 44112, 23893, 59723, 39046, 10822, 46508, 50131, 31172, 52821, 43358, 61304, 39760, 33466, 34582, 22677, 44339, 20208, 58420, 50465, 49073, 45906, 42135, 51844, 54261, 15481, 46618, 44571, 62228, 179, 31754, 4120, 32619, 7423, 5551, 16504, 58483, 2076, 19357, 12284, 55760, 11450, 52620, 76, 30524, 61504, 13701, 63780, 28629, 50660, 55576, 4648, 7302, 8640, 30707, 25094, 272, 5423, 3956, 52959, 48126, 58242, 23573, 64845, 38220, 53977, 51759, 5297, 40239, 5932, 59916, 20141, 24651, 1625, 62661, 16744, 53585, 22727, 39359, 30675, 52716, 25013, 6728, 54804, 32688, 37333, 33066, 33066, 33458, 56546, 36967, 28083, 15815, 56504, 41422, 39969, 18979, 46351, 25574, 59274, 37432, 25677, 7126, 46518, 6841, 40199, 51273, 27026, 4298, 17491, 41889, 23064, 45024, 32555, 64568, 64568, 47768, 23275, 64568, 64568, 64568, 64568, 61357, 28035, 64568], "base1_crcs": [21526, 64823, 50340, 48183, 37976, 46217, 59723, 39174, 10822, 57001, 6132, 62535, 52821, 55363, 50610, 44563, 20113, 14724, 55684, 53295, 30648, 19853, 8076, 29061, 47668, 42135, 59411, 65431, 9310, 46618, 52976, 35828, 42886, 19685, 43448, 6536, 61267, 10788, 17800, 24708, 9737, 19357, 35891, 55760, 11450, 52620, 55887, 57376, 61504, 13701, 11041, 44778, 50660, 55576, 4648, 7302, 30899, 62641, 30071, 272, 5423, 3956, 52445, 13380, 22696, 8112, 56014, 38220, 53977, 63435, 61081, 42480, 5932, 59916, 20141, 24651, 1625, 62661, 16744, 53585, 22727, 39359, 30675, 52716, 25013, 6728, 54804, 32688, 37333, 33066, 33066, 33458, 23596, 37350, 31173, 62143, 56504, 41422, 39969, 22427, 19289, 8693, 45750, 22701, 51485, 47471, 19918, 47619, 40199, 31358, 51070, 47274, 63460, 42916, 8936, 45024, 57544, 64568, 64568, 8823, 23275, 64568, 64568, 17172, 9648, 52859, 4858, 56581]};
+
+// ---- Stadium checksums (port of pret tools/stadium.c) ----
+const ROM_SIZE = 0x200000, BANK_SIZE = 0x4000, NUM_BANKS = 128;
+const GLOBAL_OFF = 0x14E, SWITCH_OFF = 0x3FFF;
+const N64PS3 = [0x4E, 0x36, 0x34, 0x50, 0x53, 0x33]; // "N64PS3"
+const N64PS3_HEADER = 8, N64PS3_DATA = NUM_BANKS * 2 * 2, N64PS3_TOTAL = N64PS3_HEADER + N64PS3_DATA;
+const N64PS3_OFF = ROM_SIZE - N64PS3_TOTAL;
+const BASE10 = [0x62, 0x61, 0x73, 0x65, 1, 0]; // "base", version 1.0
+const BASE_HEADER = 8, BASE_DATA = NUM_BANKS / 8, BASE_TOTAL = BASE_HEADER + BASE_DATA;
+const BASE_OFF = N64PS3_OFF - BASE_TOTAL;
+const CRC_POLY = 0xC387, CRC_INIT = 0xFEFE, CRC_INIT_BASE = 0xACDE;
+const CRC_TABLE = new Uint16Array(256);
+for (let i = 0; i < 256; i++) {
+  let rem = 0;
+  for (let y = 0, c = i; y < 8; y++, c >>= 1) rem = (rem >> 1) ^ (((rem ^ c) & 1) ? CRC_POLY : 0);
+  CRC_TABLE[i] = rem;
+}
+function sum16(init, d, off, n) { let s = init; for (let i = 0; i < n; i++) s = (s + d[off + i]) & 0xFFFF; return s; }
+function crc16(init, d, off, n) { let c = init; for (let i = 0; i < n; i++) c = (c >> 8) ^ CRC_TABLE[(c & 0xFF) ^ d[off + i]]; return c; }
+function setBE(d, off, v) { d[off] = v >> 8; d[off + 1] = v & 0xFF; }
+function startsWith(d, off, arr) { return arr.every((b, i) => d[off + i] === b); }
+
+function stadium(d, crystal) {
+  d[GLOBAL_OFF] = 0; d[GLOBAL_OFF + 1] = 0;
+  if (crystal) {
+    const european = d[BASE_OFF + 5] === 1;
+    d.fill(0, BASE_OFF, BASE_OFF + BASE_TOTAL);
+    d.set(BASE10, BASE_OFF);
+    if (european) d[BASE_OFF + 5] = 1;
+    const base = european ? BASE_CRCS.base1_crcs : BASE_CRCS.base0_crcs;
+    for (let i = 0; i < BASE_DATA; i++) {
+      let bits = 0;
+      for (let j = 0; j < 8; j++) {
+        const bank = i * 8 + j;
+        if (crc16(CRC_INIT, d, bank * BANK_SIZE, BANK_SIZE) === base[bank]) bits |= 1 << j;
+      }
+      d[BASE_OFF + BASE_HEADER + i] = bits;
+    }
+    setBE(d, BASE_OFF + BASE_HEADER - 2, crc16(CRC_INIT_BASE, d, BASE_OFF, BASE_TOTAL));
+  }
+  d.fill(0, N64PS3_OFF, N64PS3_OFF + N64PS3_TOTAL);
+  d.set(N64PS3, N64PS3_OFF);
+  for (let i = 0; i < NUM_BANKS * 2; i++)
+    setBE(d, N64PS3_OFF + N64PS3_HEADER + i * 2, sum16(CRC_INIT, d, i * BANK_SIZE / 2, BANK_SIZE / 2));
+  setBE(d, N64PS3_OFF + N64PS3_HEADER - 2, crc16(CRC_INIT, d, N64PS3_OFF + N64PS3_HEADER, N64PS3_DATA));
+  setBE(d, GLOBAL_OFF, sum16(0, d, 0, ROM_SIZE));
+}
+
+// ld a, [$3FFF] / cp $A0: the title screen code that reads the switch
+const SWITCH_CODE = [0xFA, 0xFF, 0x3F, 0xFE, 0xA0];
+function countCode(d) {
+  let n = 0;
+  outer: for (let i = 0x150; i + SWITCH_CODE.length <= d.length; i++) {
+    for (let j = 0; j < SWITCH_CODE.length; j++) if (d[i + j] !== SWITCH_CODE[j]) continue outer;
+    n++;
+  }
+  return n;
+}
+
+function identify(d) {
+  if (d.length !== ROM_SIZE) return { error: '文件大小不是 2 MB，不是支持的 ROM。' };
+  const title = String.fromCharCode(...d.slice(0x134, 0x13F)).replace(/\0+$/, '');
+  const code = String.fromCharCode(...d.slice(0x13F, 0x143));
+  const games = { 'POKEMON_GLD': ['金', 'gold', false], 'POKEMON_SLV': ['银', 'silver', false], 'PM_CRYSTAL': ['水晶', 'crystal', true] };
+  const g = games[title];
+  if (!g) return { error: `不是宝可梦金、银、水晶的 ROM（卡带标题：${title || '空'}）。` };
+  const info = { title, code, name: g[0], key: g[1], crystal: g[2] };
+  if (code.endsWith('J')) return { ...info, error: '这是日版 ROM，不支持。' };
+  if (countCode(d) === 0)
+    return { ...info, error: g[2] ? '这个水晶 ROM 没有 logo 开关。v1.3.0 之前的水晶汉化和英文原版都不支持。' : '这个 ROM 没有 logo 开关，不是美版汉化金银。' };
+  if (!startsWith(d, N64PS3_OFF, N64PS3)) return { ...info, error: 'ROM 末尾没有竞技场校验数据（N64PS3），无法安全修改。' };
+  if (g[2] && !startsWith(d, BASE_OFF, BASE10.slice(0, 5))) return { ...info, error: 'ROM 末尾没有水晶的 base 校验数据，无法安全修改。' };
+  const v = d[SWITCH_OFF];
+  if (v !== 0x00 && v !== 0xA0) return { ...info, error: `地址 $3FFF 的值是 $${v.toString(16).toUpperCase().padStart(2, '0')}，不是 $00 或 $A0，无法判断当前 logo。` };
+  const check = d.slice(); stadium(check, g[2]);
+  let consistent = true;
+  for (let i = BASE_OFF; i < ROM_SIZE; i++) if (check[i] !== d[i]) { consistent = false; break; }
+  if (check[GLOBAL_OFF] !== d[GLOBAL_OFF] || check[GLOBAL_OFF + 1] !== d[GLOBAL_OFF + 1]) consistent = false;
+  return { ...info, current: v, consistent };
+}
+// ---- end of checksum code ----
+
+const $ = id => document.getElementById(id);
+let rom = null, romName = '', meta = null, target = null;
+
+function show(el, text, cls) { el.textContent = text; el.className = 'msg ' + cls; }
+function hex2(v) { return '$' + v.toString(16).toUpperCase().padStart(2, '0'); }
+
+async function load(file) {
+  rom = null; meta = null; target = null;
+  $('pick').classList.add('hidden'); $('saveMsg').className = 'msg hidden';
+  const d = new Uint8Array(await file.arrayBuffer());
+  romName = file.name;
+  const r = identify(d);
+  const info = $('info'); info.innerHTML = ''; info.classList.remove('hidden');
+  const add = (k, v) => { const dt = document.createElement('dt'); dt.textContent = k; const dd = document.createElement('dd'); dd.textContent = v; info.append(dt, dd); };
+  add('文件', file.name);
+  if (r.name) add('游戏', `${r.name}（${r.title} / ${r.code}）`);
+  if (r.error) { show($('loadMsg'), r.error, 'err'); return; }
+  add('当前 logo', r.current === 0 ? '精灵宝可梦（$00）' : '宝可梦（$A0）');
+  if (r.consistent) show($('loadMsg'), '可以修改。竞技场校验数据与 ROM 内容一致。', 'ok');
+  else show($('loadMsg'), '可以修改。注意：这个 ROM 的竞技场校验数据和内容对不上（可能之前用只改字节的脚本换过 logo），保存时会一并重新计算。', 'warn');
+  rom = d; meta = r;
+  $('img0').src = IMGS[r.key + '_00']; $('img1').src = IMGS[r.key + '_a0'];
+  $('tag0').textContent = r.current === 0 ? '当前' : '';
+  $('tag1').textContent = r.current === 0xA0 ? '当前' : '';
+  select(r.current === 0 ? 0xA0 : 0);
+  $('pick').classList.remove('hidden');
+}
+
+function select(v) {
+  target = v;
+  document.querySelectorAll('.choice').forEach(b => b.classList.toggle('on', +b.dataset.v === v));
+  $('go').disabled = !rom;
+}
+
+function save() {
+  if (!rom) return;
+  const d = rom.slice();
+  d[SWITCH_OFF] = target;
+  stadium(d, meta.crystal);
+  const blob = new Blob([d], { type: 'application/octet-stream' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = romName; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+  const g = (d[GLOBAL_OFF] << 8 | d[GLOBAL_OFF + 1]).toString(16).toUpperCase().padStart(4, '0');
+  const same = target === meta.current && meta.consistent;
+  show($('saveMsg'), `已保存为「${romName}」：logo ${target === 0 ? '精灵宝可梦' : '宝可梦'}（$3FFF = ${hex2(target)}），竞技场校验数据和全局校验和（${g}）已重新计算。` + (same ? '（logo 与原来相同，文件内容未变。）' : ''), 'ok');
+}
+
+$('file').addEventListener('change', e => { if (e.target.files[0]) load(e.target.files[0]); });
+const drop = $('drop');
+['dragenter', 'dragover'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave', 'drop'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('drop', e => { const f = e.dataTransfer.files[0]; if (f) load(f); });
+document.querySelectorAll('.choice').forEach(b => b.addEventListener('click', () => select(+b.dataset.v)));
+$('go').addEventListener('click', save);
+</script>
+</body>
+</html>
