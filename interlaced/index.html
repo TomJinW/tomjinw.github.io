@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>隔行扫描线</title>
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#17181c">
 <style>
   :root { color-scheme: dark; }
   * { box-sizing: border-box; }
@@ -30,7 +34,7 @@
 <body>
 <header>
   <button id="pick">选择图片…</button>
-  <label>黑色程度 <input id="dark" type="range" min="0" max="100" value="100"><output id="darkOut">100%</output></label>
+  <label>黑色程度 <input id="dark" type="range" min="0" max="100" value="0"><output id="darkOut">0%</output></label>
   <label>顺序 <select id="phase"><option value="0">图像在上、黑条在下</option><option value="1">黑条在上、图像在下</option></select></label>
   <button id="download" disabled>下载 PNG</button>
   <input id="file" type="file" accept="image/*" hidden>
