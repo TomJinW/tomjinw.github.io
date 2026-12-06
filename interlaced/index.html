@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>隔行扫描线</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.5 -apple-system, "PingFang SC", sans-serif; background: #17181c; color: #ddd; min-height: 100vh; display: flex; flex-direction: column; }
+  header { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; padding: 12px 18px; background: #212229; border-bottom: 1px solid #333; }
+  label { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+  input[type=range] { width: 150px; }
+  output { display: inline-block; min-width: 3.2em; font-variant-numeric: tabular-nums; }
+  select, button { background: #33353d; color: #eee; border: 1px solid #4a4d57; border-radius: 6px; padding: 5px 10px; font: inherit; }
+  button { cursor: pointer; }
+  button:hover:not(:disabled) { background: #444752; }
+  button:disabled { opacity: .4; cursor: default; }
+  #download { background: #2f6fed; border-color: #2f6fed; }
+  #download:hover:not(:disabled) { background: #4682ff; }
+  main { flex: 1; display: grid; place-items: center; padding: 20px; position: relative; }
+  #drop { position: absolute; inset: 14px; border: 2px dashed #3d4050; border-radius: 12px; display: grid; place-items: center; text-align: center; color: #888; cursor: pointer; transition: .15s; }
+  #drop.over { border-color: #2f6fed; color: #cfe0ff; background: #1c2438; }
+  #drop.has { display: none; }
+  canvas { max-width: 100%; max-height: calc(100vh - 110px); image-rendering: pixelated; background: #000; box-shadow: 0 4px 24px #0008; display: none; }
+  canvas.show { display: block; }
+  body.dragging main::after { content: "松开以载入图片"; position: absolute; inset: 14px; display: grid; place-items: center; background: #1c2438dd; border: 2px dashed #2f6fed; border-radius: 12px; font-size: 18px; pointer-events: none; }
+</style>
+</head>
+<body>
+<header>
+  <button id="pick">选择图片…</button>
+  <label>黑色程度 <input id="dark" type="range" min="0" max="100" value="100"><output id="darkOut">100%</output></label>
+  <label>顺序 <select id="phase"><option value="0">图像在上、黑条在下</option><option value="1">黑条在上、图像在下</option></select></label>
+  <button id="download" disabled>下载 PNG</button>
+  <input id="file" type="file" accept="image/*" hidden>
+</header>
+<main>
+  <div id="drop">拖拽图片到这里，或点击选择<br><small>也可以直接 Ctrl/⌘+V 粘贴</small></div>
+  <canvas id="cv"></canvas>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const cv = $('cv'), ctx = cv.getContext('2d', { willReadFrequently: true });
+let img = null, name = 'image';
+
+function render() {
+  if (!img) return;
+  const w = img.naturalWidth, h = img.naturalHeight;
+  // 高度翻倍: 每行原图后面插入一条黑条
+  const src = document.createElement('canvas'); src.width = w; src.height = h;
+  src.getContext('2d').drawImage(img, 0, 0);
+  cv.width = w; cv.height = h * 2;
+  ctx.imageSmoothingEnabled = false;
+  const phase = +$('phase').value, darkness = $('dark').value / 100;
+  ctx.fillStyle = '#000'; ctx.fillRect(0, 0, w, h * 2);
+  for (let y = 0; y < h; y++) {
+    // 图像行
+    ctx.drawImage(src, 0, y, w, 1, 0, 2 * y + phase, w, 1);
+    // 黑条行: 用原行按黑色程度压暗 (100% = 纯黑)
+    if (darkness < 1) {
+      ctx.globalAlpha = 1 - darkness;
+      ctx.drawImage(src, 0, y, w, 1, 0, 2 * y + (1 - phase), w, 1);
+      ctx.globalAlpha = 1;
+    }
+  }
+  cv.classList.add('show'); $('drop').classList.add('has'); $('download').disabled = false;
+}
+
+function load(file) {
+  if (!file || !file.type.startsWith('image/')) return;
+  name = (file.name || 'image').replace(/\.[^.]+$/, '');
+  const url = URL.createObjectURL(file), im = new Image();
+  im.onload = () => { img = im; render(); URL.revokeObjectURL(url); };
+  im.src = url;
+}
+
+$('dark').oninput = e => { $('darkOut').textContent = e.target.value + '%'; render(); };
+['phase'].forEach(id => $(id).onchange = render);
+$('pick').onclick = $('drop').onclick = () => $('file').click();
+$('file').onchange = e => { load(e.target.files[0]); e.target.value = ''; };
+
+let depth = 0;
+addEventListener('dragenter', e => { e.preventDefault(); depth++; document.body.classList.add('dragging'); });
+addEventListener('dragleave', () => { if (--depth <= 0) { depth = 0; document.body.classList.remove('dragging'); } });
+addEventListener('dragover', e => e.preventDefault());
+addEventListener('drop', e => { e.preventDefault(); depth = 0; document.body.classList.remove('dragging'); load(e.dataTransfer.files[0]); });
+addEventListener('paste', e => { const f = [...e.clipboardData.files][0]; if (f) load(f); });
+
+$('download').onclick = () => cv.toBlob(b => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(b); a.download = name + '_interlaced.png';
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}, 'image/png');
+</script>
+</body>
+</html>
