@@ -50,12 +50,12 @@ details summary { cursor: pointer; color: var(--muted); margin: 8px 0; }
 <body>
 <main>
 <h1>宝可梦存档版本转换</h1>
-<p class="sub">在日版和美版《宝可梦 红/绿/蓝/黄》（含美版汉化）之间，以及日版、美版和韩版《宝可梦 金/银》（含各自的汉化版）之间转换存档。暂不支持《宝可梦 水晶》的存档。宝可梦、道具、进度等原样保留，名字按下面的设置重写。全部在浏览器本地处理，不上传任何文件。</p>
-<p class="sub warn">注意：新日版汉化金/银暂未发布。</p>
+<p class="sub">在日版和美版《宝可梦 红/绿/蓝/黄》（含各自的汉化版）之间，日版、美版和韩版《宝可梦 金/银》（含各自的汉化版）之间，以及日版和美版《宝可梦 水晶》（含各自的汉化版）之间转换存档。宝可梦、道具、进度等原样保留，名字按下面的设置重写。全部在浏览器本地处理，不上传任何文件。</p>
+<p class="sub warn">注意：日版汉化（红/绿/黄、金/银、水晶）暂未发布。</p>
 
 <section>
   <h2>1. 选择存档</h2>
-  <div class="drop" id="drop">点击选择或拖入 .sav 文件（红绿蓝黄或金银，32 KB 或 64 KB，带时钟数据或 3DS VC 的存档也可以；不支持水晶）<input type="file" id="file" accept=".sav,.srm,.sa1,.dat" hidden></div>
+  <div class="drop" id="drop">点击选择或拖入 .sav 文件（红绿蓝黄、金银或水晶，32 KB 或 64 KB，带时钟数据或 3DS VC 的存档也可以）<input type="file" id="file" accept=".sav,.srm,.sa1,.dat" hidden></div>
   <div id="status" style="margin-top:10px"></div>
   <div class="row hidden" id="variantRow"><span>这是：</span><span id="variantOpts"></span></div>
   <p class="hint hidden" id="variantHint"></p>
@@ -66,11 +66,17 @@ details summary { cursor: pointer; color: var(--muted); margin: 8px 0; }
   <h2>2. 转换成</h2>
   <div class="row">
     <label><input type="radio" name="target" value="JP"> 日版<span id="jpChsNote">（含日版汉化）</span></label>
-    <label><input type="radio" name="target" value="EN"> 美版（含美版汉化）</label>
+    <label><input type="radio" name="target" value="EN"> 美版<span id="enChsNote">（含美版汉化）</span></label>
     <label><input type="radio" name="target" value="KR"> 韩版（含韩版汉化）</label>
+    <label id="fixOpt"><input type="radio" name="target" value="FIX"> 仅修复位置</label>
   </div>
+  <p class="hint hidden" id="fixHint">不转换版本，只把存档的当前地图改成名人堂：继续游戏时，游戏会自己从名人堂传送到真新镇，从当前 ROM 重新读取地图。适合把存档换到别的版本或汉化版 ROM 后一继续就死机的情况。下载的文件和原文件同名，其他数据不变。<span class="warn" id="fixHof"></span></p>
+  <div id="convOpts">
   <div class="row"><span>目标游戏：</span><span id="defOpts"></span></div>
-  <p class="hint">选汉化版时，名字可以写入该汉化版才能显示的汉字，默认名也用汉化版的。</p>
+  <div class="row hidden" id="jpSizeRow"><span>日版水晶存档：</span>
+    <label><input type="radio" name="jpsize" value="64" checked> 64 KB（原版卡带）</label>
+    <label><input type="radio" name="jpsize" value="32"> 32 KB（pokecrystal_32KB 和 MBC30toMBC3 补丁）</label></div>
+  <p class="hint" id="chsHint">选汉化版时，名字可以写入该汉化版才能显示的汉字，默认名也用汉化版的。</p>
   <div class="hidden" id="g1Warp">
     <div class="row"><label><input type="checkbox" id="g1WarpBox" checked> 继续游戏时传送到真新镇（推荐）</label></div>
     <p class="hint">红绿蓝黄的存档里保存了当前地图在原游戏 ROM 里的地址，日版、美版和各汉化版的地址都不同，直接继续游戏会死机。勾选后，继续游戏时游戏会自己从名人堂传送到真新镇，重新读取地图。<span class="warn" id="g1WarpHof"></span></p>
@@ -82,9 +88,11 @@ details summary { cursor: pointer; color: var(--muted); margin: 8px 0; }
   </div>
   <p class="hint" id="boxNote"></p>
   <p class="hint" id="mailNote"></p>
+  <p class="hint" id="crystalNote"></p>
+  </div>
 </section>
 
-<section>
+<section class="convOnly">
   <h2>3. 宝可梦昵称</h2>
   <div class="row" id="nickModes"></div>
   <p class="hint" id="nickHint"></p>
@@ -93,7 +101,7 @@ details summary { cursor: pointer; color: var(--muted); margin: 8px 0; }
   </details>
 </section>
 
-<section>
+<section class="convOnly">
   <h2>4. 玩家和劲敌</h2>
   <div class="row"><span>玩家：<span class="chip" id="oldPlayer"></span></span><span>ID：<span class="chip" id="playerID"></span></span></div>
   <div id="playerEd"></div>
@@ -105,13 +113,13 @@ details summary { cursor: pointer; color: var(--muted); margin: 8px 0; }
   </div>
 </section>
 
-<section>
+<section class="convOnly">
   <h2>5. 初训家</h2>
   <p class="hint">按初训家 ID 和原名字分组。"自动"会逐字转换编码，转换不了的（如日文假名转美版、韩版）会改为 ???。</p>
   <div class="scroll"><table id="otTable"><thead><tr><th>ID</th><th>原名字</th><th>宝可梦</th><th>改为</th></tr></thead><tbody></tbody></table></div>
 </section>
 
-<section>
+<section class="convOnly">
   <h2>6. 其他名字</h2>
   <div class="row" id="boxNameRow">
     <span>盒子名：</span>
@@ -131,8 +139,10 @@ details summary { cursor: pointer; color: var(--muted); margin: 8px 0; }
 <script src="data.js"></script>
 <script>
 'use strict';
-// D is the data of the loaded save's generation: SAVDATA (Gold/Silver) or SAVDATA.g1 (Red/Green/Blue/Yellow)
-let D = SAVDATA, GEN = 2;
+// D is the data of the loaded save's game: SAVDATA (Gold/Silver), SAVDATA.g1 (Red/Green/Blue/Yellow)
+// or the Crystal view (Crystal's layouts, presets and default names; the rest from Gold/Silver)
+let D = SAVDATA, GEN = 2, CRYSTAL = false;
+const CRYSTAL_D = { ...SAVDATA, ...SAVDATA.crystal, KR: undefined };
 const C = SAVDATA.constants, TERM = 0x50, EGG = 0xfd;
 const LAYOUTS = ['JP', 'EN', 'KR'], LAYOUTS1 = ['JP', 'EN'];
 const VNAME = { JP: '日版', EN: '美版', KR: '韩版', JPCHS: '日版汉化', ENCHS: '美版汉化', KRCHS: '韩版汉化' };
@@ -148,8 +158,8 @@ let mons = [], otGroups = [], playerEd, rivalEd;
 const FULLWIDTH = { '?': '？', '!': '！', '-': '－', ',': '，', '.': '．', '(': '（', ')': '）', '/': '／', ':': '：', "'": '’', '&': '＆', ' ': '　' };
 const HALFWIDTH = Object.fromEntries(Object.entries(FULLWIDTH).map(([a, b]) => [b, a]));
 let CM, DEC, ENC;
-function setGen(g) {
-  GEN = g; D = g === 1 ? SAVDATA.g1 : SAVDATA; CM = D.charmaps;
+function setGen(g, crystal = false) {
+  GEN = g; CRYSTAL = crystal; D = g === 1 ? SAVDATA.g1 : crystal ? CRYSTAL_D : SAVDATA; CM = D.charmaps;
   DEC = { JP: CM.JP.dec, JPCHS: CM.JP.dec, EN: CM.EN.dec, ENCHS: { ...CM.EN.dec, ...CM.ENCHS.dec } };
   // a target takes its own text and the Chinese characters of its CHS build (their codes do not clash)
   ENC = { JP: CM.JP.enc, JPCHS: CM.JP.enc, EN: CM.EN.enc, ENCHS: { ...CM.ENCHS.enc, ...CM.EN.enc } };
@@ -164,7 +174,7 @@ function decodeChars(bytes, V) {
     if (b === TERM || b === 0) break; // some editors end names with $00
     if (V === 'JPCHS' && b === 0x78 && i + 2 < bytes.length) { // ぉ: species name token
       const sp = ((bytes[i + 1] & 15) << 4) | (bytes[i + 2] & 15);
-      out.push(...(D.labels.JPCHS[sp] || '?')); i += 4; continue;
+      out.push(...((D.tokenLabels || D.labels.JPCHS)[sp] || '?')); i += 4; continue;
     }
     if (V === 'JPCHS' && b === 0x77) { // ぇ: Japanese name token
       const rest = bytes.slice(i + 1);
@@ -199,14 +209,24 @@ function convertName(bytes, from, to, max) {
   if (from === 'JPCHS' && to === 'JP') bytes = jpUntoken(bytes); // CHS name tokens -> the Japanese text
   const c = decodeChars(bytes, from);
   if (!c) return null;
-  const e = encodeStr(c, to);
+  const e = encodeStr(c, to) || (to === 'JPCHS' ? jpToken(c.join('')) : null);
   return e && e.length <= max ? e : null;
+}
+// the species of a ぉ token's national Pokédex number (Gen 1: an internal index)
+const tokenSpecies = dex => D.dexToSpecies ? D.dexToSpecies[dex] : dex;
+// a Chinese name as a Japanese CHS token: ぇ + the Japanese name (preset and default names), or a species
+// name as ぉ + its Pokédex number
+function jpToken(str) {
+  const t = D.jpTokens.find(([, zh]) => zh === str);
+  if (t) return [0x77, ...t[0]];
+  const sp = (D.labels.JPCHS || []).indexOf(str), dex = sp > 0 && D.dexToSpecies ? D.dexToSpecies.indexOf(sp) : sp;
+  return sp > 0 && dex > 0 ? [0x78, 0x80 | (dex >> 4), 0x80 | (dex & 15), 0x80, 0x80] : null;
 }
 // Japanese CHS: ぇ + Japanese name -> the name; ぉ species token -> the Japanese species name
 function jpUntoken(bytes) {
   const out = [];
   for (let i = 0; i < bytes.length; i++) {
-    if (bytes[i] === 0x78 && i + 2 < bytes.length) { out.push(...D.names.JP[((bytes[i + 1] & 15) << 4) | (bytes[i + 2] & 15)]); i += 4; continue; }
+    if (bytes[i] === 0x78 && i + 2 < bytes.length) { out.push(...(D.names.JP[tokenSpecies(((bytes[i + 1] & 15) << 4) | (bytes[i + 2] & 15))] || [])); i += 4; continue; }
     if (bytes[i] === 0x77) continue;
     out.push(bytes[i]);
   }
@@ -239,6 +259,14 @@ function check(b, V) {
   return { main, back };
 }
 const gOff = (V, name) => D[V].game[name] ? D[V].game[name][0] : null;
+// the game block read with layout V looks like a game: party list and structs agree, a valid current box,
+// a terminated player name
+function sane(g, V) {
+  const pc = g[gOff(V, 'wPartyCount')], ps = gOff(V, 'wPartySpecies'), pm = gOff(V, 'wPartyMons');
+  if (pc > 6 || g[ps + pc] !== 0xff || g[gOff(V, 'wCurBox')] >= D[V].numBoxes) return false;
+  for (let i = 0; i < pc; i++) if (g[ps + i] !== EGG && g[ps + i] !== g[pm + i * 48]) return false;
+  return g.subarray(gOff(V, 'wPlayerName'), gOff(V, 'wPlayerName') + D[V].nameLen + 1).includes(TERM);
+}
 const nameField = V => D[V].nameLen + 1;
 const mailLen = V => 2 * D[V].mailLine + 1 + D[V].nameLen + 4;
 const hofMon = V => 6 + D[V].nameLen, hofTeam = V => 1 + 6 * hofMon(V) + 1;
@@ -343,7 +371,7 @@ const MODES = {
   EN: [['keep', '不转换'], ['EN', '原始英文'], ['EN5', '原始英文（前 5 个字母）'], ['ENCHS', '美版汉化']],
   KR: [['keep', '不转换'], ['KR', '原始韩文'], ['KRCHS', '韩版汉化'], ['EN', '原始英文'], ['EN5', '原始英文（前 5 个字母）']],
 };
-const MODES1 = { JP: [['keep', '不转换'], ['JP', '原始日文']], EN: [['keep', '不转换'], ['EN', '原始英文'], ['ENCHS', '美版汉化']] };
+const MODES1 = { JP: [['keep', '不转换'], ['JP', '原始日文'], ['JPCHS', '日版汉化']], EN: [['keep', '不转换'], ['EN', '原始英文'], ['ENCHS', '美版汉化']] };
 const nickMode = () => (document.querySelector('input[name=nick]:checked') || {}).value || 'keep';
 const target = () => (document.querySelector('input[name=target]:checked') || {}).value;
 // nicknames can stay only within one encoding family: Japanese <-> Japanese, or English/Korean among themselves
@@ -363,7 +391,7 @@ function nickLabel(species, egg, mode) {
 function drawModes() {
   const T = target(), box = $('nickModes'), cur = nickMode();
   box.textContent = '';
-  const modes = (GEN === 1 ? MODES1 : MODES)[T].filter(([v]) => v !== 'keep' || keepAllowed(T));
+  const modes = (GEN === 1 ? MODES1 : MODES)[T].filter(([v]) => v === 'keep' ? keepAllowed(T) : D.names[v === 'EN5' ? 'EN' : v]);
   for (const [v, t] of modes) {
     const l = document.createElement('label');
     l.innerHTML = `<input type="radio" name="nick" value="${v}"> ${t}`;
@@ -378,6 +406,13 @@ function drawModes() {
   const dropMail = GEN === 2 && SV !== T && (SV === 'JP' || T === 'JP' || (SV === 'KR' && T === 'EN'));
   $('mailNote').textContent = dropMail ? `注意：${VNAME[SV]}的信件内容无法转换成${VNAME[T]}，所有信件正文都会清空，信箱里的信件会被丢弃（宝可梦携带的信件道具保留，内容为空）。`
     : GEN === 2 && SV === 'EN' && T === 'KR' ? '信件正文会转换成韩版格式保留。' : '';
+  $('jpSizeRow').classList.toggle('hidden', !CRYSTAL || T !== 'JP');
+  $('crystalNote').innerHTML = !CRYSTAL ? '' : SV === T ? (src32() === dst32() ? '' : dst32()
+      ? '转成 32 KB：手机联动数据（后 32 KB）不保留；主角性别、GS 球的旗标移到 bank 3 末尾。'
+      : '转成 64 KB：主角性别、GS 球的旗标移回 bank 4/5，手机联动数据按新游戏的状态初始化。') :
+    `水晶的手机联动数据（日版存档的后 32 KB）不转换${T === 'JP' && !dst32() ? '，按新游戏的状态初始化' : ''}；主角性别、GS 球的旗标保留。对战塔不保留挑战进度。` +
+    (crystalToNewBark(G, SV) ? `<br><span class="warn">存档位于满金市${G[gOff(SV, 'wMapNumber')] === GOLDENROD_CITY ? '户外' : '宝可梦中心 1F'}：日版和美版的满金市宝可梦中心（日版是宝可梦通信中心）及其门前一带不同，继续游戏时会像打败四天王后一样回到若叶镇。如果不想回若叶镇，请先在满金市以外的地方存档再转换。</span>` :
+    crystalMapDiff(G, SV) && crystalMove1(G, SV, crystalMapDiff(G, SV)) ? '<br><span class="warn">存档位于宝可梦中心 2F 通信房间门口：日版和美版这里的地形不同，主角会移到交换接待员面前。</span>' : '');
   const plan = boxPlan(T), lost = plan.filter(p => p.box === null);
   const hofS = D[SV].hofTeams, hofT = D[T].hofTeams;
   $('boxNote').innerHTML = (repack(SV, T)
@@ -434,12 +469,13 @@ function editor(container, modes, def, checkInput) {
   let preT = null;
   const fillPresets = () => {
     // the preset names of the target's original and CHS games (gold and silver)
-    const T = target(); if (T === preT) return; preT = T;
+    const T = target(), TV = tvar(); if (T + TV === preT) return; preT = T + TV;
     pre.textContent = '';
     for (const v of variants(T)) D.presets[v].forEach((bytes, i) => {
       const o = document.createElement('option'); o.value = v + ':' + i;
       o.textContent = `${show(bytes, v)}（${VNAME[v]}）`; pre.appendChild(o);
     });
+    if (D.presets[TV] && D.presets[TV].length) pre.value = TV + ':0'; // start on the target game's own names
   };
   const sync = () => {
     fillPresets();
@@ -554,6 +590,8 @@ function convert1() {
   const hw = (name, bytes, len = NT) => { const o = gOff(T, name); if (o !== null) writeName(H, o, bytes, len); };
   hw('wPlayerName', playerBytes); hw('wRivalName', rivalBytes);
   for (let i = 1; i <= 6; i++) { hw(`wEnemyMon${i}OT`, []); hw(`wEnemyMon${i}Nick`, []); } // battle leftovers
+  // pokegreenCHS keeps its settings in a byte the Japanese games leave 0; other games' bytes there mean nothing to it
+  if (TV === 'JPCHS' && SVAR !== 'JPCHS') H[LT.chsOptions] = 0;
   const rs = +$('g1RivalStarter').value;
   if (rs >= 0) H[gOff(T, 'wRivalStarter')] = rs;
   const dc = mons.find(m => m.kind === 'game');
@@ -646,7 +684,119 @@ function convert1() {
   $('convertMsg').innerHTML = `<span class="ok">已生成 ${a.download}（${VNAME[T]}）</span>`;
   return out;
 }
+// the Hall of Fame warp alone, in the source's own layout (see convert1)
+function fix1() {
+  const L = D[SV], out = buf.slice(), g = L.playerName, P = L.party, po = L.partyData;
+  out[g + gOff(SV, 'wCurMap')] = 0x76; // HALL_OF_FAME
+  const nh = g + gOff(SV, 'wNumHoFTeams');
+  let note = '当前地图已改为名人堂';
+  if (!out[nh]) {
+    out[nh] = 1;
+    const n = Math.min(out[po + P.count], 6), NF = nameField(SV), to = L.hallOfFame;
+    out.fill(0, to, to + 6 * L.hofMon);
+    for (let j = 0; j < 6; j++) {
+      const o = to + j * L.hofMon;
+      if (j >= n) { out[o] = 0xff; break; }
+      out[o] = out[po + P.species + j]; out[o + 1] = out[po + P.mons + j * G1_PARTY_STRUCT + 0x21]; // level
+      out.set(out.subarray(po + P.nicks + j * NF, po + P.nicks + (j + 1) * NF), o + 2);
+    }
+    note += '，并用当前队伍写入了一条名人堂记录';
+  }
+  out[L.checksum] = cpl8(out, L.gameData, L.gameEnd - L.gameData);
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([out], { type: 'application/octet-stream' }));
+  a.download = fileName;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  $('convertMsg').innerHTML = `<span class="ok">已生成 ${a.download}（${note}）</span>`;
+  return out;
+}
+// ---------- Crystal ----------
+// Japanese banks 4-7 for a save that has none (from English): zeros plus what ErasePreviousSave writes
+// for a new game (default Easy Chat messages, empty Battle Tower, Trainer Rankings with their checksum)
+function initCrystalJPBanks(out) {
+  const L = D.JP, X = L.jpExtra;
+  out.fill(0, 0x8000, 0x10000);
+  out.set(X.ezChatData, X.ezChat);
+  out.set(X.btNamesData, X.btNames);
+  out[X.shortestMagikarp] = 0x03; out[X.shortestMagikarp + 1] = 0xe8; // 100.0 cm
+  const s = sum16(out, X.rankings, X.rankingsSum - X.rankings);
+  out[X.rankingsSum] = s >> 8; out[X.rankingsSum + 1] = s & 0xff; // big-endian
+  out.copyWithin(L.gsBallBackup, L.gsBall, X.rankingsEnd); // GS Ball flag + rankings backup
+}
+// Japanese Crystal comes as the 64 KB original (MBC30) and as 32 KB editions (MBC3: make crystal_32KB, and
+// zerofrip's MBC30toMBC3 patch), which keep the bytes of banks 4-5 that they use at the end of bank 3
+const CS32 = [0x43, 0x53, 0x33, 0x32]; // "CS32": bank 3 written by the 32 KB edition (it marks it at boot)
+const hasCS32 = () => CS32.every((b, i) => buf[D.JP.v32.sig + i] === b);
+// a 64 KB file with CS32 was last run as the 32 KB edition: its banks 4-7 are stale, bank 3 holds the data
+const src32 = () => CRYSTAL && SV === 'JP' && (buf.length < 0x10000 || hasCS32());
+const dst32 = () => CRYSTAL && target() === 'JP' && (document.querySelector('input[name=jpsize]:checked') || {}).value === '32';
+// where a save keeps the player data (gender, mobile profile), sCrystalFlags and the GS Ball flag
+function crystalPlaces(V, is32) {
+  const L = D[V];
+  if (is32) return L.v32;
+  return { crystalData: L.crystalData, crystalFlags: L.crystalFlags, gsBall: L.gsBall, gsBallBackup: L.gsBallBackup };
+}
+// Crystal data outside the game block, between the Japanese bank 4/5 and the English bank 1 places.
+// Mobile data is dropped; the Battle Tower stays empty (its records differ), as after a finished challenge.
+const GOLDENROD_POKECENTER_1F = [11, 20], GOLDENROD_CITY = 2, SPAWN_LANCE = 1;
+function crystalMove(out, H) {
+  const PS = crystalPlaces(SV, src32()), PT = crystalPlaces(target(), dst32()), n = D[SV].crystalDataLen;
+  out.set(buf.subarray(PS.crystalData, PS.crystalData + n), PT.crystalData); // gender, mobile profile
+  out[PT.gsBall] = out[PT.gsBallBackup] = buf[PS.gsBall];
+  // sCrystalFlags (only the Japanese saves keep it; 0 in a new game)
+  if (PT.crystalFlags !== undefined) for (let i = 0; i < 2; i++) out[PT.crystalFlags + i] = PS.crystalFlags !== undefined ? buf[PS.crystalFlags + i] : 0;
+  // Japanese 64 KB: also at the 32 KB places in bank 3, unmarked, as the game writes them on every save,
+  // so the first 32 KB serve the 32 KB edition (CS32 is never copied: the output's bank 3 tail starts empty)
+  if (target() === 'JP' && !dst32()) {
+    const P3 = D.JP.v32;
+    out.copyWithin(P3.crystalData, PT.crystalData, PT.crystalData + n);
+    out.copyWithin(P3.crystalFlags, PT.crystalFlags, PT.crystalFlags + 2);
+    out[P3.gsBall] = out[PT.gsBall]; out[P3.gsBallBackup] = out[PT.gsBallBackup];
+  }
+  if (SV === target()) return; // the same version: at most the save size changes
+  // Continue keeps the saved map objects (LoadMapAttributes_SkipObjects) and the blocks around the player
+  // (wScreenSave). The Goldenrod Pokémon Center 1F has other objects and another size in each version, and
+  // the area around the Pokémon Center outside differs too: continue there as after the Elite Four instead.
+  // SPAWN_LANCE makes Continue warp to New Bark Town, which loads the map and its objects from the ROM.
+  const T = target();
+  if (crystalToNewBark(H, T)) { H[gOff(T, 'wSpawnAfterChampion')] = SPAWN_LANCE; return; }
+  // other maps whose blocks differ (Pokémon Center 2F, the Ruins of Alph word rooms): move the player off
+  // the steps that differ, then rebuild the blocks around the player
+  const md = crystalMapDiff(H, T);
+  if (!md) return;
+  const mv = crystalMove1(H, T, md);
+  if (mv) setPlayerPos(H, T, ...mv);
+  const W = md.width[T], blk = md.blk[T], rows = blk.length / W, ss = gOff(T, 'wScreenSave');
+  // GetMapScreenCoords: the screen's top-left block, in a block buffer with a 3-block border
+  const cx = blockOf(H[gOff(T, 'wXCoord')]) - 3, cy = blockOf(H[gOff(T, 'wYCoord')]) - 3;
+  for (let j = 0; j < 5; j++) for (let i = 0; i < 6; i++) { // SCREEN_META_WIDTH x SCREEN_META_HEIGHT
+    const x = cx + i, y = cy + j;
+    H[ss + j * 6 + i] = x >= 0 && x < W && y >= 0 && y < rows ? blk[y * W + x] : md.border[T];
+  }
+}
+// GetMapScreenCoords: the buffer column (row) of the screen's first block for a step x (y)
+const blockOf = v => v % 2 ? (v + 1) >> 1 : (v >> 1) + 1;
+const crystalMapDiff = (g, V) => SAVDATA.crystal.mapDiffs.find(d => g[gOff(V, 'wMapGroup')] === d.map[0] && g[gOff(V, 'wMapNumber')] === d.map[1]);
+// where the player goes in the target T (null: stays): Pokémon Center 2F, only from the steps that differ
+const PC2F_STEPS = [[4, 0], [5, 0], [6, 0], [8, 0], [9, 0], [10, 0], [6, 1], [10, 1]];
+function crystalMove1(g, T, md) {
+  const x = g[gOff(T, 'wXCoord')], y = g[gOff(T, 'wYCoord')];
+  if (md.name === 'Pokecenter2F' && PC2F_STEPS.some(([a, b]) => a === x && b === y)) return [5, 3]; // in front of the trade receptionist
+  return null;
+}
+// the player's position and its copies in the player object (+4: the map border)
+function setPlayerPos(g, V, x, y) {
+  const o = gOff(V, 'wPlayerObject');
+  g[gOff(V, 'wXCoord')] = x; g[gOff(V, 'wYCoord')] = y;
+  for (const n of ['wPlayerMapX', 'wPlayerLastMapX']) g[gOff(V, n)] = x + 4;
+  for (const n of ['wPlayerMapY', 'wPlayerLastMapY']) g[gOff(V, n)] = y + 4;
+  g[o + 2] = y + 4; g[o + 3] = x + 4; // MAPOBJECT_Y_COORD, MAPOBJECT_X_COORD
+}
+// Goldenrod Pokémon Center 1F or Goldenrod City: continue in New Bark Town
+const crystalToNewBark = (g, V) => g[gOff(V, 'wMapGroup')] === 11 && [GOLDENROD_POKECENTER_1F[1], GOLDENROD_CITY].includes(g[gOff(V, 'wMapNumber')]);
 function convert() {
+  if (GEN === 1 && fixMode()) return fix1();
   if (GEN === 1) return convert1();
   const T = target(), mode = nickMode(), S = SV, LS = D[S], LT = D[T];
   const NS = nameField(S), NT = nameField(T), maxT = LT.nameLen;
@@ -654,11 +804,13 @@ function convert() {
   if (!eds.every(e => e.validate())) { $('convertMsg').innerHTML = '<span class="bad">有名字没填对，请检查标红的输入框。</span>'; return; }
   // SRAM size: Japanese and Korean ROMs have 32 KB; an English (Chinese) ROM may have 64 KB (MBC30),
   // so keep the source's size there. The RTC / VC footer follows the SRAM.
-  const srcSram = buf.length >= 0x10000 ? 0x10000 : 0x8000;
-  const dstSram = T === 'EN' ? srcSram : 0x8000;
+  // Crystal: Japanese 64 KB (banks 4-7: mobile data, the player's gender, Battle Tower), English 32 KB.
+  const srcSram = buf.length >= 0x10000 && !(CRYSTAL && S === 'EN') ? 0x10000 : 0x8000;
+  const dstSram = CRYSTAL ? (T === 'JP' && !dst32() ? 0x10000 : 0x8000) : T === 'EN' ? srcSram : 0x8000;
   const footer = buf.subarray(srcSram);
   const out = new Uint8Array(dstSram + footer.length);
-  if (dstSram > 0x8000) out.set(buf.subarray(0x8000, dstSram), 0x8000); // banks 4-7 (runtime data)
+  if (dstSram > 0x8000 && srcSram === dstSram && (!CRYSTAL || (S === T && !src32()))) out.set(buf.subarray(0x8000, dstSram), 0x8000); // banks 4-7
+  else if (CRYSTAL && T === 'JP' && dstSram > 0x8000) initCrystalJPBanks(out);
   out.set(footer, dstSram);
   out.set(buf.subarray(0, 0x600), 0);    // scratch
   const TV = tvar();
@@ -698,15 +850,16 @@ function convert() {
     const src = i < LS.numBoxes ? nameBytes(G, gOff(S, 'wBoxNames') + i * bnS, bnS) : null;
     writeName(H, gOff(T, 'wBoxNames') + i * bnT, boxMode === 'default' || !src ? dflt : conv(src, dflt, bnT - 1), bnT);
   }
-  // Magikarp record: feet/inches (English) or millimetres (Japanese, Korean)
+  // Magikarp record: feet/inches (English) or millimetres (Japanese, Korean; big-endian)
+  const mmField = V => gOff(V, 'wBestMagikarpLengthMM') ?? gOff(V, 'wBestMagikarpLength');
   const mmOf = (V, g) => {
     if (V === 'EN') return Math.round((g[gOff('EN', 'wBestMagikarpLengthFeet')] * 12 + g[gOff('EN', 'wBestMagikarpLengthInches')]) * 25.4);
-    const o = gOff(V, V === 'JP' ? 'wBestMagikarpLengthMM' : 'wBestMagikarpLength'); return (g[o] << 8) | g[o + 1];
+    const o = mmField(V); return (g[o] << 8) | g[o + 1];
   };
   if (S !== T) {
     const mm = mmOf(S, G);
     if (T === 'EN') { const inches = Math.round(mm / 25.4); H[gOff('EN', 'wBestMagikarpLengthFeet')] = Math.floor(inches / 12); H[gOff('EN', 'wBestMagikarpLengthInches')] = inches % 12; }
-    else { const o = gOff(T, T === 'JP' ? 'wBestMagikarpLengthMM' : 'wBestMagikarpLength'); H[o] = mm >> 8; H[o + 1] = mm & 0xff; }
+    else { const o = mmField(T); H[o] = mm >> 8; H[o + 1] = mm & 0xff; }
   }
   // party, day care
   for (const m of mons) {
@@ -748,6 +901,9 @@ function convert() {
     out.set(buf.subarray(s[0], s[0] + Math.min(s[1], tsz)), toff);
   }
   writeName(out, LT.mgPartnerName, conv(nameBytes(buf, LS.mgPartnerName, NS), qq), NT);
+  // English Crystal CHS: sENGMark (1: English species names) means something only from the CHS build itself
+  if (CRYSTAL && LT.engMark !== undefined) out[LT.engMark] = SVAR === 'ENCHS' && TV === 'ENCHS' ? buf[LS.engMark] : 0;
+  if (CRYSTAL) crystalMove(out, H);
   // link battle records: 5 x (ID 2, name, wins/losses/draws 6)
   for (let i = 0; i < 5; i++) {
     const so = LS.linkRecord + i * linkRec(S), to = LT.linkRecord + i * linkRec(T);
@@ -828,7 +984,6 @@ function guessVariant() {
     const chs = names.some(n => n.some(b => b > 0 && b < TERM) && decodeChars(n, 'ENCHS'));
     return { v: chs ? 'ENCHS' : 'EN', sure: true };
   }
-  if (SV === 'JP' && GEN === 1) return { v: 'JP', sure: true }; // no Japanese-based Gen 1 CHS
   if (SV === 'JP') {
     // Japanese CHS names use the name tokens ぇ ($77) and ぉ ($78)
     const chs = names.some(n => n[0] === 0x77 || n[0] === 0x78);
@@ -852,8 +1007,7 @@ function drawVariant(g) {
   box.querySelectorAll('input').forEach(r => r.onchange = () => { SVAR = r.value; buildEditors(); autoDefaults(); drawModes(); });
   $('variantRow').classList.remove('hidden');
   const h = $('variantHint'); h.classList.remove('hidden');
-  h.textContent = GEN === 1 && SV === 'JP' ? '日版红绿蓝黄没有基于日版的汉化，按日版原版处理。'
-    : SV !== 'KR'
+  h.textContent = SV !== 'KR'
     ? `按名字的编码判断为${VNAME[g.v]}存档。名字只用来显示和转换，选错不影响宝可梦等数据。`
     : `韩版和韩版汉化的存档格式与编码完全相同，无法从文件区分，请按实际情况选择。` +
       (g.sure ? `（根据昵称和名字猜测为${VNAME[g.v]}：韩文种类名 ${g.kr} 个、汉化种类名 ${g.chs} 个）` : '（存档里没有可供判断的昵称，默认按韩版）');
@@ -867,36 +1021,56 @@ function load(file) {
     buf = new Uint8Array(r.result);
     const st = $('status');
     if (buf.length < 0x8000) { st.innerHTML = '<span class="bad">文件太小：存档至少有 32 KB。</span>'; $('editor').classList.add('hidden'); return; }
-    setGen(2);
-    const res = Object.fromEntries(LAYOUTS.map(v => [v, check(buf, v)]));
-    SV = LAYOUTS.find(v => res[v].main) || LAYOUTS.find(v => res[v].back);
+    // Gold/Silver first, then Crystal (other checksum places or block lengths), then Red/Green/Blue/Yellow
+    // (a valid main save wins over another game's valid backup: an English Crystal save can pass as a
+    // Japanese Gold backup)
+    // All of them keep the checksum at 01:AD0D but sum blocks of different lengths, and the unused bytes
+    // after a short block are usually 0: so also ask for a party and a current box that make sense.
+    const cands = [];
+    for (const crystal of [false, true]) {
+      setGen(2, crystal);
+      for (const v of crystal ? ['JP', 'EN'] : LAYOUTS) {
+        const r = check(buf, v);
+        if (r.main && !sane(readGame(buf, v, false), v)) r.main = false;
+        if (r.back && !sane(readGame(buf, v, true), v)) r.back = false;
+        cands.push({ crystal, v, r });
+      }
+    }
+    const hit = cands.find(c => c.r.main) || cands.find(c => c.r.back);
+    let res; SV = null;
+    if (hit) { setGen(2, hit.crystal); SV = hit.v; res = { [SV]: hit.r }; }
     if (SV) {
       G = readGame(buf, SV, !res[SV].main);
-      st.innerHTML = `<span class="ok">读取成功：${file.name}，识别为${VNAME[SV]}金银格式的存档。</span>` + (res[SV].main ? '' : '<br><span class="warn">主存档损坏，改用备份存档。</span>');
+      st.innerHTML = `<span class="ok">读取成功：${file.name}，识别为${VNAME[SV]}${CRYSTAL ? '水晶' : '金银'}格式的存档。</span>` + (res[SV].main ? '' : '<br><span class="warn">主存档损坏，改用备份存档。</span>') +
+        (src32() ? (buf.length < 0x10000 ? '<br>这是 32 KB 的日版水晶存档（pokecrystal_32KB 或 MBC30toMBC3 补丁），主角性别等在 bank 3 末尾。'
+          : '<br>这份 64 KB 存档最后是在 32 KB 版（pokecrystal_32KB）上运行的（bank 3 有 CS32 标记）：主角性别等取 bank 3 末尾的，后 32 KB 的手机联动数据已失效。') : '');
     } else {
       setGen(1);
       SV = LAYOUTS1.find(v => check1(buf, v));
-      if (!SV) { setGen(2); st.innerHTML = '<span class="bad">无法识别：不是有效的红绿蓝黄（日版、美版）或金银（日版、美版、韩版）存档。暂不支持水晶的存档。</span>'; $('editor').classList.add('hidden'); return; }
+      if (!SV) { setGen(2); st.innerHTML = '<span class="bad">无法识别：不是有效的红绿蓝黄（日版、美版）、金银（日版、美版、韩版）或水晶（日版、美版）存档。</span>'; $('editor').classList.add('hidden'); return; }
       G = buf.slice(D[SV].playerName, D[SV].playerName + D[SV].gameLen);
       st.innerHTML = `<span class="ok">读取成功：${file.name}，识别为${VNAME[SV]}红绿蓝黄格式的存档。</span>`;
     }
-    document.querySelector('input[name=target][value=KR]').parentElement.classList.toggle('hidden', GEN === 1);
+    document.querySelector('input[name=target][value=KR]').parentElement.classList.toggle('hidden', GEN === 1 || CRYSTAL);
+    $('fixOpt').classList.toggle('hidden', GEN !== 1);
+    setFixMode(false);
     $('boxNameRow').classList.toggle('hidden', GEN === 1);
     $('otherHint').classList.toggle('hidden', GEN === 1);
-    $('jpChsNote').classList.toggle('hidden', GEN === 1);
     $('g1Warp').classList.toggle('hidden', GEN !== 1);
     $('g1RivalRow').classList.toggle('hidden', GEN !== 1);
     if (GEN === 1) drawRivalStarter();
     if (GEN === 1) {
       $('g1WarpBox').checked = true; $('g1NoWarp').classList.add('hidden');
-      $('g1WarpHof').textContent = G[gOff(SV, 'wNumHoFTeams')] ? '' :
-        '这个存档还没有名人堂记录，传送需要名人堂次数至少为 1：转换时会用当前队伍写入一条名人堂记录。' +
+      $('g1WarpHof').textContent = $('fixHof').textContent = G[gOff(SV, 'wNumHoFTeams')] ? '' :
+        '这个存档还没有名人堂记录，传送需要名人堂次数至少为 1：处理时会用当前队伍写入一条名人堂记录。' +
         '游戏不会因此当作已经通关（剧情进度看的是事件，不看名人堂次数），只有两点不同：电脑里提前出现「宝可梦联盟」，可以看到这条记录；' +
         '以后真正打败冠军时，那次的记录会排在第 2 条。';
     }
+    document.querySelector(`input[name=jpsize][value="${src32() ? 32 : 64}"]`).checked = true; // keep the edition by default
     collect();
-    const g = guessVariant(); SVAR = g.v; drawVariant(g); defTouched = false;
-    document.querySelector(`input[name=target][value=${SV !== 'EN' ? 'EN' : GEN === 1 ? 'JP' : 'KR'}]`).checked = true;
+    const g = guessVariant();
+    SVAR = g.v; drawVariant(g); defTouched = false;
+    document.querySelector(`input[name=target][value=${SV !== 'EN' ? 'EN' : GEN === 1 || CRYSTAL ? 'JP' : 'KR'}]`).checked = true;
     buildEditors(); autoDefaults();
     drawModes();
     $('editor').classList.remove('hidden');
@@ -910,7 +1084,19 @@ fileInput.onchange = () => fileInput.files[0] && load(fileInput.files[0]);
 drop.ondragover = e => { e.preventDefault(); drop.classList.add('over'); };
 drop.ondragleave = () => drop.classList.remove('over');
 drop.ondrop = e => { e.preventDefault(); drop.classList.remove('over'); if (e.dataTransfer.files[0]) load(e.dataTransfer.files[0]); };
+// Gen 1 "fix the location only": no conversion, the other options are hidden
+const fixMode = () => target() === 'FIX';
+function setFixMode(on) {
+  $('fixHint').classList.toggle('hidden', !on);
+  $('convOpts').classList.toggle('hidden', on);
+  document.querySelectorAll('.convOnly').forEach(e => e.classList.toggle('hidden', on));
+  $('convert').textContent = on ? '修复并下载' : '转换并下载';
+  $('convertMsg').textContent = '';
+}
+document.querySelectorAll('input[name=jpsize]').forEach(r => r.onchange = () => drawModes());
 document.querySelectorAll('input[name=target]').forEach(r => r.onchange = () => {
+  setFixMode(fixMode());
+  if (fixMode()) return;
   drawModes(); playerEd.refresh(); rivalEd.refresh(); otGroups.forEach(g => g.ed.refresh()); autoDefaults();
 });
 function refreshEditors() { if (!playerEd) return; playerEd.refresh(); rivalEd.refresh(); otGroups.forEach(g => g.ed.refresh()); autoDefaults(); }
