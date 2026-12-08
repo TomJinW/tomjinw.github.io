@@ -201,7 +201,7 @@
     try {
       U.handOverRom(variantOf(current.variant).romName, romFor(current.variant));
     } catch (e) {
-      show('err', '没能把 ROM 交给试玩页面（浏览器存储空间不足或被禁用）。请下载汉化 ROM 后拖进试玩页面。');
+      alert('没能把 ROM 交给试玩页面（浏览器存储空间不足或被禁用）。请先下载汉化 ROM，再拖进试玩页面。');
       return;
     }
     if (!window.open('play.html#from-patcher', '_blank')) location.href = 'play.html#from-patcher';
