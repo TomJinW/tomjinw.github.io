@@ -62,7 +62,7 @@
   async function chooseEdition(e) {
     const token = ++loading;
     current.edition = e;
-    $('btn-vc').disabled = $('btn-rom').disabled = true;
+    $('btn-vc').disabled = $('btn-rom').disabled = $('btn-play').disabled = true;
     if (!current.bases[e.key]) $('out-rom').textContent = '正在打补丁…';
     try {
       await baseOf(e);
@@ -107,7 +107,7 @@
     U.markLogo(current.logo);
     const variant = variantOf(current.variant);
     const rom = romFor(current.variant);
-    $('btn-rom').disabled = false;
+    $('btn-rom').disabled = $('btn-play').disabled = false;
     $('btn-rom').textContent = `下载汉化 ROM（${variant.romName}）`;
     const parts = [];
     if (e.variants.length > 1) parts.push(variant.label);
@@ -191,6 +191,20 @@
     } catch (e) {
       show('err', '出错了：' + e.message);
     }
+  });
+
+  // play.html: the ROM is handed over in localStorage (written synchronously, so it
+  // works whether the browser opens a new tab or, like some in-app browsers, the same
+  // one); play.html removes it as soon as it has read it.
+  $('btn-play').addEventListener('click', () => {
+    if (!current) return;
+    try {
+      U.handOverRom(variantOf(current.variant).romName, romFor(current.variant));
+    } catch (e) {
+      show('err', '没能把 ROM 交给试玩页面（浏览器存储空间不足或被禁用）。请下载汉化 ROM 后拖进试玩页面。');
+      return;
+    }
+    if (!window.open('play.html#from-patcher', '_blank')) location.href = 'play.html#from-patcher';
   });
 
   // ---------- file picker and drag and drop ----------

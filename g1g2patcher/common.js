@@ -171,6 +171,29 @@ window.ChsUI = (function () {
   function hideChangelog() { $('changelog').hidden = true; }
 
   // ---------- once, on load ----------
+  // the ROM for play.html, through localStorage (as a byte string: 1 char per byte)
+  const PLAY_KEY = 'chs-play-rom';
+  function handOverRom(name, rom) {
+    let s = '';
+    for (let i = 0; i < rom.length; i += 0x8000) s += String.fromCharCode.apply(null, rom.subarray(i, i + 0x8000));
+    localStorage.removeItem(PLAY_KEY);
+    localStorage.setItem(PLAY_KEY, JSON.stringify({ name, rom: s }));
+  }
+  function takeRom() {
+    let v;
+    try {
+      v = localStorage.getItem(PLAY_KEY);
+      localStorage.removeItem(PLAY_KEY);
+    } catch (e) {
+      return null;
+    }
+    if (!v) return null;
+    const { name, rom: s } = JSON.parse(v);
+    const rom = new Uint8Array(s.length);
+    for (let i = 0; i < s.length; i++) rom[i] = s.charCodeAt(i);
+    return { name, rom };
+  }
+
   function init() {
     $('changelog').addEventListener('toggle', async () => {
       const d = $('changelog');
@@ -217,6 +240,6 @@ window.ChsUI = (function () {
   return {
     $, el, LOGO_NAMES, REGION_NAMES, TRANSPORTER, TRANSPORTER_TITLE, isGen1, editionName, transporterNote,
     transporterLocale, loadData, fetchBytes, download, released, renderEditions, renderVariants, markVariant,
-    renderLogo, markLogo, onLogo, showChangelog, hideChangelog, init, applyJpTexts, renderRomList,
+    renderLogo, markLogo, onLogo, showChangelog, hideChangelog, init, applyJpTexts, renderRomList, handOverRom, takeRom,
   };
 })();

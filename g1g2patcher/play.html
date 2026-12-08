@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>试玩 · 宝可梦 第一、二世代 汉化补丁</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>在浏览器里试玩</h1>
+  <p class="sub">用 EmulatorJS（gambatte 核心）在浏览器里运行汉化 ROM。ROM 不会上传到任何地方。</p>
+
+  <a class="nav" href="index.html">← 还没有汉化 ROM？回到首页打补丁
+    <small>在首页打完补丁后点“在浏览器里试玩”，会直接在这里打开。</small></a>
+
+  <label id="drop" for="file">
+    <strong>把汉化 ROM 拖到这里</strong>
+    <span>或点击选择文件（.gb / .gbc）</span>
+  </label>
+  <input id="file" type="file" accept=".gb,.gbc,.sgb,.bin,application/octet-stream">
+
+  <section id="now" class="card" hidden>
+    <p id="status" class="status"></p>
+    <div id="game-wrap"><div id="game"></div></div>
+    <p class="muted">要换一个 ROM，请刷新本页。</p>
+  </section>
+
+  <section class="card">
+    <h2>说明</h2>
+    <ul>
+      <li><strong>键盘</strong>：方向键 = 十字键，Z = A，X = B，Enter = START，V = SELECT（可在模拟器菜单的“控制设置”里改）。手机上会显示触屏按键，也支持手柄。</li>
+      <li><strong>存档</strong>：游戏内存档保存在这个浏览器里（每 30 秒写入一次，暂停时也会写入），下次打开同一个 ROM 会自动读取。在游戏里存档后，请等半分钟或先点暂停再关页面。清除网站数据或换浏览器就没有了，需要保留请用模拟器菜单里的“导出存档文件”，得到的 .srm 就是存档数据，改成 .sav 一般就能给其他模拟器用（金、银、水晶的文件末尾多了时钟数据，大多数模拟器都能读）。</li>
+      <li><strong>时钟</strong>：金、银、水晶的游戏内时钟跟随电脑时间。</li>
+      <li><strong>画面</strong>：黑白游戏默认按 GBC 的内置配色上色，和插在 GBC 上看到的一样；想看黑白或换配色，可以在模拟器菜单的“设置”里改 GB Colorization。不支持 SGB 边框。</li>
+      <li>这里只是方便试玩，准确度以 SameBoy、mGBA、真机等为准。</li>
+    </ul>
+    <p class="muted">模拟器：<a href="https://github.com/EmulatorJS/EmulatorJS">EmulatorJS</a> 4.2.3，核心 <a href="https://github.com/libretro/gambatte-libretro">gambatte-libretro</a>，均按 GPL 发布（<a href="emulatorjs/LICENSE">许可证</a>）；本站只原样附带官方发布的文件，源码见上面的链接。</p>
+  </section>
+</main>
+<script src="patcher.js"></script>
+<script src="common.js"></script>
+<script src="play.js"></script>
+</body>
+</html>

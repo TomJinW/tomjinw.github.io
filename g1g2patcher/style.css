@@ -106,3 +106,5 @@ a { color: var(--accent); }
 .guide { font-size: 14px; }
 .guide li { margin: 4px 0; }
 code.file { white-space: nowrap; word-break: normal; }
+#game-wrap { width: 100%; max-width: 640px; margin: 12px auto 0; }
+#game { width: 100%; aspect-ratio: 10 / 9; }
