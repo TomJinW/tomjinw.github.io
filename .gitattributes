@@ -1,0 +1,2 @@
+# g1g2patcher: keep every file byte for byte (the 3DS VC .patch/config.ini files are CRLF)
+g1g2patcher/** -text
