@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>只下载 BPS 补丁 · 宝可梦 第一、二世代 汉化补丁</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>只下载 BPS 补丁</h1>
+  <p class="sub">选好版本后下载 BPS 补丁，用 Floating IPS、RomPatcher.js 等工具打到对应的原版 ROM 上。BPS 会核对原版，原版不对时补丁工具会拒绝。这里不提供 3DS VC 补丁包。</p>
+
+  <a class="nav" href="index.html">← 有原版 ROM？回到首页直接在浏览器里打补丁
+    <small>首页可以直接下载汉化 ROM 和 3DS VC 补丁包。</small></a>
+
+  <section class="card">
+    <h2>原版</h2>
+    <div id="version-picker"></div>
+    <p class="muted" data-jp="not-out">日版汉化暂未推出。</p>
+  </section>
+
+  <section id="options" class="card" hidden>
+    <h2>选项</h2>
+    <div id="opt-edition" class="option" hidden>
+      <div class="label">版本</div>
+      <p class="muted" id="edition-intro"></p>
+      <div id="titles" class="logos titles"></div>
+      <p class="muted" id="edition-note"></p>
+      <div id="opt-style" hidden>
+        <div class="label">画面</div>
+        <div id="styles"></div>
+      </div>
+      <figure id="style-image" class="style-image" hidden>
+        <img id="style-image-img" alt="">
+        <figcaption class="muted" id="style-image-caption"></figcaption>
+      </figure>
+      <div id="pokedex" class="pokedex" hidden>
+        <div id="pokedex-figs" class="pokedex-figs"></div>
+        <p class="muted" id="pokedex-note"></p>
+      </div>
+      <details id="diff-table" hidden><summary>版本区别对照表</summary><img id="diff-img" class="diff" alt="版本区别对照表"></details>
+    </div>
+    <div id="opt-variant" class="option" hidden>
+      <div class="label">存档版本</div>
+      <div id="variants"></div>
+    </div>
+    <div id="opt-logo" class="option" hidden>
+      <div class="label">标题画面 logo</div>
+      <div class="logos">
+        <button type="button" class="logo" data-logo="00"><img id="logo-00" alt="精灵宝可梦 logo 的标题画面"><div>精灵宝可梦</div></button>
+        <button type="button" class="logo" data-logo="a0"><img id="logo-a0" alt="宝可梦 logo 的标题画面"><div>宝可梦</div></button>
+      </div>
+    </div>
+    <div id="opt-transporter" class="option" hidden>
+      <label class="check"><input type="checkbox" id="transporter">
+        <span id="transporter-label">附带“宝可梦虚拟传送”的地区设置
+          <small id="transporter-note"></small></span>
+      </label>
+    </div>
+    <details id="changelog" hidden><summary id="changelog-title">更新说明</summary><div class="changelog" id="changelog-body"></div></details>
+  </section>
+
+  <section id="download" class="card" hidden>
+    <h2>下载</h2>
+    <dl class="info" id="bps-info"></dl>
+    <div class="buttons"><button type="button" id="btn-bps" class="btn primary">下载 BPS 补丁</button></div>
+  </section>
+
+  <section class="card">
+    <h2>下载全部 BPS 补丁</h2>
+    <p class="muted">把这个站点的全部 BPS 补丁打成一个 zip，按原版分文件夹，附一份说明.txt，写明每个补丁对应的版本、需要的原版和打完后的 MD5。</p>
+    <details id="all-guide"><summary>各版本是做什么的</summary>
+      <ul class="guide">
+        <li data-jp="out" hidden><b>日版汉化</b>（日版 红 1.1、绿 1.1、蓝、黄 1.3、金 1.1、银 1.1、水晶）：基于日版程序的汉化，能与日文版联机、继承日文版存档。日版水晶另有 32KB 存档版（MBC3）给只支持 32KB 存档的烧录卡，去除了除 GS 球事件以外的手机联动功能。</li>
+        <li><b>宝可梦·红 / 蓝 / 黄</b>（美版红、蓝、黄）：美版英文版的直接汉化，内容接近美版。</li>
+        <li><b>精灵宝可梦·红 / 绿 / 蓝</b>（美版红；绿和蓝都用美版蓝）：以美版程序制作、内容接近原日版（宝可梦分布、NPC 交换、立绘等）。</li>
+        <li><b>精灵宝可梦·皮卡丘</b>（美版黄）：Logo 等图像和部分专有名词接近日版，其余与宝可梦·黄相同；另有颜色可切换版，可在设置里切换日版 / 黑白 / 美版配色。</li>
+        <li><b>彩色版</b>（精灵宝可梦·红 / 绿 / 蓝）：GBC 专用，彩色地图与战斗画面、战斗经验条。Gen1 图像版沿用第一世代立绘；Gen2 图像版换成金 / 银 / 水晶的立绘。</li>
+        <li><b>金 / 银</b>（美版金、银）：GBC 专用版（MBC3，32KB 存档）推荐，3DS VC 也用它；GB/GBC 共通版（MBC30，64KB 存档）只在用黑白 GB / SGB 实机时选。</li>
+        <li><b>水晶</b>（美版水晶 1.1）：GBC 专用。</li>
+        <li><b>logo</b>（美版金银水晶）：默认「精灵宝可梦」，文件名带 <code>_pokemon-logo</code> 的是「宝可梦」logo。</li>
+        <li>第一世代美版汉化的所有版本都基于美版程序，可以和国际版及基于国际版的汉化版联机，不能和日文版联机。</li>
+      </ul>
+    </details>
+    <div class="buttons"><button type="button" id="btn-all" class="btn">下载全部 BPS 补丁（.zip）</button></div>
+    <p class="out" id="all-out"></p>
+  </section>
+
+  <section class="card">
+    <h2>怎么打补丁</h2>
+    <ul>
+      <li>准备上面写明的原版 ROM（No-Intro 名称、MD5），用 Floating IPS、RomPatcher.js 等支持 BPS 的工具把补丁打上去。</li>
+      <li>打完后可以核对 ROM 的 MD5，应与“打完后 MD5”相同。</li>
+      <li>需要 3DS VC 补丁包、或者想在浏览器里直接打补丁，请回到<a href="index.html">首页</a>拖入原版 ROM。</li>
+    </ul>
+  </section>
+</main>
+<script src="patcher.js"></script>
+<script src="common.js"></script>
+<script src="bps.js"></script>
+</body>
+</html>

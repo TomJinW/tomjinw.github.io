@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>宝可梦 第一、二世代 汉化补丁</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>宝可梦 第一、二世代 汉化补丁</h1>
+  <p class="sub">选择你自己的原版 ROM，在浏览器里打上汉化补丁。ROM 不会上传到任何地方。</p>
+
+  <label id="drop" for="file">
+    <strong>把原版 ROM 拖到这里</strong>
+    <span>或点击选择文件（.gb / .gbc）</span>
+  </label>
+  <input id="file" type="file" accept=".gb,.gbc,.sgb,.bin,application/octet-stream">
+
+  <a class="nav" href="bps.html">没有在本页打补丁的条件？只下载 BPS 补丁 →
+    <small>在新页面里选版本、看预览和更新说明，下载补丁后用 Floating IPS、RomPatcher.js 等工具自己打。</small></a>
+
+  <section id="result" class="card" hidden>
+    <p id="status" class="status"></p>
+    <table>
+      <tr><th>文件</th><td id="r-file"></td></tr>
+      <tr><th>MD5</th><td><code id="r-md5"></code></td></tr>
+      <tr id="row-chs" hidden><th>汉化版本</th><td id="r-chs"></td></tr>
+    </table>
+    <details id="changelog" hidden><summary id="changelog-title">更新说明</summary><div class="changelog" id="changelog-body"></div></details>
+  </section>
+
+  <section id="options" class="card" hidden>
+    <h2>选项</h2>
+    <div id="opt-edition" class="option" hidden>
+      <div class="label">版本</div>
+      <p class="muted" id="edition-intro"></p>
+      <div id="titles" class="logos titles"></div>
+      <p class="muted" id="edition-note"></p>
+      <div id="opt-style" hidden>
+        <div class="label">画面</div>
+        <div id="styles"></div>
+      </div>
+      <figure id="style-image" class="style-image" hidden>
+        <img id="style-image-img" alt="">
+        <figcaption class="muted" id="style-image-caption"></figcaption>
+      </figure>
+      <div id="pokedex" class="pokedex" hidden>
+        <div id="pokedex-figs" class="pokedex-figs"></div>
+        <p class="muted" id="pokedex-note"></p>
+      </div>
+      <details id="diff-table" hidden><summary>版本区别对照表</summary><img id="diff-img" class="diff" alt="版本区别对照表"></details>
+    </div>
+    <div id="opt-variant" class="option" hidden>
+      <div class="label">存档版本</div>
+      <div id="variants"></div>
+    </div>
+    <div id="opt-logo" class="option" hidden>
+      <div class="label">标题画面 logo</div>
+      <div class="logos">
+        <button type="button" class="logo" data-logo="00"><img id="logo-00" alt="精灵宝可梦 logo 的标题画面"><div>精灵宝可梦</div></button>
+        <button type="button" class="logo" data-logo="a0"><img id="logo-a0" alt="宝可梦 logo 的标题画面"><div>宝可梦</div></button>
+      </div>
+    </div>
+    <div id="opt-transporter" class="option" hidden>
+      <label class="check"><input type="checkbox" id="transporter">
+        <span id="transporter-label">VC 包加入“宝可梦虚拟传送”的地区设置
+          <small id="transporter-note"></small></span>
+      </label>
+    </div>
+  </section>
+
+  <section id="download" class="card" hidden>
+    <h2>下载</h2>
+    <div class="buttons">
+      <button type="button" id="btn-vc" class="btn primary">下载 3DS VC 补丁包（.zip）</button>
+      <button type="button" id="btn-rom" class="btn">下载汉化 ROM</button>
+    </div>
+    <p class="out" id="out-rom"></p>
+    <p class="out" id="out-vc"></p>
+  </section>
+
+  <section class="card">
+    <h2>支持的原版 ROM</h2>
+    <ul>
+      <li data-jp="not-out"><b>日版汉化</b>：<s>日版 红 1.1、绿 1.1、蓝、黄 1.3、金 1.1、银 1.1、水晶</s>（日版汉化暂未推出）</li>
+      <li data-jp="out" hidden><b>日版汉化</b>：日版 红 1.1、绿 1.1、蓝、黄 1.3、金 1.1、银 1.1、水晶</li>
+      <li><b>美版汉化</b>：美版 红、蓝、黄（可做出宝可梦·红蓝黄、精灵宝可梦·红绿蓝、皮卡丘及彩色版），金、银、水晶 1.1</li>
+    </ul>
+    <p class="muted" data-jp="not-out">美版水晶 1.0、欧洲各语言版等其他 ROM 都不支持。</p>
+    <p class="muted" data-jp="out" hidden>日版红、绿的 1.0 版，日版黄的 1.0–1.2 版，日版金、银的 1.0 版，美版水晶 1.0，欧洲各语言版等其他 ROM 都不支持。</p>
+    <details id="rom-info"><summary>原版 ROM 信息（No-Intro 命名）</summary>
+      <p class="muted">文件名不影响识别，网页按 MD5 判断；名称和校验值与 No-Intro 的 Game Boy / Game Boy Color DAT 一致。</p>
+      <div id="rom-list"></div>
+    </details>
+  </section>
+
+  <section class="card">
+    <h2>怎么用</h2>
+    <ul>
+      <li><b>3DS</b>：先安装页面上写明的那一版 VC 游戏（例如精灵宝可梦·红用法文版红），把补丁包里的 <code>luma</code> 文件夹拷到 SD 卡根目录（与原有的 luma 文件夹合并），并在 Luma3DS 设置中开启 “Enable game patching”。</li>
+      <li><b>模拟器 / 烧录卡</b>：使用“下载汉化 ROM”，并按卡带支持的存档大小选择存档版本。</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>下载本站</h2>
+    <p class="muted">把这个网页的全部文件（页面、补丁、截图，不含任何 ROM）打成一个 zip，可以离线保存，或者放到自己的网页空间做镜像。用法见 zip 里的说明。</p>
+    <p class="muted">直接双击 index.html 打开时，浏览器出于安全限制读不到补丁，所以 zip 里附了三个电脑系统的本地服务端脚本：macOS 双击 <code class="file">start-mac.command</code>、Windows 双击 <code class="file">start-windows.bat</code>、Linux 运行 <code class="file">start-linux.sh</code>（都需要已安装 Python 3）。脚本会在本机开一个只有自己能访问的服务（默认端口 47321），并自动用浏览器打开网页。</p>
+    <div class="buttons"><button type="button" id="btn-site" class="btn">下载本站（.zip）</button></div>
+    <p class="out" id="site-out"></p>
+  </section>
+</main>
+<script src="patcher.js"></script>
+<script src="common.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

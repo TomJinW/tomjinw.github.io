@@ -1,0 +1,1009 @@
+{
+ "changelogs": {
+  "gs": "金·银",
+  "crystal": "水晶",
+  "rgb": "红·绿·蓝",
+  "yellow": "黄·皮卡丘"
+ },
+ "versions": [
+  {
+   "id": "red",
+   "game": "red",
+   "region": "jp",
+   "name": "日版红 1.1",
+   "srcMd5": "4c44844f8d5aa3305a0cf2c95cf96333",
+   "srcSize": 524288,
+   "noIntro": "Pocket Monsters - Aka (Japan) (Rev 1) (SGB Enhanced).gb",
+   "srcCrc32": "B77BE1E0",
+   "srcSha1": "ef74c79cded14204ac79e77f4964d9cb25003120",
+   "released": false
+  },
+  {
+   "id": "green",
+   "game": "green",
+   "region": "jp",
+   "name": "日版绿 1.1",
+   "srcMd5": "16ddd8897092936fbc0e286c6a6b23a2",
+   "srcSize": 524288,
+   "noIntro": "Pocket Monsters - Midori (Japan) (Rev 1) (SGB Enhanced).gb",
+   "srcCrc32": "37AE8DC4",
+   "srcSha1": "4b97cd44aa3f0dd290bfe7b3ac17b7bd8270897b",
+   "released": false
+  },
+  {
+   "id": "blue",
+   "game": "blue",
+   "region": "jp",
+   "name": "日版蓝",
+   "srcMd5": "c1adf0a77809ac91d905a4828888a2f0",
+   "srcSize": 524288,
+   "noIntro": "Pocket Monsters - Ao (Japan) (SGB Enhanced).gb",
+   "srcCrc32": "E4468D14",
+   "srcSha1": "0da501e3e5c51ab8fef55b092dcdd7e6b050e424",
+   "released": false
+  },
+  {
+   "id": "yellow",
+   "game": "yellow",
+   "region": "jp",
+   "name": "日版黄 1.3",
+   "srcMd5": "90ae2ea218f8e21afa678c6a4e7b6013",
+   "srcSize": 1048576,
+   "noIntro": "Pocket Monsters - Pikachu (Japan) (Rev 3) (SGB Enhanced).gb",
+   "srcCrc32": "E9E6483A",
+   "srcSha1": "a40298a8123613ee60cd7aab204d788b8425976e",
+   "released": false
+  },
+  {
+   "id": "gold",
+   "game": "gold",
+   "region": "jp",
+   "name": "日版金 1.1",
+   "srcMd5": "79aece8a042e4fa57aba9455c4d21a97",
+   "srcSize": 1048576,
+   "noIntro": "Pocket Monsters Kin (Japan) (Rev 1) (SGB Enhanced) (GB Compatible).gbc",
+   "srcCrc32": "4EF7F2A5",
+   "srcSha1": "a222402235d484ee8e39f3f31bae57cf13daf585",
+   "released": false
+  },
+  {
+   "id": "silver",
+   "game": "silver",
+   "region": "jp",
+   "name": "日版银 1.1",
+   "srcMd5": "75519c8b57cea3ac91133b3dec7658de",
+   "srcSize": 1048576,
+   "noIntro": "Pocket Monsters Gin (Japan) (Rev 1) (SGB Enhanced) (GB Compatible).gbc",
+   "srcCrc32": "0AEA5383",
+   "srcSha1": "a11d5ddc26eb826086593f82370b15d16404d33e",
+   "released": false
+  },
+  {
+   "id": "crystal",
+   "game": "crystal",
+   "region": "jp",
+   "name": "日版水晶",
+   "srcMd5": "9c3ae66bffb28ea8ed2896822da02992",
+   "srcSize": 2097152,
+   "noIntro": "Pocket Monsters - Crystal Version (Japan).gbc",
+   "srcCrc32": "270C4ECC",
+   "srcSha1": "95127b901bbce2407daf43cce9f45d4c27ef635d",
+   "released": false
+  },
+  {
+   "id": "gold_us",
+   "game": "gold",
+   "region": "us",
+   "name": "美版金",
+   "srcMd5": "a6924ce1f9ad2228e1c6580779b23878",
+   "srcSize": 2097152,
+   "noIntro": "Pokemon - Gold Version (USA, Europe) (SGB Enhanced) (GB Compatible).gbc",
+   "srcCrc32": "6BDE3C3E",
+   "srcSha1": "d8b8a3600a465308c9953dfa04f0081c05bdcb94",
+   "editions": [
+    {
+     "key": "main",
+     "title": null,
+     "style": null,
+     "notes": [],
+     "bps": [
+      {
+       "variant": "mbc3",
+       "logo": "00",
+       "file": "patches/gold_us/bps/pokegold_chs_us.bps",
+       "name": "pokegold_chs_us.bps",
+       "md5": "b53d3b0e51fcd29675b1dc379648ebee",
+       "size": 457145
+      },
+      {
+       "variant": "mbc3",
+       "logo": "a0",
+       "file": "patches/gold_us/bps/pokegold_chs_us_pokemon-logo.bps",
+       "name": "pokegold_chs_us_pokemon-logo.bps",
+       "md5": "2c00b2d39fc9ed63c1687831ddae95eb",
+       "size": 457149
+      },
+      {
+       "variant": "mbc30",
+       "logo": "00",
+       "file": "patches/gold_us/bps/pokegold_chs_us_64KB.bps",
+       "name": "pokegold_chs_us_64KB.bps",
+       "md5": "de2fe4e7278850af59e24c151a517e3e",
+       "size": 457149
+      },
+      {
+       "variant": "mbc30",
+       "logo": "a0",
+       "file": "patches/gold_us/bps/pokegold_chs_us_64KB_pokemon-logo.bps",
+       "name": "pokegold_chs_us_64KB_pokemon-logo.bps",
+       "md5": "5f97d69d68bb33ac00f19aaa185cb126",
+       "size": 457153
+      }
+     ],
+     "ips": "patches/gold_us/chs.ips",
+     "dstMd5": "b53d3b0e51fcd29675b1dc379648ebee",
+     "dstSha1": "ebb6fa67c47b0f4775cf0aa203c020495cc49977",
+     "dstSize": 2097152,
+     "variants": [
+      {
+       "key": "mbc3",
+       "label": "GBC 专用版（MBC3，32KB 存档）",
+       "romName": "pokegold_chs_us.gbc",
+       "note": "推荐。GBC、GBA、模拟器和 3DS VC 都用这个版本；不支持黑白 GB 和 SGB。",
+       "md5": "b53d3b0e51fcd29675b1dc379648ebee"
+      },
+      {
+       "key": "mbc30",
+       "label": "GB/GBC 共通版（MBC30，64KB 存档）",
+       "romName": "pokegold_chs_us_64KB.gbc",
+       "note": "只在需要用黑白 GB / SGB 实机游玩时选择，卡带必须支持 MBC30（64KB 存档）。",
+       "ramSize": 5,
+       "md5": "de2fe4e7278850af59e24c151a517e3e"
+      }
+     ],
+     "vcVariant": "mbc3",
+     "titleId": "0004000000172600",
+     "vcRom": "DMGAAUP0.J56",
+     "vcRegion": "美版（英文版）",
+     "vcTitle": "Pokémon Gold Version",
+     "vcDir": "patches/gold_us/vc",
+     "vcFiles": [
+      "romfs/DMGAAUP0.J56.patch"
+     ],
+     "chsVersion": "v1.6.1",
+     "changelog": "gs",
+     "logo": {
+      "crystal": false,
+      "images": {
+       "00": "logos/gold_00.png",
+       "a0": "logos/gold_a0.png"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "silver_us",
+   "game": "silver",
+   "region": "us",
+   "name": "美版银",
+   "srcMd5": "2ac166169354e84d0e2d7cf4cb40b312",
+   "srcSize": 2097152,
+   "noIntro": "Pokemon - Silver Version (USA, Europe) (SGB Enhanced) (GB Compatible).gbc",
+   "srcCrc32": "8AD48636",
+   "srcSha1": "49b163f7e57702bc939d642a18f591de55d92dae",
+   "editions": [
+    {
+     "key": "main",
+     "title": null,
+     "style": null,
+     "notes": [],
+     "bps": [
+      {
+       "variant": "mbc3",
+       "logo": "00",
+       "file": "patches/silver_us/bps/pokesilver_chs_us.bps",
+       "name": "pokesilver_chs_us.bps",
+       "md5": "b11e91416d5fbe5ebcb1ea0411f4df4c",
+       "size": 458040
+      },
+      {
+       "variant": "mbc3",
+       "logo": "a0",
+       "file": "patches/silver_us/bps/pokesilver_chs_us_pokemon-logo.bps",
+       "name": "pokesilver_chs_us_pokemon-logo.bps",
+       "md5": "dc1435f4aab2d23a52219bcf1de67323",
+       "size": 458044
+      },
+      {
+       "variant": "mbc30",
+       "logo": "00",
+       "file": "patches/silver_us/bps/pokesilver_chs_us_64KB.bps",
+       "name": "pokesilver_chs_us_64KB.bps",
+       "md5": "3c95b6efe0f4dfbb893a71cbe325c08d",
+       "size": 458044
+      },
+      {
+       "variant": "mbc30",
+       "logo": "a0",
+       "file": "patches/silver_us/bps/pokesilver_chs_us_64KB_pokemon-logo.bps",
+       "name": "pokesilver_chs_us_64KB_pokemon-logo.bps",
+       "md5": "6a63d4d1e42e862ba1c8bf0bd808e140",
+       "size": 458048
+      }
+     ],
+     "ips": "patches/silver_us/chs.ips",
+     "dstMd5": "b11e91416d5fbe5ebcb1ea0411f4df4c",
+     "dstSha1": "12f812162b10891648f43c8dab1485c392b43bc5",
+     "dstSize": 2097152,
+     "variants": [
+      {
+       "key": "mbc3",
+       "label": "GBC 专用版（MBC3，32KB 存档）",
+       "romName": "pokesilver_chs_us.gbc",
+       "note": "推荐。GBC、GBA、模拟器和 3DS VC 都用这个版本；不支持黑白 GB 和 SGB。",
+       "md5": "b11e91416d5fbe5ebcb1ea0411f4df4c"
+      },
+      {
+       "key": "mbc30",
+       "label": "GB/GBC 共通版（MBC30，64KB 存档）",
+       "romName": "pokesilver_chs_us_64KB.gbc",
+       "note": "只在需要用黑白 GB / SGB 实机游玩时选择，卡带必须支持 MBC30（64KB 存档）。",
+       "ramSize": 5,
+       "md5": "3c95b6efe0f4dfbb893a71cbe325c08d"
+      }
+     ],
+     "vcVariant": "mbc3",
+     "titleId": "0004000000172700",
+     "vcRom": "DMGAAXP0.J57",
+     "vcRegion": "美版（英文版）",
+     "vcTitle": "Pokémon Silver Version",
+     "vcDir": "patches/silver_us/vc",
+     "vcFiles": [
+      "romfs/DMGAAXP0.J57.patch"
+     ],
+     "chsVersion": "v1.6.1",
+     "changelog": "gs",
+     "logo": {
+      "crystal": false,
+      "images": {
+       "00": "logos/silver_00.png",
+       "a0": "logos/silver_a0.png"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "crystal_us",
+   "game": "crystal",
+   "region": "us",
+   "name": "美版水晶 1.1",
+   "srcMd5": "301899b8087289a6436b0a241fbbb474",
+   "srcSize": 2097152,
+   "noIntro": "Pokemon - Crystal Version (USA, Europe) (Rev 1).gbc",
+   "srcCrc32": "3358E30A",
+   "srcSha1": "f2f52230b536214ef7c9924f483392993e226cfb",
+   "editions": [
+    {
+     "key": "main",
+     "title": null,
+     "style": null,
+     "notes": [],
+     "bps": [
+      {
+       "variant": "main",
+       "logo": "00",
+       "file": "patches/crystal_us/bps/pokecrystal_chs_us.bps",
+       "name": "pokecrystal_chs_us.bps",
+       "md5": "0b75db6036a048b51a06ebe5fb6a1a22",
+       "size": 533076
+      },
+      {
+       "variant": "main",
+       "logo": "a0",
+       "file": "patches/crystal_us/bps/pokecrystal_chs_us_pokemon-logo.bps",
+       "name": "pokecrystal_chs_us_pokemon-logo.bps",
+       "md5": "f995471806a627082f4e7ecd3600edfb",
+       "size": 533077
+      }
+     ],
+     "ips": "patches/crystal_us/chs.ips",
+     "dstMd5": "0b75db6036a048b51a06ebe5fb6a1a22",
+     "dstSha1": "c9e218c2fc733e1bbf45f0a8bf2597c152fcc02f",
+     "dstSize": 2097152,
+     "variants": [
+      {
+       "key": "main",
+       "label": null,
+       "romName": "pokecrystal_chs_us.gbc",
+       "md5": "0b75db6036a048b51a06ebe5fb6a1a22"
+      }
+     ],
+     "vcVariant": "main",
+     "titleId": "0004000000172800",
+     "vcRom": "CGBBYTE1.784",
+     "vcRegion": "美版（英文版）",
+     "vcTitle": "Pokémon Crystal Version",
+     "vcDir": "patches/crystal_us/vc",
+     "vcFiles": [
+      "romfs/CGBBYTE1.784.patch",
+      "romfs/config.ini"
+     ],
+     "chsVersion": "v1.6.1",
+     "changelog": "crystal",
+     "logo": {
+      "crystal": true,
+      "images": {
+       "00": "logos/crystal_00.png",
+       "a0": "logos/crystal_a0.png"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "red_us",
+   "game": "red",
+   "region": "us",
+   "name": "美版红",
+   "srcMd5": "3d45c1ee9abd5738df46d2bdda8b57dc",
+   "srcSize": 1048576,
+   "noIntro": "Pokemon - Red Version (USA, Europe) (SGB Enhanced).gb",
+   "srcCrc32": "9F7FDD53",
+   "srcSha1": "ea9bcae617fdf159b045185467ae58b2e4a48b9a",
+   "editions": [
+    {
+     "key": "rb",
+     "title": "宝可梦·红",
+     "style": "原版",
+     "notes": [
+      "美版英文版的直接汉化，游戏内容接近美版（Pokémon Red / Blue）。",
+      "未修改图像和上色；黑白 GB、SGB 和 GBC 都能玩。"
+     ],
+     "bps": [
+      {
+       "variant": "main",
+       "logo": null,
+       "file": "patches/red_us/bps/rb-pokered.bps",
+       "name": "rb-pokered.bps",
+       "md5": "ba4e849e7c953f6e3251c3dd46599d07",
+       "size": 308240
+      }
+     ],
+     "ips": "patches/red_us/rb.ips",
+     "dstMd5": "ba4e849e7c953f6e3251c3dd46599d07",
+     "dstSha1": "318094cedef7146423df19ce64bf98e7ec541d7b",
+     "dstSize": 2097152,
+     "variants": [
+      {
+       "key": "main",
+       "label": null,
+       "romName": "rb-pokered.gbc",
+       "md5": "ba4e849e7c953f6e3251c3dd46599d07"
+      }
+     ],
+     "vcVariant": "main",
+     "titleId": "0004000000171000",
+     "vcRom": "Dmgapae0.e69",
+     "vcRegion": "英文版",
+     "vcTitle": "Pokémon Red Version",
+     "vcDir": "patches/red_us/vc_rb",
+     "vcFiles": [
+      "romfs/Dmgapae0.e69.patch"
+     ],
+     "chsVersion": "v1.3.0",
+     "preview": "previews/rb-pokered.png",
+     "changelog": "rgb"
+    },
+    {
+     "key": "rgb",
+     "title": "精灵宝可梦·红",
+     "style": "原版",
+     "notes": [
+      "以美版程序制作、游戏内容接近原日版（宝可梦分布、NPC 交换、立绘等）的汉化。",
+      "未修改图像和上色；黑白 GB、SGB 和 GBC 都能玩。"
+     ],
+     "bps": [
+      {
+       "variant": "main",
+       "logo": null,
+       "file": "patches/red_us/bps/rgb-pokered.bps",
+       "name": "rgb-pokered.bps",
+       "md5": "7cfdffc318281f6534f8095e0e590287",
+       "size": 371180
+      }
+     ],
+     "ips": "patches/red_us/rgb.ips",
+     "dstMd5": "7cfdffc318281f6534f8095e0e590287",
+     "dstSha1": "bf29f099b45a3792560d53fa598afa411ab9a8f2",
+     "dstSize": 2097152,
+     "variants": [
+      {
+       "key": "main",
+       "label": null,
+       "romName": "rgb-pokered.gbc",
+       "md5": "7cfdffc318281f6534f8095e0e590287"
+      }
+     ],
+     "vcVariant": "main",
+     "titleId": "0004000000171600",
+     "vcRom": "Dmgapaf0.h30",
+     "vcRegion": "法文版",
+     "vcTitle": "Pokémon Version Rouge",
+     "vcDir": "patches/red_us/vc_rgb",
+     "vcFiles": [
+      "romfs/Dmgapaf0.h30.patch"
+     ],
+     "chsVersion": "v1.3.0",
+     "preview": "previews/rgb-pokered.png",
+     "pokedex": "previews/golbat_rgb-pokered.png",
+     "changelog": "rgb"
+    },
+    {
+     "key": "col1",
+     "title": "精灵宝可梦·红",
+     "style": "彩色（Gen1 图像）",
+     "notes": [
+      "以美版程序制作、游戏内容接近原日版（宝可梦分布、NPC 交换、立绘等）的汉化。",
+      "GBC 专用：彩色地图与战斗画面，战斗中有经验条；宝可梦图像沿用第一世代。不支持黑白 GB。"
+     ],
+     "bps": [
+      {
+       "variant": "main",
+       "logo": null,
+       "file": "patches/red_us/bps/rgb-pokered_color_gen1.bps",
+       "name": "rgb-pokered_color_gen1.bps",
+       "md5": "4f41381f571c11fcc52d86e6bd6e2c66",
+       "size": 379010
+      }
+     ],
+     "ips": "patches/red_us/col1.ips",
+     "dstMd5": "4f41381f571c11fcc52d86e6bd6e2c66",
+     "dstSha1": "53774ec107876acf2d7b867f41533ad765442f53",
+     "dstSize": 2097152,
+     "variants": [
+      {
+       "key": "main",
+       "label": null,
+       "romName": "rgb-pokered_color_gen1.gbc",
+       "md5": "4f41381f571c11fcc52d86e6bd6e2c66"
+      }
+     ],
+     "vcVariant": "main",
+     "titleId": "0004000000171600",
+     "vcRom": "Dmgapaf0.h30",
+     "vcRegion": "法文版",
+     "vcTitle": "Pokémon Version Rouge",
+     "vcDir": "patches/red_us/vc_col1",
+     "vcFiles": [
+      "code.ips",
+      "romfs/Dmgapaf0.h30.patch",
+      "romfs/config.ini"
+     ],
+     "chsVersion": "v1.3.0",
+     "preview": "previews/rgb-pokered_color_gen1.png",
+     "pokedex": "previews/golbat_rgb-pokered_color_gen1.png",
+     "changelog": "rgb"
+    },
+    {
+     "key": "col2",
+     "title": "精灵宝可梦·红",
+     "style": "彩色（Gen2 图像）",
+     "notes": [
+      "以美版程序制作、游戏内容接近原日版（宝可梦分布、NPC 交换、立绘等）的汉化。",
+      "GBC 专用：彩色地图与战斗画面，战斗中有经验条；宝可梦图像换成第二世代（红用金版、绿用银版、蓝用水晶版）。不支持黑白 GB。"
+     ],
+     "bps": [
+      {
+       "variant": "main",
+       "logo": null,
+       "file": "patches/red_us/bps/rgb-pokered_color_gen2.bps",
+       "name": "rgb-pokered_color_gen2.bps",
+       "md5": "a52f3ae4f31816cf92ed645ac291eed8",
+       "size": 434608
+      }
+     ],
+     "ips": "patches/red_us/col2.ips",
+     "dstMd5": "a52f3ae4f31816cf92ed645ac291eed8",
+     "dstSha1": "0e823ebb0a3045f8aba0b77ad2b0039727c1d185",
+     "dstSize": 2097152,
+     "variants": [
+      {
+       "key": "main",
+       "label": null,
+       "romName": "rgb-pokered_color_gen2.gbc",
+       "md5": "a52f3ae4f31816cf92ed645ac291eed8"
+      }
+     ],
+     "vcVariant": "main",
+     "titleId": "0004000000171600",
+     "vcRom": "Dmgapaf0.h30",
+     "vcRegion": "法文版",
+     "vcTitle": "Pokémon Version Rouge",
+     "vcDir": "patches/red_us/vc_col2",
+     "vcFiles": [
+      "code.ips",
+      "romfs/Dmgapaf0.h30.patch",
+      "romfs/config.ini"
+     ],
+     "chsVersion": "v1.3.0",
+     "preview": "previews/rgb-pokered_color_gen2.png",
+     "pokedex": "previews/golbat_rgb-pokered_color_gen2.png",
+     "changelog": "rgb"
+    }
+   ]
+  },
+  {
+   "id": "blue_us",
+   "game": "blue",
+   "region": "us",
+   "name": "美版蓝",
+   "srcMd5": "50927e843568814f7ed45ec4f944bd8b",
+   "srcSize": 1048576,
+   "noIntro": "Pokemon - Blue Version (USA, Europe) (SGB Enhanced).gb",
+   "srcCrc32": "D6DA8A1A",
+   "srcSha1": "d7037c83e1ae5b39bde3c30787637ba1d4c48ce2",
+   "editions": [
+    {
+     "key": "rb",
+     "title": "宝可梦·蓝",
+     "style": "原版",
+     "notes": [
+      "美版英文版的直接汉化，游戏内容接近美版（Pokémon Red / Blue）。",
+      "未修改图像和上色；黑白 GB、SGB 和 GBC 都能玩。"
+     ],
+     "bps": [
+      {
+       "variant": "main",
+       "logo": null,
+       "file": "patches/blue_us/bps/rb-pokeblue.bps",
+       "name": "rb-pokeblue.bps",
+       "md5": "01bad28d7495f0fdd49bca4c44e5e1ec",
+       "size": 308217
+      }
+     ],
+     "ips": "patches/blue_us/rb.ips",
+     "dstMd5": "01bad28d7495f0fdd49bca4c44e5e1ec",
+     "dstSha1": "7776f9b60503b096ac2cfe1173b5794a9bcd78e2",
+     "dstSize": 2097152,
+     "variants": [
+      {
+       "key": "main",
+       "label": null,
+       "romName": "rb-pokeblue.gbc",
+       "md5": "01bad28d7495f0fdd49bca4c44e5e1ec"
+      }
+     ],
+     "vcVariant": "main",
+     "titleId": "0004000000171100",
+     "vcRom": "Dmgapee0.e68",
+     "vcRegion": "英文版",
+     "vcTitle": "Pokémon Blue Version",
+     "vcDir": "patches/blue_us/vc_rb",
+     "vcFiles": [
+      "romfs/Dmgapee0.e68.patch"
+     ],
+     "chsVersion": "v1.3.0",
+     "preview": "previews/rb-pokeblue.png",
+     "changelog": "rgb"
+    },
+    {
+     "key": "rgb_green",
+     "title": "精灵宝可梦·绿",
+     "style": "原版",
+     "notes": [
+      "以美版程序制作、游戏内容接近原日版（宝可梦分布、NPC 交换、立绘等）的汉化。",
+      "未修改图像和上色；黑白 GB、SGB 和 GBC 都能玩。"
+     ],
+     "bps": [
+      {
+       "variant": "main",
+       "logo": null,
+       "file": "patches/blue_us/bps/rgb-pokegreen.bps",
+       "name": "rgb-pokegreen.bps",
+       "md5": "a9e940086ec7dc2704a597e215b38936",
+       "size": 374720
+      }
+     ],
+     "ips": "patches/blue_us/rgb_green.ips",
+     "dstMd5": "a9e940086ec7dc2704a597e215b38936",
+     "dstSha1": "4758a2e342c599755073164fbe432ef77e7acf83",
+     "dstSize": 2097152,
+     "variants": [
+      {
+       "key": "main",
+       "label": null,
+       "romName": "rgb-pokegreen.gbc",
+       "md5": "a9e940086ec7dc2704a597e215b38936"
+      }
+     ],
+     "vcVariant": "main",
+     "titleId": "0004000000171700",
+     "vcRom": "Dmgapef0.h31",
+     "vcRegion": "法文版",
+     "vcTitle": "Pokémon Version Bleue",
+     "vcDir": "patches/blue_us/vc_rgb_green",
+     "vcFiles": [
+      "romfs/Dmgapef0.h31.patch"
+     ],
+     "chsVersion": "v1.3.0",
+     "preview": "previews/rgb-pokegreen.png",
+     "pokedex": "previews/golbat_rgb-pokegreen.png",
+     "changelog": "rgb"
+    },
+    {
+     "key": "col1_green",
+     "title": "精灵宝可梦·绿",
+     "style": "彩色（Gen1 图像）",
+     "notes": [
+      "以美版程序制作、游戏内容接近原日版（宝可梦分布、NPC 交换、立绘等）的汉化。",
+      "GBC 专用：彩色地图与战斗画面，战斗中有经验条；宝可梦图像沿用第一世代。不支持黑白 GB。"
+     ],
+     "bps": [
+      {
+       "variant": "main",
+       "logo": null,
+       "file": "patches/blue_us/bps/rgb-pokegreen_color_gen1.bps",
+       "name": "rgb-pokegreen_color_gen1.bps",
+       "md5": "a2042a87616be22d134b3a73cfcc5aba",
+       "size": 380845
+      }
+     ],
+     "ips": "patches/blue_us/col1_green.ips",
+     "dstMd5": "a2042a87616be22d134b3a73cfcc5aba",
+     "dstSha1": "d8b0268d25472215942cf41f56c9c5d8e9ed075f",
+     "dstSize": 2097152,
+     "variants": [
+      {
+       "key": "main",
+       "label": null,
+       "romName": "rgb-pokegreen_color_gen1.gbc",
+       "md5": "a2042a87616be22d134b3a73cfcc5aba"
+      }
+     ],
+     "vcVariant": "main",
+     "titleId": "0004000000171700",
+     "vcRom": "Dmgapef0.h31",
+     "vcRegion": "法文版",
+     "vcTitle": "Pokémon Version Bleue",
+     "vcDir": "patches/blue_us/vc_col1_green",
+     "vcFiles": [
+      "code.ips",
+      "romfs/Dmgapef0.h31.patch",
+      "romfs/config.ini"
+     ],
+     "chsVersion": "v1.3.0",
+     "preview": "previews/rgb-pokegreen_color_gen1.png",
+     "pokedex": "previews/golbat_rgb-pokegreen_color_gen1.png",
+     "changelog": "rgb"
+    },
+    {
+     "key": "col2_green",
+     "title": "精灵宝可梦·绿",
+     "style": "彩色（Gen2 图像）",
+     "notes": [
+      "以美版程序制作、游戏内容接近原日版（宝可梦分布、NPC 交换、立绘等）的汉化。",
+      "GBC 专用：彩色地图与战斗画面，战斗中有经验条；宝可梦图像换成第二世代（红用金版、绿用银版、蓝用水晶版）。不支持黑白 GB。"
+     ],
+     "bps": [
+      {
+       "variant": "main",
+       "logo": null,
+       "file": "patches/blue_us/bps/rgb-pokegreen_color_gen2.bps",
+       "name": "rgb-pokegreen_color_gen2.bps",
+       "md5": "ec13bc13b86aad2439206614a75476a5",
+       "size": 436409
+      }
+     ],
+     "ips": "patches/blue_us/col2_green.ips",
+     "dstMd5": "ec13bc13b86aad2439206614a75476a5",
+     "dstSha1": "8a44675e55711c61d9db48d5550708f2f75f6058",
+     "dstSize": 2097152,
+     "variants": [
+      {
+       "key": "main",
+       "label": null,
+       "romName": "rgb-pokegreen_color_gen2.gbc",
+       "md5": "ec13bc13b86aad2439206614a75476a5"
+      }
+     ],
+     "vcVariant": "main",
+     "titleId": "0004000000171700",
+     "vcRom": "Dmgapef0.h31",
+     "vcRegion": "法文版",
+     "vcTitle": "Pokémon Version Bleue",
+     "vcDir": "patches/blue_us/vc_col2_green",
+     "vcFiles": [
+      "code.ips",
+      "romfs/Dmgapef0.h31.patch",
+      "romfs/config.ini"
+     ],
+     "chsVersion": "v1.3.0",
+     "preview": "previews/rgb-pokegreen_color_gen2.png",
+     "pokedex": "previews/golbat_rgb-pokegreen_color_gen2.png",
+     "changelog": "rgb"
+    },
+    {
+     "key": "rgb_blue",
+     "title": "精灵宝可梦·蓝",
+     "style": "原版",
+     "notes": [
+      "以美版程序制作、游戏内容接近原日版（宝可梦分布、NPC 交换、立绘等）的汉化。",
+      "未修改图像和上色；黑白 GB、SGB 和 GBC 都能玩。"
+     ],
+     "bps": [
+      {
+       "variant": "main",
+       "logo": null,
+       "file": "patches/blue_us/bps/rgb-pokeblue.bps",
+       "name": "rgb-pokeblue.bps",
+       "md5": "2c5b83fb545d0432509525f73111c7c3",
+       "size": 312249
+      }
+     ],
+     "ips": "patches/blue_us/rgb_blue.ips",
+     "dstMd5": "2c5b83fb545d0432509525f73111c7c3",
+     "dstSha1": "4b9d39f46f4b75c0429c8869004004a1aeb02590",
+     "dstSize": 2097152,
+     "variants": [
+      {
+       "key": "main",
+       "label": null,
+       "romName": "rgb-pokeblue.gbc",
+       "md5": "2c5b83fb545d0432509525f73111c7c3"
+      }
+     ],
+     "vcVariant": "main",
+     "titleId": "0004000000171A00",
+     "vcRom": "Dmgapes0.h51",
+     "vcRegion": "西班牙文版",
+     "vcTitle": "Pokémon Edición Azul",
+     "vcDir": "patches/blue_us/vc_rgb_blue",
+     "vcFiles": [
+      "romfs/Dmgapes0.h51.patch"
+     ],
+     "chsVersion": "v1.3.0",
+     "preview": "previews/rgb-pokeblue.png",
+     "pokedex": "previews/golbat_rgb-pokeblue.png",
+     "changelog": "rgb"
+    },
+    {
+     "key": "col1_blue",
+     "title": "精灵宝可梦·蓝",
+     "style": "彩色（Gen1 图像）",
+     "notes": [
+      "以美版程序制作、游戏内容接近原日版（宝可梦分布、NPC 交换、立绘等）的汉化。",
+      "GBC 专用：彩色地图与战斗画面，战斗中有经验条；宝可梦图像沿用第一世代。不支持黑白 GB。"
+     ],
+     "bps": [
+      {
+       "variant": "main",
+       "logo": null,
+       "file": "patches/blue_us/bps/rgb-pokeblue_color_gen1.bps",
+       "name": "rgb-pokeblue_color_gen1.bps",
+       "md5": "fbb4ea640f3e347291a94a8b0adeadc9",
+       "size": 319903
+      }
+     ],
+     "ips": "patches/blue_us/col1_blue.ips",
+     "dstMd5": "fbb4ea640f3e347291a94a8b0adeadc9",
+     "dstSha1": "2f1a6898ab4bc217a15ffe27839160f82653b339",
+     "dstSize": 2097152,
+     "variants": [
+      {
+       "key": "main",
+       "label": null,
+       "romName": "rgb-pokeblue_color_gen1.gbc",
+       "md5": "fbb4ea640f3e347291a94a8b0adeadc9"
+      }
+     ],
+     "vcVariant": "main",
+     "titleId": "0004000000171A00",
+     "vcRom": "Dmgapes0.h51",
+     "vcRegion": "西班牙文版",
+     "vcTitle": "Pokémon Edición Azul",
+     "vcDir": "patches/blue_us/vc_col1_blue",
+     "vcFiles": [
+      "code.ips",
+      "romfs/Dmgapes0.h51.patch",
+      "romfs/config.ini"
+     ],
+     "chsVersion": "v1.3.0",
+     "preview": "previews/rgb-pokeblue_color_gen1.png",
+     "pokedex": "previews/golbat_rgb-pokeblue_color_gen1.png",
+     "changelog": "rgb"
+    },
+    {
+     "key": "col2_blue",
+     "title": "精灵宝可梦·蓝",
+     "style": "彩色（Gen2 图像）",
+     "notes": [
+      "以美版程序制作、游戏内容接近原日版（宝可梦分布、NPC 交换、立绘等）的汉化。",
+      "GBC 专用：彩色地图与战斗画面，战斗中有经验条；宝可梦图像换成第二世代（红用金版、绿用银版、蓝用水晶版）。不支持黑白 GB。"
+     ],
+     "bps": [
+      {
+       "variant": "main",
+       "logo": null,
+       "file": "patches/blue_us/bps/rgb-pokeblue_color_gen2.bps",
+       "name": "rgb-pokeblue_color_gen2.bps",
+       "md5": "c887b38e50096671eac93de8ae0bdea2",
+       "size": 434673
+      }
+     ],
+     "ips": "patches/blue_us/col2_blue.ips",
+     "dstMd5": "c887b38e50096671eac93de8ae0bdea2",
+     "dstSha1": "ce4b9cc3976e13e92ca6d94a36693e395c845785",
+     "dstSize": 2097152,
+     "variants": [
+      {
+       "key": "main",
+       "label": null,
+       "romName": "rgb-pokeblue_color_gen2.gbc",
+       "md5": "c887b38e50096671eac93de8ae0bdea2"
+      }
+     ],
+     "vcVariant": "main",
+     "titleId": "0004000000171A00",
+     "vcRom": "Dmgapes0.h51",
+     "vcRegion": "西班牙文版",
+     "vcTitle": "Pokémon Edición Azul",
+     "vcDir": "patches/blue_us/vc_col2_blue",
+     "vcFiles": [
+      "code.ips",
+      "romfs/Dmgapes0.h51.patch",
+      "romfs/config.ini"
+     ],
+     "chsVersion": "v1.3.0",
+     "preview": "previews/rgb-pokeblue_color_gen2.png",
+     "pokedex": "previews/golbat_rgb-pokeblue_color_gen2.png",
+     "changelog": "rgb"
+    }
+   ]
+  },
+  {
+   "id": "yellow_us",
+   "game": "yellow",
+   "region": "us",
+   "name": "美版黄",
+   "srcMd5": "d9290db87b1f0a23b89f99ee4469e34b",
+   "srcSize": 1048576,
+   "noIntro": "Pokemon - Yellow Version - Special Pikachu Edition (USA, Europe) (CGB+SGB Enhanced).gb",
+   "srcCrc32": "7D527D62",
+   "srcSha1": "cc7d03262ebfaf2f06772c1a480c7d9d5f4a38e1",
+   "editions": [
+    {
+     "key": "us",
+     "title": "宝可梦·黄",
+     "style": "原版",
+     "notes": [
+      "接近美版（黄口袋精灵中文版）的汉化，Logo 等图像接近英文版。",
+      "未修改图像和上色；黑白 GB、SGB 和 GBC 都能玩。"
+     ],
+     "bps": [
+      {
+       "variant": "main",
+       "logo": null,
+       "file": "patches/yellow_us/bps/US.pokeyellow.bps",
+       "name": "US.pokeyellow.bps",
+       "md5": "b86cd5bd97923e09adac9d1d537318da",
+       "size": 317148
+      }
+     ],
+     "ips": "patches/yellow_us/us.ips",
+     "dstMd5": "b86cd5bd97923e09adac9d1d537318da",
+     "dstSha1": "60d33837fedd34edd052dd7c3d9e15b3f484f5a7",
+     "dstSize": 2097152,
+     "variants": [
+      {
+       "key": "main",
+       "label": null,
+       "romName": "US.pokeyellow.gbc",
+       "md5": "b86cd5bd97923e09adac9d1d537318da"
+      }
+     ],
+     "vcVariant": "main",
+     "titleId": "0004000000171200",
+     "vcRom": "Dmgapse0.h08",
+     "vcRegion": "英文版",
+     "vcTitle": "Pokémon Yellow Version: Special Pikachu Edition",
+     "vcDir": "patches/yellow_us/vc_us",
+     "vcFiles": [
+      "romfs/Dmgapse0.h08.patch"
+     ],
+     "chsVersion": "v1.3.0",
+     "preview": "previews/US.pokeyellow.png",
+     "changelog": "yellow"
+    },
+    {
+     "key": "sjp",
+     "title": "精灵宝可梦·皮卡丘",
+     "style": "原版",
+     "notes": [
+      "接近日版（黄怪兽中文版）的汉化，Logo 等图像和部分专有名词接近日版；其余与「宝可梦·黄」相同。",
+      "未修改图像和上色；黑白 GB、SGB 和 GBC 都能玩。"
+     ],
+     "bps": [
+      {
+       "variant": "main",
+       "logo": null,
+       "file": "patches/yellow_us/bps/SJP.pokeyellow.bps",
+       "name": "SJP.pokeyellow.bps",
+       "md5": "cdf332c689ffbda9eca4b1211485d33c",
+       "size": 317473
+      }
+     ],
+     "ips": "patches/yellow_us/sjp.ips",
+     "dstMd5": "cdf332c689ffbda9eca4b1211485d33c",
+     "dstSha1": "44b0ee5147bab31105d864a7c6697a32cc3b5a56",
+     "dstSize": 2097152,
+     "variants": [
+      {
+       "key": "main",
+       "label": null,
+       "romName": "SJP.pokeyellow.gbc",
+       "md5": "cdf332c689ffbda9eca4b1211485d33c"
+      }
+     ],
+     "vcVariant": "main",
+     "titleId": "0004000000171800",
+     "vcRom": "DMGAPSF0.J16",
+     "vcRegion": "法文版",
+     "vcTitle": "Pokémon Version Jaune : Édition Spéciale Pikachu",
+     "vcDir": "patches/yellow_us/vc_sjp",
+     "vcFiles": [
+      "romfs/DMGAPSF0.J16.patch"
+     ],
+     "chsVersion": "v1.3.0",
+     "preview": "previews/SJP.pokeyellow.png",
+     "changelog": "yellow"
+    },
+    {
+     "key": "sjp_col",
+     "title": "精灵宝可梦·皮卡丘",
+     "style": "颜色可切换",
+     "notes": [
+      "接近日版（黄怪兽中文版）的汉化，Logo 等图像和部分专有名词接近日版；其余与「宝可梦·黄」相同。",
+      "在设置的「色彩」里切换日版 / 黑白 / 美版配色。"
+     ],
+     "bps": [
+      {
+       "variant": "main",
+       "logo": null,
+       "file": "patches/yellow_us/bps/SJP.pokeyellow_color.bps",
+       "name": "SJP.pokeyellow_color.bps",
+       "md5": "d5ff6a8e6f7e24d6caa3978ba9cd7efd",
+       "size": 317506
+      }
+     ],
+     "ips": "patches/yellow_us/sjp_col.ips",
+     "dstMd5": "d5ff6a8e6f7e24d6caa3978ba9cd7efd",
+     "dstSha1": "cec81a7a46675089658f29196e8e96e3356a70c2",
+     "dstSize": 2097152,
+     "variants": [
+      {
+       "key": "main",
+       "label": null,
+       "romName": "SJP.pokeyellow_color.gbc",
+       "md5": "d5ff6a8e6f7e24d6caa3978ba9cd7efd"
+      }
+     ],
+     "vcVariant": "main",
+     "titleId": "0004000000171800",
+     "vcRom": "DMGAPSF0.J16",
+     "vcRegion": "法文版",
+     "vcTitle": "Pokémon Version Jaune : Édition Spéciale Pikachu",
+     "vcDir": "patches/yellow_us/vc_sjp_col",
+     "vcFiles": [
+      "romfs/DMGAPSF0.J16.patch"
+     ],
+     "chsVersion": "v1.3.0",
+     "preview": "previews/SJP.pokeyellow_color.png",
+     "styleImage": "previews/yellow_color_switch.png",
+     "changelog": "yellow"
+    }
+   ]
+  }
+ ]
+}
