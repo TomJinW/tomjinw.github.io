@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GB/GBC 文件头修改</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M10 4h38l8 8v48H10z' fill='%23555b66'/%3E%3Cpath d='M16 4v12h32V4' fill='%2339404a'/%3E%3Crect x='17' y='22' width='32' height='24' rx='2' fill='%23c9d3a8'/%3E%3Crect x='21' y='26' width='24' height='4' fill='%23607048'/%3E%3Crect x='21' y='33' width='16' height='4' fill='%23607048'/%3E%3Cpath d='M18 52h6M27 52h6M36 52h6M45 52h4' stroke='%23d4af37' stroke-width='6'/%3E%3C/svg%3E">
+<style>
+  :root { --fg:#1d1d1f; --muted:#6e6e73; --line:#d2d2d7; --bg:#fbfbfd; --card:#fff; --ok:#1a7f37; --bad:#c62828; --warn:#a15c00; --accent:#0a66c2; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fg:#f5f5f7; --muted:#a1a1a6; --line:#3a3a3c; --bg:#111113; --card:#1c1c1e; --ok:#4cc96a; --bad:#ff6b6b; --warn:#f0b040; --accent:#4ea1ff; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.6 -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; color:var(--fg); background:var(--bg); }
+  main { max-width: 760px; margin: 0 auto; padding: 28px 20px 60px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 20px; font-size: 13px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; margin-bottom: 16px; }
+  .card h2 { font-size: 15px; margin: 0 0 12px; }
+  #drop { border: 2px dashed var(--line); border-radius: 10px; padding: 28px; text-align: center; cursor: pointer; color: var(--muted); }
+  #drop.hover { border-color: var(--accent); color: var(--accent); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  td { padding: 5px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  td:first-child { color: var(--muted); width: 34%; }
+  tr:last-child td { border-bottom: 0; }
+  code, .mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; }
+  .ok { color: var(--ok); } .bad { color: var(--bad); } .warn { color: var(--warn); }
+  label.row { display: grid; grid-template-columns: 34% 1fr; align-items: center; gap: 8px; margin: 8px 0; }
+  label.row > span { color: var(--muted); }
+  select, input[type=text] { width: 100%; font: inherit; padding: 5px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--fg); }
+  .checks label { display: block; margin: 4px 0; }
+  .presets button, .actions button { font: inherit; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--line); background: var(--card); color: var(--fg); cursor: pointer; margin: 0 6px 6px 0; }
+  .actions button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button:disabled { opacity: .45; cursor: default; }
+  ul#notes { margin: 8px 0 0; padding-left: 20px; font-size: 13px; }
+  ul#notes:empty { display: none; }
+  .hidden { display: none; }
+  .changes { font-size: 13px; margin-top: 8px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>GB/GBC 文件头修改</h1>
+  <p class="sub">修改卡带类型（MBC）、存档大小、ROM 大小，并重新计算文件头校验和与全局校验和。文件只在本地浏览器里处理，不会上传。</p>
+
+  <div class="card">
+    <div id="drop">把 .gb / .gbc 文件拖到这里，或点击选择文件
+      <input type="file" id="file" accept=".gb,.gbc,.sgb,.cgb,.bin" class="hidden">
+    </div>
+  </div>
+
+  <div id="ui" class="hidden">
+    <div class="card">
+      <h2>当前文件头</h2>
+      <table id="info"></table>
+    </div>
+
+    <div class="card">
+      <h2>修改</h2>
+      <div class="presets">
+        <button data-preset="mbc3_32">MBC3 + 32KB 存档（$10 / $03）</button>
+        <button data-preset="mbc30_64">MBC30 + 64KB 存档（$10 / $05）</button>
+      </div>
+      <label class="row"><span>卡带类型 $0147</span><select id="cart"></select></label>
+      <label class="row"><span>ROM 大小 $0148</span><select id="romsize"></select></label>
+      <label class="row"><span>存档大小 $0149</span><select id="ramsize"></select></label>
+      <div class="checks">
+        <label><input type="checkbox" id="fixLogo" checked> 修复任天堂 Logo（$0104–$0133）</label>
+        <label><input type="checkbox" id="fixHeader" checked> 重新计算文件头校验和（$014D）</label>
+        <label><input type="checkbox" id="fixGlobal" checked> 重新计算全局校验和（$014E–$014F）</label>
+      </div>
+      <ul id="notes"></ul>
+    </div>
+
+    <div class="card actions">
+      <label class="row"><span>输出文件名</span><input type="text" id="outname"></label>
+      <button class="primary" id="save">生成并下载</button>
+      <button id="reset">恢复为原文件的值</button>
+      <div id="changes" class="changes"></div>
+    </div>
+  </div>
+</main>
+
+<script id="core">
+const LOGO = [0xCE,0xED,0x66,0x66,0xCC,0x0D,0x00,0x0B,0x03,0x73,0x00,0x83,0x00,0x0C,0x00,0x0D,
+              0x00,0x08,0x11,0x1F,0x88,0x89,0x00,0x0E,0xDC,0xCC,0x6E,0xE6,0xDD,0xDD,0xD9,0x99,
+              0xBB,0xBB,0x67,0x63,0x6E,0x0E,0xEC,0xCC,0xDD,0xDC,0x99,0x9F,0xBB,0xB9,0x33,0x3E];
+
+const CART_TYPES = {
+  0x00:"ROM ONLY", 0x01:"MBC1", 0x02:"MBC1+RAM", 0x03:"MBC1+RAM+BATTERY",
+  0x05:"MBC2", 0x06:"MBC2+BATTERY", 0x08:"ROM+RAM", 0x09:"ROM+RAM+BATTERY",
+  0x0B:"MMM01", 0x0C:"MMM01+RAM", 0x0D:"MMM01+RAM+BATTERY",
+  0x0F:"MBC3+TIMER+BATTERY", 0x10:"MBC3+TIMER+RAM+BATTERY", 0x11:"MBC3", 0x12:"MBC3+RAM", 0x13:"MBC3+RAM+BATTERY",
+  0x19:"MBC5", 0x1A:"MBC5+RAM", 0x1B:"MBC5+RAM+BATTERY", 0x1C:"MBC5+RUMBLE", 0x1D:"MBC5+RUMBLE+RAM", 0x1E:"MBC5+RUMBLE+RAM+BATTERY",
+  0x20:"MBC6", 0x22:"MBC7+SENSOR+RUMBLE+RAM+BATTERY",
+  0xFC:"POCKET CAMERA", 0xFD:"BANDAI TAMA5", 0xFE:"HuC3", 0xFF:"HuC1+RAM+BATTERY",
+};
+
+const ROM_SIZES = {
+  0x00:"32KB（2 bank）", 0x01:"64KB（4 bank）", 0x02:"128KB（8 bank）", 0x03:"256KB（16 bank）",
+  0x04:"512KB（32 bank）", 0x05:"1MB（64 bank）", 0x06:"2MB（128 bank）", 0x07:"4MB（256 bank）", 0x08:"8MB（512 bank）",
+  0x52:"1.1MB（72 bank，非官方）", 0x53:"1.2MB（80 bank，非官方）", 0x54:"1.5MB（96 bank，非官方）",
+};
+const ROM_SIZE_BYTES = {0x52: 72*0x4000, 0x53: 80*0x4000, 0x54: 96*0x4000};
+function romSizeBytes(code) { return code <= 0x08 ? 0x8000 << code : ROM_SIZE_BYTES[code]; }
+function romSizeCodeFor(len) { for (let c = 0; c <= 8; c++) if ((0x8000 << c) === len) return c; return null; }
+
+const RAM_SIZES = {
+  0x00:"无存档", 0x01:"2KB（非官方，未使用）", 0x02:"8KB（1 bank）", 0x03:"32KB（4 bank）",
+  0x04:"128KB（16 bank）", 0x05:"64KB（8 bank）",
+};
+
+function hex(n, w = 2) { return "$" + n.toString(16).toUpperCase().padStart(w, "0"); }
+
+function headerChecksum(rom) {
+  let x = 0;
+  for (let i = 0x134; i <= 0x14C; i++) x = (x - rom[i] - 1) & 0xFF;
+  return x;
+}
+
+function globalChecksum(rom) {
+  let s = 0;
+  for (let i = 0; i < rom.length; i++) if (i !== 0x14E && i !== 0x14F) s = (s + rom[i]) & 0xFFFF;
+  return s;
+}
+
+function logoOk(rom) { return LOGO.every((b, i) => rom[0x104 + i] === b); }
+
+function readTitle(rom) {
+  const cgb = rom[0x143];
+  const end = (cgb & 0x80) ? 0x143 : 0x144;
+  let s = "";
+  for (let i = 0x134; i < end; i++) {
+    const c = rom[i];
+    if (c === 0) break;
+    s += (c >= 0x20 && c < 0x7F) ? String.fromCharCode(c) : "·";
+  }
+  return s;
+}
+
+// opts: {cart, romsize, ramsize, fixLogo, fixHeader, fixGlobal}; returns a new array
+function patchRom(src, opts) {
+  const rom = new Uint8Array(src);
+  if (opts.fixLogo) LOGO.forEach((b, i) => rom[0x104 + i] = b);
+  if (opts.cart != null) rom[0x147] = opts.cart;
+  if (opts.romsize != null) rom[0x148] = opts.romsize;
+  if (opts.ramsize != null) rom[0x149] = opts.ramsize;
+  if (opts.fixHeader) rom[0x14D] = headerChecksum(rom);
+  if (opts.fixGlobal) {
+    const g = globalChecksum(rom);
+    rom[0x14E] = g >> 8;
+    rom[0x14F] = g & 0xFF;
+  }
+  return rom;
+}
+
+const MBC3_TYPES = [0x0F, 0x10, 0x11, 0x12, 0x13];
+const RAM_TYPES = [0x02,0x03,0x08,0x09,0x0C,0x0D,0x10,0x12,0x13,0x1A,0x1B,0x1D,0x1E,0x22,0xFC,0xFE,0xFF];
+
+function notesFor(rom, cart, romsize, ramsize) {
+  const n = [];
+  const want = romSizeBytes(romsize);
+  if (want != null && want !== rom.length)
+    n.push(["warn", `ROM 大小写的是 ${want / 1024}KB，但文件实际是 ${rom.length / 1024}KB。`]);
+  if (MBC3_TYPES.includes(cart) && ramsize === 0x05)
+    n.push(["warn", "MBC3 配 64KB 存档就是 MBC30：模拟器一般支持，但只有真正支持 MBC30 的卡带才能用后 32KB。"]);
+  if (MBC3_TYPES.includes(cart) && romsize > 0x06 && romsize <= 0x08)
+    n.push(["warn", "MBC3 最多 2MB ROM；更大的 ROM 需要 MBC30 或 MBC5。"]);
+  if (cart === 0x05 || cart === 0x06) {
+    if (ramsize !== 0x00) n.push(["warn", "MBC2 自带 512×4 位内存，文件头的存档大小应写 $00。"]);
+  } else if (RAM_TYPES.includes(cart) && ramsize === 0x00) {
+    n.push(["warn", "卡带类型带 RAM，但存档大小是 0：多数模拟器不会保存存档。"]);
+  } else if (!RAM_TYPES.includes(cart) && ramsize !== 0x00 && cart in CART_TYPES) {
+    n.push(["warn", "卡带类型不带 RAM，但存档大小不是 0。"]);
+  }
+  if ((cart === 0x01 || cart === 0x02 || cart === 0x03) && ramsize === 0x04)
+    n.push(["warn", "MBC1 最多 32KB 存档。"]);
+  if (!(cart in CART_TYPES)) n.push(["warn", `卡带类型 ${hex(cart)} 不在已知列表里。`]);
+  return n;
+}
+
+if (typeof module !== "undefined") module.exports = { patchRom, headerChecksum, globalChecksum, logoOk, romSizeCodeFor };
+</script>
+
+<script>
+const $ = id => document.getElementById(id);
+let orig = null, fileName = "";
+
+function fillSelect(sel, table, extra) {
+  sel.innerHTML = "";
+  const keys = Object.keys(table).map(Number);
+  if (extra != null && !keys.includes(extra)) keys.push(extra);
+  keys.sort((a, b) => a - b);
+  for (const k of keys) {
+    const o = document.createElement("option");
+    o.value = k;
+    o.textContent = `${hex(k)}  ${table[k] ?? "未知"}`;
+    sel.appendChild(o);
+  }
+}
+
+function status(ok, okText, badText) {
+  return `<span class="${ok ? "ok" : "bad"}">${ok ? okText : badText}</span>`;
+}
+
+function renderInfo() {
+  const r = orig;
+  const hc = headerChecksum(r), gc = globalChecksum(r);
+  const storedG = (r[0x14E] << 8) | r[0x14F];
+  const cgb = r[0x143];
+  const cgbText = cgb === 0xC0 ? "仅 GBC" : cgb === 0x80 ? "兼容 GB/GBC" : "GB";
+  const romCode = r[0x148], want = romSizeBytes(romCode);
+  const rows = [
+    ["文件", `${escapeHtml(fileName)}（${(r.length / 1024).toLocaleString()}KB）`],
+    ["标题", `<span class="mono">${escapeHtml(readTitle(r))}</span>`],
+    ["机型 $0143", `${hex(cgb)} ${cgbText}；SGB ${r[0x146] === 0x03 ? "支持" : "不支持"}`],
+    ["卡带类型 $0147", `${hex(r[0x147])} ${CART_TYPES[r[0x147]] ?? "未知"}`],
+    ["ROM 大小 $0148", `${hex(romCode)} ${ROM_SIZES[romCode] ?? "未知"}` +
+      (want != null && want !== r.length ? ` <span class="warn">（与文件大小不符）</span>` : "")],
+    ["存档大小 $0149", `${hex(r[0x149])} ${RAM_SIZES[r[0x149]] ?? "未知"}`],
+    ["地区 $014A", `${hex(r[0x14A])} ${r[0x14A] === 0 ? "日本" : "海外"}`],
+    ["版本 $014C", hex(r[0x14C])],
+    ["任天堂 Logo", status(logoOk(r), "正确", "错误（真机无法启动）")],
+    ["文件头校验和 $014D", `${hex(r[0x14D])} ` + status(r[0x14D] === hc, "正确", `错误，应为 ${hex(hc)}（真机无法启动）`)],
+    ["全局校验和 $014E", `${hex(storedG, 4)} ` + status(storedG === gc, "正确", `不符，应为 ${hex(gc, 4)}（真机不检查）`)],
+  ];
+  $("info").innerHTML = rows.map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join("");
+}
+
+function escapeHtml(s) { return s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+
+function currentOpts() {
+  return {
+    cart: +$("cart").value, romsize: +$("romsize").value, ramsize: +$("ramsize").value,
+    fixLogo: $("fixLogo").checked, fixHeader: $("fixHeader").checked, fixGlobal: $("fixGlobal").checked,
+  };
+}
+
+function update() {
+  const o = currentOpts();
+  $("notes").innerHTML = notesFor(orig, o.cart, o.romsize, o.ramsize)
+    .map(([c, t]) => `<li class="${c}">${t}</li>`).join("");
+  const out = patchRom(orig, o);
+  const diffs = [];
+  const names = {0x147:"卡带类型", 0x148:"ROM 大小", 0x149:"存档大小", 0x14D:"文件头校验和"};
+  for (const a of [0x147, 0x148, 0x149, 0x14D])
+    if (out[a] !== orig[a]) diffs.push(`${names[a]} ${hex(orig[a])} → ${hex(out[a])}`);
+  const og = (orig[0x14E] << 8) | orig[0x14F], ng = (out[0x14E] << 8) | out[0x14F];
+  if (og !== ng) diffs.push(`全局校验和 ${hex(og, 4)} → ${hex(ng, 4)}`);
+  if (!logoOk(orig) && logoOk(out)) diffs.push("修复任天堂 Logo");
+  $("changes").innerHTML = diffs.length ? "将会修改：" + diffs.join("；") : "<span style='color:var(--muted)'>与原文件相同。</span>";
+}
+
+function setFrom(rom) {
+  fillSelect($("cart"), CART_TYPES, rom[0x147]);
+  fillSelect($("romsize"), ROM_SIZES, rom[0x148]);
+  fillSelect($("ramsize"), RAM_SIZES, rom[0x149]);
+  $("cart").value = rom[0x147];
+  $("romsize").value = rom[0x148];
+  $("ramsize").value = rom[0x149];
+  update();
+}
+
+function load(file) {
+  const reader = new FileReader();
+  reader.onload = () => {
+    const r = new Uint8Array(reader.result);
+    if (r.length < 0x150) { alert("文件太小，不是 GB/GBC ROM。"); return; }
+    orig = r;
+    fileName = file.name;
+    const dot = fileName.lastIndexOf(".");
+    $("outname").value = dot > 0 ? fileName.slice(0, dot) + "_fixed" + fileName.slice(dot) : fileName + "_fixed.gbc";
+    $("ui").classList.remove("hidden");
+    renderInfo();
+    setFrom(orig);
+  };
+  reader.readAsArrayBuffer(file);
+}
+
+const drop = $("drop");
+drop.addEventListener("click", () => $("file").click());
+$("file").addEventListener("change", e => e.target.files[0] && load(e.target.files[0]));
+drop.addEventListener("dragover", e => { e.preventDefault(); drop.classList.add("hover"); });
+drop.addEventListener("dragleave", () => drop.classList.remove("hover"));
+drop.addEventListener("drop", e => {
+  e.preventDefault(); drop.classList.remove("hover");
+  if (e.dataTransfer.files[0]) load(e.dataTransfer.files[0]);
+});
+
+for (const id of ["cart", "romsize", "ramsize", "fixLogo", "fixHeader", "fixGlobal"])
+  $(id).addEventListener("change", update);
+
+document.querySelectorAll("[data-preset]").forEach(b => b.addEventListener("click", () => {
+  const p = b.dataset.preset;
+  $("cart").value = 0x10;
+  $("ramsize").value = p === "mbc30_64" ? 0x05 : 0x03;
+  update();
+}));
+
+$("reset").addEventListener("click", () => setFrom(orig));
+
+$("save").addEventListener("click", () => {
+  const out = patchRom(orig, currentOpts());
+  const url = URL.createObjectURL(new Blob([out], {type: "application/octet-stream"}));
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = $("outname").value || "fixed.gbc";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+</script>
+</body>
+</html>
