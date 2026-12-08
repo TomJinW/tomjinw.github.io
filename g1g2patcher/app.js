@@ -135,6 +135,7 @@
   // ---------- a ROM chosen ----------
   async function handleFile(file) {
     const token = ++loading;
+    stopPlay();
     current = null;
     $('options').hidden = true;
     $('download').hidden = true;
@@ -193,18 +194,38 @@
     }
   });
 
-  // play.html: the ROM is handed over in localStorage (written synchronously, so it
-  // works whether the browser opens a new tab or, like some in-app browsers, the same
-  // one); play.html removes it as soon as it has read it.
+  // play.html in an iframe on this page: once loaded it asks for the ROM, which is
+  // posted to it (no new tab, no storage, so no size limit and no popup blocking)
+  let playing = null;   // { name, rom } the iframe should get
+  function stopPlay() {
+    playing = null;
+    $('play').hidden = true;
+    $('play-frame').removeAttribute('src');
+  }
+  window.addEventListener('message', e => {
+    const frame = $('play-frame');
+    if (!playing || e.source !== frame.contentWindow || e.origin !== location.origin ||
+        !e.data || e.data.type !== 'chs-play-ready') return;
+    const copy = playing.rom.slice();
+    frame.contentWindow.postMessage({ type: 'chs-rom', name: playing.name, rom: copy.buffer }, location.origin, [copy.buffer]);
+  });
   $('btn-play').addEventListener('click', () => {
     if (!current) return;
     try {
-      U.handOverRom(variantOf(current.variant).romName, romFor(current.variant));
-    } catch (e) {
-      alert('没能把 ROM 交给试玩页面（浏览器存储空间不足或被禁用）。请先下载汉化 ROM，再拖进试玩页面。');
+      const variant = variantOf(current.variant);
+      playing = { name: variant.romName, rom: romFor(current.variant) };
+      const e = current.edition, parts = [];
+      if (e.variants.length > 1) parts.push(variant.label);
+      if (e.logo) parts.push(`logo：${U.LOGO_NAMES[current.logo]}`);
+      $('play-rom').textContent = `正在试玩：${U.editionName(current.version, e)}，${variant.romName}` +
+        (parts.length ? `（${parts.join('，')}）` : '');
+    } catch (err) {
+      show('err', '出错了：' + err.message);
       return;
     }
-    if (!window.open('play.html#from-patcher', '_blank')) location.href = 'play.html#from-patcher';
+    $('play').hidden = false;
+    $('play-frame').src = 'play.html?embed=' + Date.now();   // a fresh emulator each time
+    $('play').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
   // ---------- file picker and drag and drop ----------

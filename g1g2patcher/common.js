@@ -171,39 +171,6 @@ window.ChsUI = (function () {
   function hideChangelog() { $('changelog').hidden = true; }
 
   // ---------- once, on load ----------
-  // the ROM for play.html, through localStorage: a byte string (1 char per byte, not
-  // JSON, which would write most control bytes as \u00XX), the name in its own key.
-  // Safari counts 2 bytes a char against its 5 MB: a 2 MB ROM takes about 4.2 MB.
-  const PLAY_KEY = 'chs-play-rom', PLAY_NAME = 'chs-play-name';
-  function handOverRom(name, rom) {
-    let s = '';
-    for (let i = 0; i < rom.length; i += 0x8000) s += String.fromCharCode.apply(null, rom.subarray(i, i + 0x8000));
-    localStorage.removeItem(PLAY_KEY);
-    try {
-      localStorage.setItem(PLAY_NAME, name);
-      localStorage.setItem(PLAY_KEY, s);
-    } catch (e) {
-      localStorage.removeItem(PLAY_KEY);
-      localStorage.removeItem(PLAY_NAME);
-      throw e;
-    }
-  }
-  function takeRom() {
-    let s, name;
-    try {
-      s = localStorage.getItem(PLAY_KEY);
-      name = localStorage.getItem(PLAY_NAME);
-      localStorage.removeItem(PLAY_KEY);
-      localStorage.removeItem(PLAY_NAME);
-    } catch (e) {
-      return null;
-    }
-    if (!s || s[0] === '{') return null;      // nothing, or the old JSON form
-    const rom = new Uint8Array(s.length);
-    for (let i = 0; i < s.length; i++) rom[i] = s.charCodeAt(i);
-    return { name: name || 'game.gbc', rom };
-  }
-
   function init() {
     $('changelog').addEventListener('toggle', async () => {
       const d = $('changelog');
@@ -250,6 +217,6 @@ window.ChsUI = (function () {
   return {
     $, el, LOGO_NAMES, REGION_NAMES, TRANSPORTER, TRANSPORTER_TITLE, isGen1, editionName, transporterNote,
     transporterLocale, loadData, fetchBytes, download, released, renderEditions, renderVariants, markVariant,
-    renderLogo, markLogo, onLogo, showChangelog, hideChangelog, init, applyJpTexts, renderRomList, handOverRom, takeRom,
+    renderLogo, markLogo, onLogo, showChangelog, hideChangelog, init, applyJpTexts, renderRomList,
   };
 })();

@@ -1,6 +1,6 @@
 // Play a ROM in the browser with EmulatorJS (gambatte core, files in emulatorjs/).
-// A ROM comes from a dropped file, or from the patching page (index.html puts the
-// ROM it just made in localStorage and opens play.html, which takes it out).
+// A ROM comes from a dropped file, or, embedded in the patching page as
+// play.html?embed=…, from that page: it posts the ROM it made once asked.
 (() => {
   'use strict';
   const U = window.ChsUI, $ = U.$;
@@ -63,8 +63,12 @@
   ['dragleave', 'drop'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove('over'); }));
   drop.addEventListener('drop', e => e.dataTransfer.files[0] && startFile(e.dataTransfer.files[0]));
 
-  // from the patching page
-  const handed = U.takeRom();
-  if (handed) start(handed.name, handed.rom);
-  if (location.hash) history.replaceState(null, '', location.pathname);
+  // embedded in the patching page
+  if (document.documentElement.classList.contains('embed') && window.parent !== window) {
+    window.addEventListener('message', e => {
+      if (e.source !== window.parent || e.origin !== location.origin || !e.data || e.data.type !== 'chs-rom') return;
+      start(e.data.name, new Uint8Array(e.data.rom));
+    });
+    window.parent.postMessage({ type: 'chs-play-ready' }, location.origin);
+  }
 })();

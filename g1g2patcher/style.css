@@ -108,3 +108,11 @@ a { color: var(--accent); }
 code.file { white-space: nowrap; word-break: normal; }
 #game-wrap { width: 100%; max-width: 640px; margin: 12px auto 0; }
 #game { width: 100%; aspect-ratio: 10 / 9; }
+#play-frame { display: block; width: 100%; max-width: 640px; aspect-ratio: 10 / 9; margin: 8px auto; border: 0; border-radius: 6px; background: #000; }
+/* play.html inside the patching page: the emulator only */
+html.embed, html.embed body { background: #000; height: 100%; overflow: hidden; }
+html.embed main { max-width: none; padding: 0; height: 100%; }
+html.embed main > :not(#now), html.embed #now > :not(#game-wrap) { display: none !important; }
+html.embed #now { display: block !important; padding: 0; margin: 0; border: 0; border-radius: 0; background: none; height: 100%; }
+html.embed #game-wrap { max-width: none; margin: 0; height: 100%; }
+html.embed #game { aspect-ratio: auto; height: 100%; }
