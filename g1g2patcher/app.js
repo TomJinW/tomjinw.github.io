@@ -250,7 +250,8 @@
           const d = `${SITE_FOLDER}/${parts.slice(0, i).join('/')}/`;
           if (!dirs.has(d)) { dirs.add(d); files.push({ name: d, data: new Uint8Array(0) }); }
         }
-        files.push({ name: `${SITE_FOLDER}/${path}`, data: await U.fetchBytes(served), mode });
+        files.push({ name: `${SITE_FOLDER}/${path}`, // hosts such as GitHub Pages do not serve dot files (.nojekyll, empty)
+          data: /(^|\/)\./.test(served) ? new Uint8Array(0) : await U.fetchBytes(served), mode });
       }
       files.splice(1, 0, { name: `${SITE_FOLDER}/说明.txt`, data: new TextEncoder().encode(siteReadme(list.length)) });
       const zip = Patcher.makeZip(files);
