@@ -126,6 +126,12 @@ window.ChsUI = (function () {
   }
 
   // ---------- save version, logo ----------
+  // a note's [text](https://…) becomes a link
+  function noteParts(note) {
+    const p = note.split(/\[([^\]]+)\]\((https:[^)\s]+)\)/);
+    return p.map((t, i) => i % 3 === 0 ? t
+      : i % 3 === 1 ? el('a', { textContent: t, href: p[i + 1], target: '_blank', rel: 'noopener' }) : null);
+  }
   function renderVariants(e, variantKey, onChange) {
     const box = $('variants');
     box.textContent = '';
@@ -133,7 +139,7 @@ window.ChsUI = (function () {
       const input = el('input', { type: 'radio', name: 'variant', value: x.key, checked: x.key === variantKey });
       input.addEventListener('change', () => onChange(x.key));
       box.appendChild(el('label', { className: 'radio' + (x.key === variantKey ? ' on' : '') }, input,
-        el('span', { textContent: x.label }, x.note ? el('small', { textContent: x.note }) : null)));
+        el('span', { textContent: x.label }, x.note ? el('small', null, ...noteParts(x.note)) : null)));
     }
     $('opt-variant').hidden = e.variants.length < 2;
   }
