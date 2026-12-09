@@ -144,7 +144,7 @@
         lines.push(`  ${b.name}`);
         // the save version and logo, when the edition has a choice of them
         if (e.variants.length > 1 || e.logo)
-          lines.push(`    ${bpsDescription(v, e, b)}` + (variant.note ? `。${variant.note}` : ''));
+          lines.push(`    ${bpsDescription(v, e, b)}` + (variant.note ? `。${variant.note.replace(/\[([^\]]+)\]\((https:[^)\s]+)\)/g, '$1（$2）')}` : ''));
         lines.push(`    打完后 MD5：${b.md5}`);
       }
       lines.push('');
