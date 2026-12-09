@@ -454,20 +454,20 @@
        "logo": null,
        "file": "patches/red_us/bps/rgb-pokered_color_gen1.bps",
        "name": "rgb-pokered_color_gen1.bps",
-       "md5": "4f41381f571c11fcc52d86e6bd6e2c66",
-       "size": 379010
+       "md5": "bac0b895dc103b19efd6ceb185d742cf",
+       "size": 379433
       }
      ],
      "ips": "patches/red_us/col1.ips",
-     "dstMd5": "4f41381f571c11fcc52d86e6bd6e2c66",
-     "dstSha1": "53774ec107876acf2d7b867f41533ad765442f53",
+     "dstMd5": "bac0b895dc103b19efd6ceb185d742cf",
+     "dstSha1": "faddb7044256c6fb01e2d7c559ce0e9c3e365742",
      "dstSize": 2097152,
      "variants": [
       {
        "key": "main",
        "label": null,
        "romName": "rgb-pokered_color_gen1.gbc",
-       "md5": "4f41381f571c11fcc52d86e6bd6e2c66"
+       "md5": "bac0b895dc103b19efd6ceb185d742cf"
       }
      ],
      "vcVariant": "main",
@@ -481,7 +481,7 @@
       "romfs/Dmgapaf0.h30.patch",
       "romfs/config.ini"
      ],
-     "chsVersion": "v1.3.0",
+     "chsVersion": "v1.3.0 彩色版 c011",
      "preview": "previews/rgb-pokered_color_gen1.png",
      "pokedex": "previews/golbat_rgb-pokered_color_gen1.png",
      "changelog": "rgb"
@@ -500,20 +500,20 @@
        "logo": null,
        "file": "patches/red_us/bps/rgb-pokered_color_gen2.bps",
        "name": "rgb-pokered_color_gen2.bps",
-       "md5": "a52f3ae4f31816cf92ed645ac291eed8",
-       "size": 434608
+       "md5": "98a436d7ee16b25fe737393f40b23425",
+       "size": 435041
       }
      ],
      "ips": "patches/red_us/col2.ips",
-     "dstMd5": "a52f3ae4f31816cf92ed645ac291eed8",
-     "dstSha1": "0e823ebb0a3045f8aba0b77ad2b0039727c1d185",
+     "dstMd5": "98a436d7ee16b25fe737393f40b23425",
+     "dstSha1": "8dd336ac1a77c91ff7fd1ef3b5f1edbd226f257c",
      "dstSize": 2097152,
      "variants": [
       {
        "key": "main",
        "label": null,
        "romName": "rgb-pokered_color_gen2.gbc",
-       "md5": "a52f3ae4f31816cf92ed645ac291eed8"
+       "md5": "98a436d7ee16b25fe737393f40b23425"
       }
      ],
      "vcVariant": "main",
@@ -527,7 +527,7 @@
       "romfs/Dmgapaf0.h30.patch",
       "romfs/config.ini"
      ],
-     "chsVersion": "v1.3.0",
+     "chsVersion": "v1.3.0 彩色版 c011",
      "preview": "previews/rgb-pokered_color_gen2.png",
      "pokedex": "previews/golbat_rgb-pokered_color_gen2.png",
      "changelog": "rgb"
@@ -646,20 +646,20 @@
        "logo": null,
        "file": "patches/blue_us/bps/rgb-pokegreen_color_gen1.bps",
        "name": "rgb-pokegreen_color_gen1.bps",
-       "md5": "a2042a87616be22d134b3a73cfcc5aba",
-       "size": 380845
+       "md5": "8cc2b71b584e567d928c8d0cad59b2e0",
+       "size": 381262
       }
      ],
      "ips": "patches/blue_us/col1_green.ips",
-     "dstMd5": "a2042a87616be22d134b3a73cfcc5aba",
-     "dstSha1": "d8b0268d25472215942cf41f56c9c5d8e9ed075f",
+     "dstMd5": "8cc2b71b584e567d928c8d0cad59b2e0",
+     "dstSha1": "3abbbf201254b233a4127375a9eed626bdec5861",
      "dstSize": 2097152,
      "variants": [
       {
        "key": "main",
        "label": null,
        "romName": "rgb-pokegreen_color_gen1.gbc",
-       "md5": "a2042a87616be22d134b3a73cfcc5aba"
+       "md5": "8cc2b71b584e567d928c8d0cad59b2e0"
       }
      ],
      "vcVariant": "main",
@@ -673,7 +673,7 @@
       "romfs/Dmgapef0.h31.patch",
       "romfs/config.ini"
      ],
-     "chsVersion": "v1.3.0",
+     "chsVersion": "v1.3.0 彩色版 c011",
      "preview": "previews/rgb-pokegreen_color_gen1.png",
      "pokedex": "previews/golbat_rgb-pokegreen_color_gen1.png",
      "changelog": "rgb"
@@ -692,20 +692,20 @@
        "logo": null,
        "file": "patches/blue_us/bps/rgb-pokegreen_color_gen2.bps",
        "name": "rgb-pokegreen_color_gen2.bps",
-       "md5": "ec13bc13b86aad2439206614a75476a5",
-       "size": 436409
+       "md5": "99626cddc7c04052e27537c85e541c31",
+       "size": 436836
       }
      ],
      "ips": "patches/blue_us/col2_green.ips",
-     "dstMd5": "ec13bc13b86aad2439206614a75476a5",
-     "dstSha1": "8a44675e55711c61d9db48d5550708f2f75f6058",
+     "dstMd5": "99626cddc7c04052e27537c85e541c31",
+     "dstSha1": "dc52f6580b8fa47f6a249c7d2d57d08260d74a3c",
      "dstSize": 2097152,
      "variants": [
       {
        "key": "main",
        "label": null,
        "romName": "rgb-pokegreen_color_gen2.gbc",
-       "md5": "ec13bc13b86aad2439206614a75476a5"
+       "md5": "99626cddc7c04052e27537c85e541c31"
       }
      ],
      "vcVariant": "main",
@@ -719,7 +719,7 @@
       "romfs/Dmgapef0.h31.patch",
       "romfs/config.ini"
      ],
-     "chsVersion": "v1.3.0",
+     "chsVersion": "v1.3.0 彩色版 c011",
      "preview": "previews/rgb-pokegreen_color_gen2.png",
      "pokedex": "previews/golbat_rgb-pokegreen_color_gen2.png",
      "changelog": "rgb"
@@ -782,20 +782,20 @@
        "logo": null,
        "file": "patches/blue_us/bps/rgb-pokeblue_color_gen1.bps",
        "name": "rgb-pokeblue_color_gen1.bps",
-       "md5": "fbb4ea640f3e347291a94a8b0adeadc9",
-       "size": 319903
+       "md5": "da3a262104c648a7c2027b6714ac037a",
+       "size": 320340
       }
      ],
      "ips": "patches/blue_us/col1_blue.ips",
-     "dstMd5": "fbb4ea640f3e347291a94a8b0adeadc9",
-     "dstSha1": "2f1a6898ab4bc217a15ffe27839160f82653b339",
+     "dstMd5": "da3a262104c648a7c2027b6714ac037a",
+     "dstSha1": "50f59f3cedb678345964a0cd88ea86c5b3fe1063",
      "dstSize": 2097152,
      "variants": [
       {
        "key": "main",
        "label": null,
        "romName": "rgb-pokeblue_color_gen1.gbc",
-       "md5": "fbb4ea640f3e347291a94a8b0adeadc9"
+       "md5": "da3a262104c648a7c2027b6714ac037a"
       }
      ],
      "vcVariant": "main",
@@ -809,7 +809,7 @@
       "romfs/Dmgapes0.h51.patch",
       "romfs/config.ini"
      ],
-     "chsVersion": "v1.3.0",
+     "chsVersion": "v1.3.0 彩色版 c011",
      "preview": "previews/rgb-pokeblue_color_gen1.png",
      "pokedex": "previews/golbat_rgb-pokeblue_color_gen1.png",
      "changelog": "rgb"
@@ -828,20 +828,20 @@
        "logo": null,
        "file": "patches/blue_us/bps/rgb-pokeblue_color_gen2.bps",
        "name": "rgb-pokeblue_color_gen2.bps",
-       "md5": "c887b38e50096671eac93de8ae0bdea2",
-       "size": 434673
+       "md5": "bf6507e4686a58b144dbfb3981a1bd2a",
+       "size": 435120
       }
      ],
      "ips": "patches/blue_us/col2_blue.ips",
-     "dstMd5": "c887b38e50096671eac93de8ae0bdea2",
-     "dstSha1": "ce4b9cc3976e13e92ca6d94a36693e395c845785",
+     "dstMd5": "bf6507e4686a58b144dbfb3981a1bd2a",
+     "dstSha1": "4680247a08a88606aa938c685b91021593e88426",
      "dstSize": 2097152,
      "variants": [
       {
        "key": "main",
        "label": null,
        "romName": "rgb-pokeblue_color_gen2.gbc",
-       "md5": "c887b38e50096671eac93de8ae0bdea2"
+       "md5": "bf6507e4686a58b144dbfb3981a1bd2a"
       }
      ],
      "vcVariant": "main",
@@ -855,7 +855,7 @@
       "romfs/Dmgapes0.h51.patch",
       "romfs/config.ini"
      ],
-     "chsVersion": "v1.3.0",
+     "chsVersion": "v1.3.0 彩色版 c011",
      "preview": "previews/rgb-pokeblue_color_gen2.png",
      "pokedex": "previews/golbat_rgb-pokeblue_color_gen2.png",
      "changelog": "rgb"
