@@ -248,7 +248,13 @@ function readGame(b, V, backup) {
 function check1(b, V) {
   const L = D[V], P = L.party, po = L.partyData, n = b[po + P.count];
   return cpl8(b, L.gameData, L.gameEnd - L.gameData) === b[L.checksum] && n <= 6 && b[po + P.species + n] === 0xff &&
-    b.subarray(L.playerName, L.playerName + L.nameLen + 1).includes(TERM);
+    (b.subarray(L.playerName, L.playerName + L.nameLen + 1).includes(TERM) || dChs1(b, V));
+}
+// Gen 1: the D-company Chinese bootlegs of the Japanese games: same layout, but a Chinese name is
+// $5F, font page, characters, $E2 in place of the terminator
+function dChs1(b, V) {
+  const p = D[V].playerName;
+  return V === 'JP' && b[p] === 0x5f && b.subarray(p + 1, p + D[V].nameLen + 1).includes(0xe2);
 }
 function check(b, V) {
   const L = D[V];
@@ -1049,7 +1055,8 @@ function load(file) {
       SV = LAYOUTS1.find(v => check1(buf, v));
       if (!SV) { setGen(2); st.innerHTML = '<span class="bad">无法识别：不是有效的红绿蓝黄（日版、美版）、金银（日版、美版、韩版）或水晶（日版、美版）存档。</span>'; $('editor').classList.add('hidden'); return; }
       G = buf.slice(D[SV].playerName, D[SV].playerName + D[SV].gameLen);
-      st.innerHTML = `<span class="ok">读取成功：${file.name}，识别为${VNAME[SV]}红绿蓝黄格式的存档。</span>`;
+      st.innerHTML = `<span class="ok">读取成功：${file.name}，识别为${VNAME[SV]}红绿蓝黄格式的存档。</span>` +
+        (dChs1(buf, SV) ? '<br><span class="warn">这是日版 D 商汉化的存档：转换器不识别这个版本的汉字，但可以转换。</span>' : '');
     }
     document.querySelector('input[name=target][value=KR]').parentElement.classList.toggle('hidden', GEN === 1 || CRYSTAL);
     $('fixOpt').classList.toggle('hidden', GEN !== 1);
