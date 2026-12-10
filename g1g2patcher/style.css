@@ -116,3 +116,15 @@ html.embed main > :not(#now), html.embed #now > :not(#game-wrap) { display: none
 html.embed #now { display: block !important; padding: 0; margin: 0; border: 0; border-radius: 0; background: none; height: 100%; }
 html.embed #game-wrap { max-width: none; margin: 0; height: 100%; }
 html.embed #game { aspect-ratio: auto; height: 100%; }
+
+/* the update time by the title, and the update history */
+.updated { font: inherit; font-size: 14px; font-weight: normal; border: 0; padding: 0; background: none; color: var(--accent); cursor: pointer; white-space: nowrap; }
+.updated:hover { text-decoration: underline; }
+.updates { width: min(520px, calc(100vw - 32px)); max-height: min(70vh, 640px); padding: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--text); overflow: hidden; }
+.updates[open] { display: flex; flex-direction: column; }
+.updates::backdrop { background: rgba(0, 0, 0, .45); }
+.updates-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; border-bottom: 1px solid var(--line); }
+.updates-head h2 { margin: 0; }
+.updates-head .btn { padding: 4px 12px; }
+.updates-body { overflow-y: auto; padding: 4px 20px 16px; font-size: 14px; outline: none; }
+.updates-body h3 { font-size: 14px; margin: 14px 0 2px; }

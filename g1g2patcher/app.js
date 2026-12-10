@@ -299,11 +299,32 @@
     }
   });
 
+  // ---------- when the site was last built, and its update history (SITE_UPDATES.md) ----------
+  function localTime(iso) { // yyyy-mm-dd hh:mm, in the visitor's time zone
+    const d = new Date(iso), p = n => String(n).padStart(2, '0');
+    return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+  }
+  function renderUpdates() {
+    if (!data.updated) return;
+    $('updated').textContent = `（${localTime(data.updated)} 更新）`;
+    $('updated').hidden = false;
+    for (const u of data.updates) {
+      const list = U.el('ul');
+      for (const t of u.items) list.append(U.el('li', { textContent: t }));
+      $('updates-body').append(U.el('h3', { textContent: localTime(u.time) }), list);
+    }
+  }
+  $('updated').addEventListener('click', () => $('updates').showModal());
+  $('updates-close').addEventListener('click', () => $('updates').close());
+  // the dialog has no padding, so a click on itself is one on the backdrop
+  $('updates').addEventListener('click', e => { if (e.target === $('updates')) $('updates').close(); });
+
   U.init();
   U.loadData().then(d => {
     data = d;
     U.applyJpTexts();
     U.renderRomList();
+    renderUpdates();
   }).catch(() => {});
 
   window.ChsPatcherApp = { handleFile };
