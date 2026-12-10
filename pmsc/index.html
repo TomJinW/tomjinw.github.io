@@ -70,7 +70,7 @@ details summary { cursor: pointer; color: var(--muted); margin: 8px 0; }
     <label><input type="radio" name="target" value="KR"> 韩版（含韩版汉化）</label>
     <label id="fixOpt"><input type="radio" name="target" value="FIX"> 仅修复位置</label>
   </div>
-  <p class="hint hidden" id="fixHint">不转换版本，只把存档的当前地图改成名人堂：继续游戏时，游戏会自己从名人堂传送到真新镇，从当前 ROM 重新读取地图。适合把存档换到别的版本或汉化版 ROM 后一继续就死机的情况。下载的文件和原文件同名，其他数据不变。<span class="warn" id="fixHof"></span></p>
+  <p class="hint hidden" id="fixHint">不转换版本，只把存档的当前地图改成名人堂：继续游戏时，游戏会自己从名人堂传送到真新镇，从当前 ROM 重新读取地图。适合把存档换到别的版本或汉化版 ROM 后一继续就死机的情况。存档时正在冲浪或在自行车道上的，会恢复成走路。下载的文件和原文件同名，其他数据不变。<span class="warn" id="fixHof"></span></p>
   <div id="convOpts">
   <div class="row"><span>目标游戏：</span><span id="defOpts"></span></div>
   <div class="row hidden" id="jpSizeRow"><span>日版水晶存档：</span>
@@ -557,6 +557,24 @@ function autoDefaults() {
   if (ok !== (playerEd.mode === 'auto')) playerEd.mode = ok ? 'auto' : 'preset';
 }
 
+// ---------- Gen 1: continue in Pallet Town ----------
+// why the save in G cannot be warped, or ''
+const EVENT_IN_SAFARI_ZONE = 0x24f; // same in every Gen 1 version
+function warpBlocked() {
+  const ev = G[gOff(SV, 'wEventFlags') + (EVENT_IN_SAFARI_ZONE >> 3)] >> (EVENT_IN_SAFARI_ZONE & 7) & 1;
+  // the Safari Zone steps would go on counting down in Pallet Town
+  if (ev) return '当前位于狩猎地带！请先在原来的游戏里离开狩猎地带，再存档。';
+  // the Hall of Fame team would be empty, and leaving Oak's lab before choosing a starter skips his events
+  if (!buf[D[SV].partyData + D[SV].party.count]) return '当前没有宝可梦！请先在原来的游戏里拿到第一只宝可梦，再存档。';
+  return '';
+}
+// stop surfing or cycling, as flying does: g is a game block in layout V (at offset o of b)
+function warpOnFoot(b, o, V) {
+  const w = o + gOff(V, 'wWalkBikeSurfState'), f = o + gOff(V, 'wStatusFlags6');
+  const was = b[w] === 2 ? '冲浪' : b[f] & 0x20 ? '自行车道强制骑车' : ''; // BIT_ALWAYS_ON_BIKE
+  b[w] = 0; b[f] &= ~0x20;
+  return was ? `，已解除${was}状态` : '';
+}
 // ---------- conversion ----------
 const cpl8 = (b, o, n) => { let s = 0; for (let i = 0; i < n; i++) s = (s + b[o + i]) & 0xff; return ~s & 0xff; }; // Gen 1 CalcCheckSum
 function convert1() {
@@ -564,6 +582,9 @@ function convert1() {
   const NS = nameField(S), NT = nameField(T), maxT = LT.nameLen;
   const eds = [playerEd, rivalEd, ...otGroups.map(g => g.ed)];
   if (!eds.every(e => e.validate())) { $('convertMsg').innerHTML = '<span class="bad">有名字没填对，请检查标红的输入框。</span>'; return; }
+  const blocked = $('g1WarpBox').checked && warpBlocked();
+  if (blocked) { $('convertMsg').innerHTML = `<span class="bad">无法传送到真新镇，因为${blocked}</span>`; return; }
+  let warpNote = '';
   // 32 KB SRAM; anything after it (emulator or VC footer) is kept
   const out = new Uint8Array(0x8000 + Math.max(0, buf.length - 0x8000));
   out.set(buf.subarray(0x8000), 0x8000);
@@ -664,6 +685,7 @@ function convert1() {
   // saved map header (LoadSAVCheckSum sets BIT_NO_PREVIOUS_MAP), whose ROM pointers belong to the source ROM.
   if ($('g1WarpBox').checked) {
     H[gOff(T, 'wCurMap')] = 0x76; // HALL_OF_FAME (same in every Gen 1 version)
+    warpNote = warpOnFoot(H, 0, T);
     const nh = gOff(T, 'wNumHoFTeams');
     if (!H[nh]) { // the warp needs a Hall of Fame record: write the current party as one
       H[nh] = 1;
@@ -687,15 +709,17 @@ function convert1() {
   a.download = fileName.replace(/(\.[^.]+)?$/, `_${T}$1`);
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-  $('convertMsg').innerHTML = `<span class="ok">已生成 ${a.download}（${VNAME[T]}）</span>`;
+  $('convertMsg').innerHTML = `<span class="ok">已生成 ${a.download}（${VNAME[T]}${warpNote}）</span>`;
   return out;
 }
 // the Hall of Fame warp alone, in the source's own layout (see convert1)
 function fix1() {
+  const blocked = warpBlocked();
+  if (blocked) { $('convertMsg').innerHTML = `<span class="bad">无法修复，因为${blocked}</span>`; return; }
   const L = D[SV], out = buf.slice(), g = L.playerName, P = L.party, po = L.partyData;
   out[g + gOff(SV, 'wCurMap')] = 0x76; // HALL_OF_FAME
   const nh = g + gOff(SV, 'wNumHoFTeams');
-  let note = '当前地图已改为名人堂';
+  let note = '当前地图已改为名人堂' + warpOnFoot(out, g, SV);
   if (!out[nh]) {
     out[nh] = 1;
     const n = Math.min(out[po + P.count], 6), NF = nameField(SV), to = L.hallOfFame;
@@ -1068,7 +1092,7 @@ function load(file) {
     if (GEN === 1) drawRivalStarter();
     if (GEN === 1) {
       $('g1WarpBox').checked = true; $('g1NoWarp').classList.add('hidden');
-      $('g1WarpHof').textContent = $('fixHof').textContent = G[gOff(SV, 'wNumHoFTeams')] ? '' :
+      $('g1WarpHof').textContent = $('fixHof').textContent = warpBlocked() ? '无法传送，因为' + warpBlocked() : G[gOff(SV, 'wNumHoFTeams')] ? '' :
         '这个存档还没有名人堂记录，传送需要名人堂次数至少为 1：处理时会用当前队伍写入一条名人堂记录。' +
         '游戏不会因此当作已经通关（剧情进度看的是事件，不看名人堂次数），只有两点不同：电脑里提前出现「宝可梦联盟」，可以看到这条记录；' +
         '以后真正打败冠军时，那次的记录会排在第 2 条。';
