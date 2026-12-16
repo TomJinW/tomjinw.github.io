@@ -39,6 +39,8 @@
   .hex { white-space: pre-wrap; word-break: break-all; line-height: 1.7; }
   .hex i { font-style: normal; background: var(--diff); border-radius: 2px; }
   .lang { float: right; font-size: 13px; }
+  .sub a { color: var(--accent); text-decoration: none; }
+  .sub a:hover { text-decoration: underline; }
   .lang a { color: var(--accent); cursor: pointer; text-decoration: none; }
   footer { color: var(--muted); font-size: 12px; margin-top: 24px; }
 </style>
@@ -82,7 +84,7 @@
   var T = {
     zh: {
       title: '滚滚卡比存档字节序转换',
-      sub: '在 Analogue Pocket 的 motion 核心（大端）和部分模拟器（小端）的存档之间转换。文件只在本地浏览器里处理，不会上传。',
+      sub: '在 Analogue Pocket 的 <a href="https://github.com/TomJinW/openfpga-GBC-layered" target="_blank" rel="noopener">motion 核心</a>（大端）和部分模拟器（小端）的存档之间转换。文件只在本地浏览器里处理，不会上传。',
       drop: '把存档（.sav）拖到这里，或点击选择文件',
       cur: '当前存档', conv: '转换',
       name: '文件名', size: '大小', magic: '开头 4 字节', fmt: '识别结果',
@@ -104,7 +106,7 @@
     },
     en: {
       title: 'Korokoro Kirby save endianness converter',
-      sub: 'Convert a save between the Analogue Pocket motion cores (big-endian) and some emulators (little-endian). The file is processed in your browser and never uploaded.',
+      sub: 'Convert a save between the Analogue Pocket <a href="https://github.com/TomJinW/openfpga-GBC-layered" target="_blank" rel="noopener">motion cores</a> (big-endian) and some emulators (little-endian). The file is processed in your browser and never uploaded.',
       drop: 'Drop a save (.sav) here, or click to choose a file',
       cur: 'Current save', conv: 'Convert',
       name: 'File name', size: 'Size', magic: 'First 4 bytes', fmt: 'Detected',
@@ -187,7 +189,7 @@
     Array.prototype.forEach.call(document.querySelectorAll('[data-i]'), function (el) {
       var k = el.getAttribute('data-i');
       if (el.id === 'drop') return;
-      el.textContent = t(k);
+      if (k === 'sub') el.innerHTML = t(k); else el.textContent = t(k);
     });
     $('drop').firstChild.textContent = t('drop');
     if (!cur) return;
