@@ -55,7 +55,7 @@ details summary { cursor: pointer; color: var(--muted); margin: 8px 0; }
 
 <section>
   <h2>1. 选择存档</h2>
-  <div class="drop" id="drop">点击选择或拖入 .sav 文件（红绿蓝黄、金银或水晶，32 KB 或 64 KB，带时钟数据或 3DS VC 的存档也可以）<input type="file" id="file" accept=".sav,.srm,.sa1,.dat" hidden></div>
+  <div class="drop" id="drop">点击选择或拖入存档（.sav / .srm / .ram / 3DS VC 的 .dat；红绿蓝黄、金银或水晶，32 KB 或 64 KB，带时钟数据或 3DS VC 的存档也可以）<input type="file" id="file" accept=".sav,.srm,.ram,.sa1,.dat" hidden></div>
   <div id="status" style="margin-top:10px"></div>
   <div class="row hidden" id="variantRow"><span>这是：</span><span id="variantOpts"></span></div>
   <p class="hint hidden" id="variantHint"></p>
@@ -131,6 +131,13 @@ details summary { cursor: pointer; color: var(--muted); margin: 8px 0; }
 </section>
 
 <section>
+  <div class="row" id="fmtRow"><span>输出格式：</span>
+    <label><input type="radio" name="fmt" value="" checked> 跟随原文件</label>
+    <label><input type="radio" name="fmt" value="sav"> .sav</label>
+    <label><input type="radio" name="fmt" value="srm"> .srm</label>
+    <label><input type="radio" name="fmt" value="ram"> .ram</label>
+    <label><input type="radio" name="fmt" value="dat"> .dat（3DS VC）</label></div>
+  <p class="hint" id="fmtHint"></p>
   <div class="row"><button class="primary" id="convert">转换并下载</button><span id="convertMsg"></span></div>
 </section>
 </div>
@@ -482,6 +489,7 @@ function editor(container, modes, def, checkInput) {
       o.textContent = `${show(bytes, v)}（${VNAME[v]}）`; pre.appendChild(o);
     });
     if (D.presets[TV] && D.presets[TV].length) pre.value = TV + ':0'; // start on the target game's own names
+    if (pre.selectedIndex < 0) pre.selectedIndex = 0; // TV can still be the previous file's target here
   };
   const sync = () => {
     fillPresets();
@@ -704,13 +712,7 @@ function convert1() {
   out.set(H, LT.playerName);
   out[LT.checksum] = cpl8(out, LT.gameData, LT.gameEnd - LT.gameData);
 
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([out], { type: 'application/octet-stream' }));
-  a.download = fileName.replace(/(\.[^.]+)?$/, `_${T}$1`);
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-  $('convertMsg').innerHTML = `<span class="ok">已生成 ${a.download}（${VNAME[T]}${warpNote}）</span>`;
-  return out;
+  return download(out, T, '_' + T, VNAME[T] + warpNote);
 }
 // the Hall of Fame warp alone, in the source's own layout (see convert1)
 function fix1() {
@@ -733,13 +735,85 @@ function fix1() {
     note += '，并用当前队伍写入了一条名人堂记录';
   }
   out[L.checksum] = cpl8(out, L.gameData, L.gameEnd - L.gameData);
+  return download(out, SV, '', note);
+}
+// ---------- output format ----------
+// .sav = .srm = .ram: the SRAM, then the emulators' clock footer (if the source has a clock): 5 u32 registers
+// (seconds, minutes, hours, days low, days high / flags), the same 5 latched, u64 Unix time of the save.
+// .dat (3DS VC): the VC refuses a file of any other size than the SRAM size of the ROM header, plus 16 for a
+// cartridge with a clock: 5 register bytes, 3 unused, and the 3DS's local time of the save packed in a u64
+// (second | minute << 6 | hour << 12 | day << 17 | month << 22 | year << 26; 0: the VC puts the current time).
+// Both go on counting from the time of the save.
+const outFmt = () => document.querySelector('input[name=fmt]:checked').value;
+const srcTail = () => buf.subarray(buf.length - buf.length % 0x2000);
+function readClock(tail) { // { regs: 5 bytes, time: Date or null }, or null: no clock
+  const v = new DataView(tail.buffer, tail.byteOffset, tail.length), u = i => v.getUint32(i * 4, true);
+  if (tail.length === 44 || tail.length === 48) {
+    const secs = u(10) + (tail.length === 48 ? u(11) * 2 ** 32 : 0), d = new Date(secs * 1000);
+    return { regs: [0, 1, 2, 3, 4].map(i => u(i) & 0xff), time: secs && !isNaN(d) ? d : null };
+  }
+  if (tail.length !== 16) return null;
+  const lo = u(2), hi = u(3), regs = [...tail.subarray(0, 5)];
+  if (!lo && !hi) return { regs, time: null };
+  const y = hi * 64 + (lo >>> 26), mo = lo >>> 22 & 15, d = lo >>> 17 & 31, h = lo >>> 12 & 31, mi = lo >>> 6 & 63, s = lo & 63;
+  if (y >= 2000 && y < 2200 && mo >= 1 && mo <= 12 && d >= 1 && h < 24 && mi < 60 && s < 60)
+    return { regs, time: new Date(y, mo - 1, d, h, mi, s) };
+  // an emulator footer cut to 16 bytes by hand to get the size right: 4 u32 registers
+  if (u(0) < 60 && u(1) < 60 && lo < 24 && hi < 256) return { regs: [u(0), u(1), lo, hi, 0], time: null };
+  return null;
+}
+function vcClock(c) {
+  const f = new Uint8Array(16);
+  if (!c) return f;
+  f.set(c.regs);
+  if (c.time) {
+    const t = c.time, v = new DataView(f.buffer), y = t.getFullYear();
+    v.setUint32(8, (t.getSeconds() | t.getMinutes() << 6 | t.getHours() << 12 | t.getDate() << 17 | (t.getMonth() + 1) << 22 | (y & 63) << 26) >>> 0, true);
+    v.setUint32(12, y >> 6, true);
+  }
+  return f;
+}
+function emuClock(c) {
+  if (!c) return new Uint8Array(0);
+  const f = new Uint8Array(48), v = new DataView(f.buffer), secs = Math.floor((c.time || new Date()) / 1000);
+  c.regs.forEach((b, i) => { v.setUint32(i * 4, b, true); v.setUint32(20 + i * 4, b, true); });
+  v.setUint32(40, secs % 2 ** 32, true); v.setUint32(44, Math.floor(secs / 2 ** 32), true);
+  return f;
+}
+// out: the converted SRAM with the source's footer still on it; V: its version; suffix: for the file name
+function download(out, V, suffix, note) {
+  const fmt = outFmt(), tail = srcTail();
+  let name = fileName.replace(/(\.[^.]+)?$/, `${suffix}$1`), clock = '';
+  if (fmt) {
+    let sram = out.subarray(0, out.length - tail.length), foot = new Uint8Array(0);
+    if (fmt === 'dat') sram = sram.subarray(0, CRYSTAL && V === 'JP' ? 0x10000 : 0x8000);
+    if (GEN === 2) {
+      const c = readClock(tail);
+      foot = fmt === 'dat' ? vcClock(c) : emuClock(c);
+      if (!c) clock = '<br><span class="warn">原存档没有时钟数据，进游戏后请检查时间。</span>';
+    }
+    const o = new Uint8Array(sram.length + foot.length);
+    o.set(sram); o.set(foot, sram.length);
+    out = o;
+    name = fmt === 'dat' ? 'sav.dat' : fileName.replace(/(\.[^.]+)?$/, `${suffix}.${fmt}`);
+  }
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([out], { type: 'application/octet-stream' }));
-  a.download = fileName;
+  a.download = name;
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-  $('convertMsg').innerHTML = `<span class="ok">已生成 ${a.download}（${note}）</span>`;
+  $('convertMsg').innerHTML = `<span class="ok">已生成 ${name}（${note}）</span>${clock}`;
   return out;
+}
+function drawFmt() {
+  const fmt = outFmt(), dat = fmt === 'dat';
+  const r32 = document.querySelector('input[name=jpsize][value="32"]');
+  if (dat && r32.checked) document.querySelector('input[name=jpsize][value="64"]').checked = true;
+  r32.disabled = dat; // the VC's ROM has 64 KB
+  $('fmtHint').textContent = !fmt ? '' : dat
+    ? '文件名固定为 sav.dat，可以直接放进 Checkpoint 等工具的存档备份文件夹再恢复。' + (GEN === 2 ? '大小和时钟数据会改成 VC 的格式，时间从存档时接着走。' : '')
+    : '.sav、.srm、.ram 内容相同，只是后缀不同，给模拟器和烧录卡用。' + (GEN === 2 ? '时钟数据会改成模拟器通用的格式。' : '');
+  $('convertMsg').textContent = '';
 }
 // ---------- Crystal ----------
 // Japanese banks 4-7 for a save that has none (from English): zeros plus what ErasePreviousSave writes
@@ -996,13 +1070,7 @@ function convert() {
   out[LT.backupChecksum] = sum & 0xff; out[LT.backupChecksum + 1] = sum >> 8;
   out[LT.backupCheckValue1] = C.SAVE_CHECK_VALUE_1; out[LT.backupCheckValue2] = C.SAVE_CHECK_VALUE_2;
 
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([out], { type: 'application/octet-stream' }));
-  a.download = fileName.replace(/(\.[^.]+)?$/, `_${T}$1`);
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-  $('convertMsg').innerHTML = `<span class="ok">已生成 ${a.download}（${VNAME[T]}）</span>`;
-  return out;
+  return download(out, T, '_' + T, VNAME[T]);
 }
 
 // ---------- source variant ----------
@@ -1105,10 +1173,11 @@ function load(file) {
     buildEditors(); autoDefaults();
     drawModes();
     $('editor').classList.remove('hidden');
-    $('convertMsg').textContent = '';
+    drawFmt();
   };
   r.readAsArrayBuffer(file);
 }
+document.querySelectorAll('input[name=fmt]').forEach(e => { e.onchange = drawFmt; });
 const drop = $('drop'), fileInput = $('file');
 drop.onclick = () => fileInput.click();
 fileInput.onchange = () => fileInput.files[0] && load(fileInput.files[0]);
