@@ -84,47 +84,47 @@
   var T = {
     zh: {
       title: '滚滚卡比存档字节序转换',
-      sub: '在 Analogue Pocket 的 <a href="https://github.com/TomJinW/openfpga-GBC-layered" target="_blank" rel="noopener">motion 核心</a>（大端）和部分模拟器（小端）的存档之间转换。文件只在本地浏览器里处理，不会上传。',
+      sub: '在 Analogue Pocket 的 <a href="https://github.com/TomJinW/openfpga-GBC-layered" target="_blank" rel="noopener">motion 核心</a>和 BGB（都是大端）与另一些模拟器（小端）的存档之间转换。文件只在本地浏览器里处理，不会上传。',
       drop: '把存档（.sav）拖到这里，或点击选择文件',
       cur: '当前存档', conv: '转换',
       name: '文件名', size: '大小', magic: '开头 4 字节', fmt: '识别结果',
-      be: '大端（Pocket motion 核心的格式）', le: '小端（部分模拟器的格式）',
+      be: '大端（Pocket motion 核心、BGB 的格式）', le: '小端（另一些模拟器的格式）',
       blank: '空存档，无需转换', unknown: '无法识别',
       okSize: ' 字节', badSize: ' 字节（MBC7 的 EEPROM 存档应为 256 字节）',
       nBlank: '这是一个全空的存档（全 00 或全 FF），两种格式没有区别，不需要转换。',
       nUnknown: '开头不是滚滚卡比的标记（TAMA / ATAM），可能不是这个游戏的存档，或者存档已损坏。需要的话可以手动选择下面的方式强制转换。',
       nOdd: '文件大小不是偶数，无法按 16 位字互换。',
       nSize: '大小不是 256 字节：Pocket 的 motion 核心只接受 256 字节的存档，大小不对会被当作无效存档。',
-      toBe: '转成大端（给 Pocket 用）', toLe: '转成小端（给模拟器用）', force: '互换每两个字节',
+      toBe: '转成大端（给 Pocket、BGB 用）', toLe: '转成小端（给小端的模拟器用）', force: '互换每两个字节',
       before: '转换前', after: '转换后', outname: '保存的文件名', download: '下载转换后的存档',
       sfxBe: '-BE', sfxLe: '-LE', sfxSwap: '-swapped',
-      ok512: ' 字节（上游 openFPGA-GBC 的格式，motion 核心要 256 字节）',
-      nTrunc: '大小是 512 字节：这是上游 openFPGA-GBC 给 MBC7 游戏建的存档大小，前 256 字节是 EEPROM 的内容，已默认勾选截取前 256 字节。',
+      ok512: ' 字节（比 256 字节大，motion 核心只要前 256 字节）',
+      nTrunc: '存档比 256 字节大：BGB 会写出 32KB 的存档，上游 openFPGA-GBC 会写出 512 字节的存档，其中只有前 256 字节是 EEPROM 的内容（已用 BGB 实际存档验证），已默认勾选截取前 256 字节。',
       nTail: '注意：后 256 字节里有和前 256 字节不同的数据，截掉后这部分会丢失。',
       trunc: '只保留前 256 字节',
-      foot: '原理：93LC56 EEPROM 按 16 位字读写，存档文件里每个字拆成两个字节，Pocket 核心把高字节放前面（大端），有的模拟器把低字节放前面（小端），转换就是把每两个字节互换。下载后记得把文件名改成和 ROM 同名。'
+      foot: '原理：93LC56 EEPROM 按 16 位字读写，存档文件里每个字拆成两个字节，Pocket 核心和 BGB 把高字节放前面（大端），另一些模拟器把低字节放前面（小端），转换就是把每两个字节互换。下载后记得把文件名改成和 ROM 同名。'
     },
     en: {
       title: 'Korokoro Kirby save endianness converter',
-      sub: 'Convert a save between the Analogue Pocket <a href="https://github.com/TomJinW/openfpga-GBC-layered" target="_blank" rel="noopener">motion cores</a> (big-endian) and some emulators (little-endian). The file is processed in your browser and never uploaded.',
+      sub: 'Convert a save between the Analogue Pocket <a href="https://github.com/TomJinW/openfpga-GBC-layered" target="_blank" rel="noopener">motion cores</a> and BGB (both big-endian) and other emulators (little-endian). The file is processed in your browser and never uploaded.',
       drop: 'Drop a save (.sav) here, or click to choose a file',
       cur: 'Current save', conv: 'Convert',
       name: 'File name', size: 'Size', magic: 'First 4 bytes', fmt: 'Detected',
-      be: 'Big-endian (Pocket motion core format)', le: 'Little-endian (some emulators)',
+      be: 'Big-endian (Pocket motion core and BGB format)', le: 'Little-endian (other emulators)',
       blank: 'Blank save, no conversion needed', unknown: 'Not recognised',
       okSize: ' bytes', badSize: ' bytes (an MBC7 EEPROM save should be 256 bytes)',
       nBlank: 'This save is empty (all 00 or all FF); both formats are identical, so there is nothing to convert.',
       nUnknown: 'It does not start with the Korokoro Kirby marker (TAMA / ATAM); it may not be a save of this game, or it is damaged. You can still force a conversion below.',
       nOdd: 'The file size is odd, so it cannot be swapped as 16-bit words.',
       nSize: 'The size is not 256 bytes: the Pocket motion cores only accept a 256-byte save and treat any other size as invalid.',
-      toBe: 'Convert to big-endian (for the Pocket)', toLe: 'Convert to little-endian (for the emulator)', force: 'Swap every pair of bytes',
+      toBe: 'Convert to big-endian (for the Pocket or BGB)', toLe: 'Convert to little-endian (for little-endian emulators)', force: 'Swap every pair of bytes',
       before: 'Before', after: 'After', outname: 'Save as', download: 'Download converted save',
       sfxBe: '-BE', sfxLe: '-LE', sfxSwap: '-swapped',
-      ok512: ' bytes (upstream openFPGA-GBC format; the motion cores need 256)',
-      nTrunc: 'The size is 512 bytes: that is what upstream openFPGA-GBC creates for MBC7 games. The first 256 bytes are the EEPROM content, so keeping only the first 256 bytes is selected by default.',
+      ok512: ' bytes (larger than 256; the motion cores only need the first 256)',
+      nTrunc: 'The save is larger than 256 bytes: BGB writes a 32 KB save and upstream openFPGA-GBC writes 512 bytes, but only the first 256 bytes are the EEPROM content (checked against a real BGB save), so keeping only the first 256 bytes is selected by default.',
       nTail: 'Note: the last 256 bytes contain data that differs from the first 256 bytes; it is lost when they are cut off.',
       trunc: 'Keep only the first 256 bytes',
-      foot: 'How it works: the 93LC56 EEPROM is made of 16-bit words. A save file stores each word as two bytes; the Pocket core puts the high byte first (big-endian) while some emulators put the low byte first (little-endian). Converting just swaps every pair of bytes. Rename the file to match your ROM after downloading.'
+      foot: 'How it works: the 93LC56 EEPROM is made of 16-bit words. A save file stores each word as two bytes; the Pocket core and BGB put the high byte first (big-endian) while other emulators put the low byte first (little-endian). Converting just swaps every pair of bytes. Rename the file to match your ROM after downloading.'
     }
   };
 
@@ -178,7 +178,9 @@
   // Tail of a 512-byte save: fine to drop when it is a uniform filler or a copy of the head.
   function tailIsPadding(b) {
     var u = true, c = true;
-    for (var i = 256; i < 512; i++) { if (b[i] !== b[256]) u = false; if (b[i] !== b[i - 256]) c = false; }
+    var end = Math.min(b.length, 512);
+    for (var i = 256; i < end; i++) { if (b[i] !== b[256]) u = false; if (b[i] !== b[i - 256]) c = false; }
+    // Beyond 512 bytes only BGB writes: that is its uninitialised RAM, never game data.
     return u || c;
   }
 
@@ -194,7 +196,7 @@
     $('drop').firstChild.textContent = t('drop');
     if (!cur) return;
 
-    var b = cur.bytes, kind = cur.kind, notes = [], is512 = b.length === 512;
+    var b = cur.bytes, kind = cur.kind, notes = [], is512 = b.length === 512 || b.length === 32768;
     var fmt = kind === 'be' ? t('be') : kind === 'le' ? t('le') : kind === 'blank' ? t('blank') : t('unknown');
     var cls = kind === 'be' || kind === 'le' ? 'ok' : kind === 'blank' ? '' : 'warn';
     var sizeNote = b.length === 256 ? t('okSize') : is512 ? t('ok512') : t('badSize');
@@ -256,8 +258,8 @@
       // Defaults: cut a 512-byte save to 256; swap a little-endian save for the Pocket and a
       // big-endian 256-byte one for an emulator (a 512-byte big-endian one only needs cutting).
       cur = { name: file.name, bytes: bytes, kind: kind, outTouched: false,
-              trunc: bytes.length === 512,
-              swap: kind === 'le' || (kind === 'be' && bytes.length !== 512) };
+              trunc: bytes.length === 512 || bytes.length === 32768,
+              swap: kind === 'le' || (kind === 'be' && bytes.length === 256) };
       $('ui').classList.remove('hidden');
       render();
     };
