@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>只下载 BPS 补丁 · GB口袋趣照 汉化补丁</title>
+<link rel="stylesheet" href="style.css?v=8026aaac">
+</head>
+<body>
+<main>
+  <h1>只下载 BPS 补丁</h1>
+  <p class="sub">选好游戏后下载 BPS 补丁，用 Floating IPS、RomPatcher.js 等工具打到对应的日版原版 ROM 上。BPS 会核对原版，原版不对时补丁工具会拒绝。</p>
+
+  <a class="nav" href="index.html">← 有原版 ROM？回到首页直接在浏览器里打补丁
+    <small>首页可以直接下载打好的汉化 ROM。</small></a>
+
+  <section class="card">
+    <h2>游戏</h2>
+    <div id="game-picker" class="chips"><span class="muted">载入中…</span></div>
+  </section>
+
+  <section id="download" class="card" hidden>
+    <h2>下载</h2>
+    <div id="bps-info"></div>
+    <div class="buttons"><button type="button" id="btn-bps" class="btn primary">下载 BPS 补丁</button></div>
+    <div id="game-card"></div>
+  </section>
+
+  <section class="card">
+    <h2>下载全部 BPS 补丁</h2>
+    <p class="muted">把本站的全部 BPS 补丁打成一个 zip，附一份说明.txt，写明每个补丁需要的原版和打完后的校验值。</p>
+    <div class="buttons"><button type="button" id="btn-all" class="btn">下载全部 BPS 补丁（.zip）</button></div>
+    <p class="out" id="all-out"></p>
+  </section>
+
+  <section class="card">
+    <h2>怎么打补丁</h2>
+    <ul>
+      <li>准备上面写明的原版 ROM（No-Intro 名称、MD5），用 Floating IPS、RomPatcher.js 等支持 BPS 的工具把补丁打上去。</li>
+      <li>打完后可以核对 ROM 的 MD5，应与“打完后 MD5”相同。</li>
+      <li>想在浏览器里直接打补丁，请回到<a href="index.html">首页</a>拖入原版 ROM。</li>
+    </ul>
+  </section>
+</main>
+<script src="patcher.js?v=1f342e64"></script>
+<script src="common.js?v=9249dc42"></script>
+<script src="bps.js?v=40426032"></script>
+</body>
+</html>

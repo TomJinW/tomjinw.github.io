@@ -1,0 +1,76 @@
+{
+ "updated": "2026-12-18T20:37-07:00",
+ "updates": [
+  {
+   "time": "2026-12-18T20:37:00-07:00",
+   "items": [
+    "本站上线：GB口袋趣照（日版 Rev A）的简体中文汉化补丁。"
+   ]
+  }
+ ],
+ "games": [
+  {
+   "id": "camera",
+   "name": "GB口袋趣照",
+   "nameJa": "ポケットカメラ",
+   "noIntro": "Pocket Camera (Japan) (Rev 1) (SGB Enhanced).gb",
+   "romName": "Pocket Camera (Japan) (Rev 1) (CHS).gb",
+   "platform": "Game Boy / Game Boy Color / Super Game Boy，相机卡带（MAC-GBD），1 MB",
+   "notes": [
+    "菜单、提示、对话框、小游戏和打印画面都已汉化。输入文字的假名键盘、印章、B 相册自带的留言、制作人员名单保留日文。",
+    "存档、交换和打印的格式不变：日文原版的存档可以直接用，可以和日文原版交换照片、接 Game Boy Printer 打印。",
+    "拍照要用能接摄像头的模拟器（例如 SameBoy、mGBA）。ROM 仍是 1 MB，和原装相机卡带的容量相同。",
+    "汉化只在模拟器里测试过，没有在真机或相机卡带上测试。"
+   ],
+   "srcMd5": "fdcfe686cf4df461e870b6e53b2b5a8b",
+   "srcCrc32": "73E8EF96",
+   "srcSha1": "912205ea22e1dd735ed4f41d247039eebf39dddc",
+   "srcSize": 1048576,
+   "srcVersion": 1,
+   "patch": {
+    "file": "patches/camera/pocket_camera_chs.bps",
+    "name": "pocket_camera_chs.bps",
+    "size": 39345
+   },
+   "dstMd5": "c74ec31f614920bcdfb634d37e485913",
+   "dstCrc32": "38AFFC20",
+   "dstSha1": "939f1e1315a9eb5c56001aa0087b41d02f4dc45a",
+   "chsVersion": "2026-12-17 · b7c585d",
+   "previews": [
+    "previews/camera_1.png",
+    "previews/camera_2.png"
+   ]
+  }
+ ],
+ "known": [
+  {
+   "md5": "42d2f65e2549be9d1d126a6828b5d1c1",
+   "game": "camera",
+   "name": "Game Boy Camera (USA, Europe) (SGB Enhanced)",
+   "message": "这是英文版 Game Boy Camera。本汉化基于日版《ポケットカメラ》Rev A（No-Intro 的 Rev 1），请使用日版 ROM。"
+  },
+  {
+   "md5": "b2999cfb6dacb439f501a71f30f91762",
+   "game": "camera",
+   "name": "Game Boy Camera Gold (USA) (SGB Enhanced)",
+   "message": "这是 Game Boy Camera Gold（美版金色版）。本汉化基于日版《ポケットカメラ》Rev A（No-Intro 的 Rev 1），请使用日版 ROM。"
+  },
+  {
+   "md5": "0a323bddc4f0159cea76cf44ed0c1a3c",
+   "game": "camera",
+   "name": "Hello Kitty - Pocket Camera (Japan) (Proto) (SGB Enhanced)",
+   "message": "这是未发售的 Hello Kitty 版原型。本汉化基于日版《ポケットカメラ》Rev A（No-Intro 的 Rev 1）。"
+  }
+ ],
+ "unreleased": [
+  {
+   "id": "korokoro",
+   "name": "滚滚卡比",
+   "nameJa": "コロコロカービィ",
+   "md5": [
+    "6ae02bf9fc6765129b06734ac13e4da4",
+    "f2e24776d93082362c9b435abc167d89"
+   ]
+  }
+ ]
+}

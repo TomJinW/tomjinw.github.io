@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GB口袋趣照 汉化补丁</title>
+<link rel="stylesheet" href="style.css?v=8026aaac">
+</head>
+<body>
+<main>
+  <h1>GB口袋趣照 汉化补丁<button type="button" id="updated" class="updated" aria-haspopup="dialog" hidden></button></h1>
+  <p class="sub">选择你自己的日版原版 ROM，在浏览器里打上简体中文汉化补丁。ROM 不会上传到任何地方。</p>
+
+  <label id="drop" for="file">
+    <strong>把原版 ROM 拖到这里</strong>
+    <span>或点击选择文件（.gb / .gbc）</span>
+  </label>
+  <input id="file" type="file" accept=".gb,.gbc,.sgb,.bin,application/octet-stream">
+
+  <section id="result" class="card" hidden>
+    <p id="status" class="status"></p>
+    <table>
+      <tr><th>文件</th><td id="r-file"></td></tr>
+      <tr><th>MD5</th><td><code id="r-md5"></code></td></tr>
+      <tr id="row-chs" hidden><th>汉化版本</th><td id="r-chs"></td></tr>
+    </table>
+  </section>
+
+  <section id="download" class="card" hidden>
+    <h2>下载</h2>
+    <div class="buttons">
+      <button type="button" id="btn-rom" class="btn primary">下载汉化 ROM</button>
+      <button type="button" id="btn-bps" class="btn">下载 BPS 补丁</button>
+    </div>
+    <p class="out" id="out-rom"></p>
+    <p class="muted">使用前请看下面“支持的游戏”里对应游戏的说明（模拟器要求、存档）。</p>
+  </section>
+
+  <section class="card">
+    <h2>支持的游戏</h2>
+    <div id="games"><p class="muted">载入中…</p></div>
+    <p class="muted">其他版本（英文版 Game Boy Camera、Game Boy Camera Gold、日版 Rev 0 等）都不支持。</p>
+    <details id="rom-info"><summary>原版 ROM 信息（No-Intro 命名）</summary>
+      <p class="muted">文件名不影响识别，网页按 MD5 判断；名称和校验值与 No-Intro 的 Game Boy / Game Boy Color DAT 一致。</p>
+      <div id="rom-list"></div>
+    </details>
+  </section>
+
+  <section class="card">
+    <h2>怎么用</h2>
+    <ul>
+      <li><b>模拟器</b>：用“下载汉化 ROM”。拍照要用能接摄像头的模拟器，例如 SameBoy、mGBA。</li>
+      <li><b>存档</b>：汉化没改存档格式。把原版的存档文件改成和汉化 ROM 相同的文件名（扩展名 .sav），就能接着玩。</li>
+      <li><b>卡带</b>：ROM 仍是 1 MB，和原装相机卡带的容量相同，但没有在真机或相机卡带上测试过。</li>
+    </ul>
+  </section>
+
+  <a class="nav" href="bps.html">没有原版 ROM 在手边？只下载 BPS 补丁 →
+    <small>下载补丁后用 Floating IPS、RomPatcher.js 等工具自己打，补丁会核对原版。</small></a>
+
+  <section class="card">
+    <h2>下载本站</h2>
+    <p class="muted">把这个网页的全部文件（页面、补丁、截图，不含任何 ROM）打成一个 zip，可以离线保存，或者放到自己的网页空间做镜像。用法见 zip 里的说明。</p>
+    <p class="muted">直接双击 index.html 打开时，浏览器出于安全限制读不到补丁，所以 zip 里附了三个电脑系统的本地服务端脚本：macOS 双击 <code class="file">start-mac.command</code>、Windows 双击 <code class="file">start-windows.bat</code>、Linux 运行 <code class="file">start-linux.sh</code>（都需要已安装 Python 3）。脚本会在本机开一个只有自己能访问的服务（默认端口 47322），并自动用浏览器打开网页。</p>
+    <div class="buttons"><button type="button" id="btn-site" class="btn">下载本站（.zip）</button></div>
+    <p class="out" id="site-out"></p>
+  </section>
+</main>
+<dialog id="updates" class="updates" aria-labelledby="updates-title">
+  <div class="updates-head"><h2 id="updates-title">本站更新</h2><button type="button" id="updates-close" class="btn" aria-label="关闭">关闭</button></div>
+  <div id="updates-body" class="updates-body" tabindex="0"></div>
+</dialog>
+<script src="patcher.js?v=1f342e64"></script>
+<script src="common.js?v=9249dc42"></script>
+<script src="app.js?v=b270d689"></script>
+</body>
+</html>
