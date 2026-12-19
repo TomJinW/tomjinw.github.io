@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game Boy 汉化补丁</title>
+<style>
+:root { --bg: #f6f6f3; --card: #fff; --text: #1d1d1b; --muted: #6b6b66; --line: #dcdcd6; --accent: #2f6fd6; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #1b1b1a; --card: #252524; --text: #ececea; --muted: #a2a29c; --line: #3a3a38; --accent: #5b93ee; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 15px/1.6 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; }
+main { max-width: 680px; margin: 0 auto; padding: 32px 20px 48px; }
+h1 { font-size: 22px; margin: 0 0 4px; }
+.sub { color: var(--muted); margin: 0 0 24px; }
+a.card { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+  padding: 18px 20px; margin-bottom: 16px; color: inherit; text-decoration: none; transition: border-color .15s; }
+a.card:hover, a.card:focus-visible { border-color: var(--accent); }
+a.card strong { display: block; font-size: 17px; color: var(--accent); }
+a.card span { color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Game Boy 汉化补丁</h1>
+  <p class="sub">选择游戏，用你自己的原版 ROM 在浏览器里打上简体中文汉化补丁。</p>
+  <a class="card" href="../g1g2patcher/">
+    <strong>宝可梦 第一、二世代 汉化补丁 →</strong>
+    <span>红、绿、蓝、黄、金、银、水晶</span>
+  </a>
+  <a class="card" href="../camerapatcher/">
+    <strong>GB口袋趣照 汉化补丁 →</strong>
+    <span>ポケットカメラ（日版 Rev A）</span>
+  </a>
+</main>
+</body>
+</html>
