@@ -1,6 +1,12 @@
 {
- "updated": "2026-12-18T20:37-07:00",
+ "updated": "2026-12-18T21:12-07:00",
  "updates": [
+  {
+   "time": "2026-12-18T21:11:00-07:00",
+   "items": [
+    "对比截图换成最新汉化版，新增 B 相册边框和相框两组画面；说明里的“照片”统一为“相片”。"
+   ]
+  },
   {
    "time": "2026-12-18T20:37:00-07:00",
    "items": [
@@ -18,7 +24,7 @@
    "platform": "Game Boy / Game Boy Color / Super Game Boy，相机卡带（MAC-GBD），1 MB",
    "notes": [
     "菜单、提示、对话框、小游戏和打印画面都已汉化。输入文字的假名键盘、印章、B 相册自带的留言、制作人员名单保留日文。",
-    "存档、交换和打印的格式不变：日文原版的存档可以直接用，可以和日文原版交换照片、接 Game Boy Printer 打印。",
+    "存档、交换和打印的格式不变：日文原版的存档可以直接用，可以和日文原版交换相片、接 Game Boy Printer 打印。",
     "拍照要用能接摄像头的模拟器（例如 SameBoy、mGBA）。ROM 仍是 1 MB，和原装相机卡带的容量相同。",
     "汉化只在模拟器里测试过，没有在真机或相机卡带上测试。"
    ],
@@ -38,7 +44,9 @@
    "chsVersion": "2026-12-17 · b7c585d",
    "previews": [
     "previews/camera_1.png",
-    "previews/camera_2.png"
+    "previews/camera_2.png",
+    "previews/camera_3.png",
+    "previews/camera_4.png"
    ]
   }
  ],
