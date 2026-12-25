@@ -1,6 +1,6 @@
 # 宝可梦存档版本转换（红绿蓝黄：日版 / 美版；金银：日版 / 美版 / 韩版；水晶：日版 / 美版）
 
-在日版、美版《宝可梦 红/绿/蓝/黄》（含日版汉化 pokegreenCHS、美版汉化 pokeredCHS、pokeyellowCHS）之间，以及日版、美版、韩版《宝可梦 金/银》（含日版汉化 pokegoldjpn CHS、美版汉化 pokegoldCHS、韩版汉化 pokegold-kr-CHS）之间转换存档，也可以在日版和美版《宝可梦 水晶》（含美版汉化 pokecrystal_cn_build、尚未完成的日版汉化）之间转换。第一世代见下文“红绿蓝黄（第一世代）”，水晶见“水晶”。纯网页，在浏览器本地处理。发布时需要 `index.html` 和 `data.js` 两个文件。
+在日版、美版《宝可梦 红/绿/蓝/黄》（含日版汉化 pokegreenCHS、美版汉化 pokeredCHS、pokeyellowCHS）之间，以及日版、美版、韩版《宝可梦 金/银》（含日版汉化 pokegoldjpn CHS、美版汉化 pokegoldCHS、韩版汉化 pokegold-kr-CHS）之间转换存档，也可以在日版和美版《宝可梦 水晶》（含美版汉化 pokecrystal_cn_build、日版汉化 pokecrystaljpn）之间转换。第一世代见下文“红绿蓝黄（第一世代）”，水晶见“水晶”。纯网页，在浏览器本地处理。发布时需要 `index.html` 和 `data.js` 两个文件。
 
 ## 原理
 
@@ -62,7 +62,7 @@
 在日版（pokecrystaljpn）和美版（pret pokecrystal；1.0 和 1.1 的 RAM 布局相同）之间转换，各自含汉化版。存档布局、玩家预设名（男女主角各 4 个）和默认名取自各版本的 ROM 和符号表。
 
 - 美版汉化（`pokecrystal_cn_build/build` 的 `pokecrystal11`）：存档布局和美版相同（只是几个 RAM 标签改了名，所以按美版的布局搬运）。码表、宝可梦名字、蛋、预设名、默认名取自它自己的 ROM 和 `charmap_cn.asm`（和金银美版汉化的码表不同）。和金银一样，美版汉化的 ROM 没有假名字形，假名不写进去。bank 0 的 `sENGMark`（1 = 宝可梦名字显示英文）只在美版汉化转美版汉化时保留，其他情况为 0。
-- 日版汉化（尚未完成）：沿用日版布局和金银日版汉化的编码，宝可梦名字、蛋、`$77`/`$78` 记号、默认名都用 pokegoldjpn 的；预设名是 ぇ + 日版水晶的预设名（码表里都有）。
+- 日版汉化（pokecrystaljpn 的 CHS 分支）：沿用日版布局和金银日版汉化的编码，宝可梦名字、蛋、`$77`/`$78` 记号、默认名都用 pokegoldjpn 的；预设名是 ぇ + 日版水晶的预设名（码表里都有）。
 - 日版 32 KB 版（pokecrystaljpn `make crystal_32KB`，以及 zerofrip 的 MBC30toMBC3 补丁）：存档布局和 64 KB 日版相同，只是 bank 4/5 里离线要用的字节放在 bank 3 末尾：$BF20–$BF26 主角性别和手机档案、$BF27–$BF28 `sCrystalFlags`（这两块和 MBC30toMBC3 相同）、$BF29/$BF2A GS 球旗标和备份（只有 pokecrystal_32KB 使用）。地址取自 `pokecrystal.sym` 的 `*_32KB` 标签（pokecrystal_32KB 现在就是 pokecrystal.gbc 改了文件头 RAM 大小，游戏运行时读它）。不足 64 KB 的日版水晶存档按 32 KB 版读取；转成日版时可以选 64 KB 或 32 KB。32 KB 转 64 KB 时，bank 4–7 按新游戏初始化。
   - 两版共用一份存档（见 `../水晶32KB与64KB存档设计.md`）：64 KB 版每次存档都把这几项再写到 bank 3 末尾；32 KB 版开机就在 $BF2B 写 `"CS32"`。转换器照着做：
     - 64 KB 的文件如果 bank 3 有 CS32，说明最后是在 32 KB 版上运行的，后 32 KB 已失效，同样按 32 KB 版读取（取 bank 3 的数据，转成 64 KB 时 bank 4–7 按新游戏初始化），页面上会提示。
