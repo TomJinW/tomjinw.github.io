@@ -28,22 +28,22 @@
 
 [Network10]
 Mode = 1
-Address = 0x08A9
+Address = 0x08AC
 Fixcode = 0x1A
 
 [Network11]
 Mode = 1
-Address = 0x08B4
+Address = 0x08B7
 Fixcode = 0x1A
 
 [send_send_buf2]
 Mode = 2
-Address = 0x0881
+Address = 0x0884
 Type = 29
 
 [send_send_buf2_ret]
 Mode = 2
-Address = 0x08C4
+Address = 0x08C7
 Type = 30
 
 [Network358]
@@ -237,7 +237,7 @@ Fixcode=a1:90
 ;12 1b 0b 79 b0  find next C9
 [BiographySave_ret]
 Mode = 2
-Address = 0x14C4A
+Address = 0x14C4E
 Type = 60
 
 
@@ -254,7 +254,7 @@ Type = 60
 ;00016c76h: E6 01 20 08 CD A0 6C CD 5A 04 18 E9 FA 63 CF F5 ; ? .蜖l蚙..辁c硝
 [print forbid 1]                                                   
 Mode = 1                                                                                                                  
-Address = 0x16d44
+Address = 0x16d62
 Fixcode=a2:e6 00      
 
 
@@ -268,7 +268,8 @@ Fixcode=a1:00
 ConditionType = 0                                                                              
 ConditionValueA = a20: 71 cf 72 cf 73 cf 74 cf 74 cf a9 cf a7 ff a7 ff a7 ff a7 ff                   
 ConditionValueB = a20: 00 00 00 00 00 00 03 00 04 00 00 00 05 00 05 00 05 00 05 00                   
-ConditionValueC = a20: dd 00 d3 00 01 00 00 00 0f 00 03 00 80 00 40 00 02 00 00 00                   
+ConditionValueC = a20: f7 00 d3 00 01 00 00 00 0f 00 03 00 80 00 40 00 02 00 00 00                   
+; CHS: window stack pointer at this menu, measured in the Chinese build
     
 ; -----ddddfffffff99999ccccc77777----0xd9c7 no ..............Mem Write: pc32 = 0x230b addr = 0xd9c7 value = 0x8
 ; 0xd9c7 is the room number.
@@ -283,7 +284,8 @@ Fixcode=a1:00
 ConditionType = 0                                                             
 ConditionValueA = a26: 71 cf 72 cf 73 cf 74 cf a9 cf b5 dc b6 dc b7 dc b8 dc a7 ff a7 ff a7 ff a7 ff  
 ConditionValueB = a26: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 05 00 05 00 05 00 05 00  
-ConditionValueC = a26: af 00 df 00 00 00 00 00 01 00 16 00 08 00 04 00 02 00 80 00 40 00 02 00 00 00  
+ConditionValueC = a26: a3 00 df 00 00 00 00 00 01 00 16 00 08 00 04 00 02 00 80 00 40 00 02 00 00 00  
+; CHS: window stack pointer at this menu, measured in the Chinese build
 
                                                
 ;ROM:BB29C                 call    unk_934       
@@ -298,7 +300,7 @@ ConditionValueC = a26: af 00 df 00 00 00 00 00 01 00 16 00 08 00 04 00 02 00 80 
 ; change "and 8" to "and 0"                                                      
 [print forbid 4]                                                  
 Mode = 1                                                          
-Address = 0xb92de                                          
+Address = 0xb92d2                                          
 Fixcode=a2:e6 00            
 
 
@@ -326,7 +328,8 @@ Fixcode=a1:00
 ConditionType = 0                                                                                 
 ConditionValueA = a18: 71 cf 72 cf 73 cf 74 cf d8 c7 a7 ff a7 ff a7 ff a7 ff                      
 ConditionValueB = a18: 00 00 00 00 00 00 00 00 00 00 05 00 05 00 05 00 05 00                      
-ConditionValueC = a18: a1 00 db 00 01 00 00 00 03 00 80 00 40 00 02 00 00 00                      
+ConditionValueC = a18: e9 00 db 00 01 00 00 00 02 00 80 00 40 00 02 00 00 00                      
+; CHS: window stack pointer at this menu, measured in the Chinese build; PRINT is the 3rd of the 3 Pokedex options here
 
 
 
@@ -699,27 +702,27 @@ Address = 0x8c267
 
 ; >>> VC SlowDown (tools/vc_slowdown.py) >>>
 ; Busy-wait loops -> halt (DelayFrame), same idea as the Korean VC patch.
-; T1 @0x3F68: call DelayFrame / ld a,[wTextDelayFrames] / ret
-; T2 @0x3F6F: menu wait, DelayFrame only if w2DMenuFlags1 bit 6 is clear
+; T1 @0x3F6E: call DelayFrame / ld a,[wTextDelayFrames] / ret
+; T2 @0x3F75: menu wait, DelayFrame only if w2DMenuFlags1 bit 6 is clear
 
 [SlowDown Trampolines]
 Mode = 1
-Address = 0x3F68
+Address = 0x3F6E
 Fixcode = a19:CD 5A 04 FA B2 CF C9 FA A5 CF CB 77 CC 5A 04 FA A5 CF C9
 
 [Msg SlowDown]
 Mode = 1
-Address = 0x3110
-Fixcode = a3:CD 68 3F
+Address = 0x3116
+Fixcode = a3:CD 6E 3F
 
 [Msg Select SlowDown]
 Mode = 1
 Address = 0x24250
-Fixcode = a3:CD 6F 3F
+Fixcode = a3:CD 75 3F
 
 [FieldRewriteMain SlowDown]
 Mode = 1
-Address = 0x2B72
+Address = 0x2B78
 Fixcode = a2:3E 03
 
 ; <<< VC SlowDown <<<

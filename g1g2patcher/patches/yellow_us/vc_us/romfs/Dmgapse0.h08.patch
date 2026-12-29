@@ -58,62 +58,62 @@ Fixcode = 0x7F
 
 [send_send_buf2]
 Mode = 2
-Address = 0x20C7
+Address = 0x20CB
 Type = 29
 
 [send_send_buf2_ret]
 Mode = 2
-Address = 0x210A
+Address = 0x210E
 Type = 30
 
 [send_byt2]
 Mode = 2
-Address = 0x3D81A
+Address = 0x3D840
 Type = 31
 
 [send_byt2_ret]
 Mode = 2
-Address = 0x3D829
+Address = 0x3D84F
 Type = 32
 
 [send_dummy]
 Mode = 2
-Address = 0x3D834
+Address = 0x3D85A
 Type = 33
 
 [send_dummy_end]
 Mode = 2
-Address = 0x3D83F
+Address = 0x3D865
 Type = 34
 
 [FIGHT]
 Mode = 1
-Address = 0x3D82A
+Address = 0x3D850
 Fixcode = 0x1A
 
 [FIGHT2]
 Mode = 1
-Address = 0x3D835
+Address = 0x3D85B
 Fixcode = 0x1A
 
 [Network10]
 Mode = 1
-Address = 0x20EF
+Address = 0x20F3
 Fixcode = 0x1A
 
 [Network11]
 Mode = 1
-Address = 0x20FA
+Address = 0x20FE
 Fixcode = 0x1A
 
 [Network424]
 Mode = 2
-Address = 0x5416
+Address = 0x542A
 Type = 4
 
 [Network200]
 Mode = 2
-Address = 0x5425
+Address = 0x5439
 Type = 4
 
 ;[RND_HACK]
@@ -149,7 +149,7 @@ Type = 21
 
 [Network_RECHECK]
 Mode = 2
-Address = 0x737C
+Address = 0x739E
 Type = 7
 
 [Network_STOP]
@@ -164,22 +164,22 @@ Type = 9
 
 [Network_RESET]
 Mode = 2
-Address = 0x7231F
+Address = 0x7233B
 Type = 10
 
 [linkCable fake begin]
 Mode = 2
-Address = 0x7318
+Address = 0x733A
 Type = 16
 
 [linkCable fake end]
 Mode = 2
-Address = 0x7379
+Address = 0x739B
 Type = 17  
   
 [linkCable block input]
 Mode = 2
-Address = 0x735B
+Address = 0x737D
 Type = 18
 
 ;[save game start]
@@ -189,7 +189,7 @@ Type = 18
 
 [save game end]
 Mode = 2
-Address = 0x5A83
+Address = 0x5A97
 Type = 20
 
 [Change_MSG]
@@ -199,12 +199,12 @@ Fixcode = a20: 09 78 13 6B 0D 82 11 CC 06 A4 13 F5 0B 88 01 D7 01 01 57 00
 
 [fight_ret]
 Mode = 1
-Address = 0x3f0b4
+Address = 0x3f0dd
 Fixcode = 0xC9
 
 [fight_ret_c]
 Mode = 2
-Address = 0x3f0b4
+Address = 0x3f0dd
 Type = 98
 
 ;Mem Write: pc32 = 0xf992d addr = 0xc634 value = 0xe
@@ -300,18 +300,18 @@ Address = 0x781c5
 MotionBEnable0 = 3                    
 MotionBlur0 = 11                       
 ConditionType = 11                     
-ConditionValueA = a36: 4a cf 4b cf 4c cf 4d cf 4f cf 7b d0 00 00 4a cf 4b cf 4c cf 4d cf 7b d0 00 00 4a cf 4b cf 4c cf 4d cf 7b d0             
-ConditionValueB = a36: 00 00 00 00 00 00 00 00 00 00 00 00 11 00 00 00 00 00 00 00 00 00 00 00 11 00 00 00 00 00 00 00 00 00 00 00          
-ConditionValueC = a36: 8c 00 84 00 86 00 80 00 8f 00 05 00 00 00 84 00 97 00 8f 00 8b 00 05 00 00 00 92 00 84 00 8b 00 85 00 05 00          
+ConditionValueA = a34: 4a cf 4b cf 4c cf 4d cf 7b d0 00 00 4a cf 4b cf 4c cf 4d cf 7b d0 00 00 4a cf 4b cf 4c cf 4d cf 7b d0             
+ConditionValueB = a34: 00 00 00 00 00 00 00 00 00 00 11 00 00 00 00 00 00 00 00 00 00 00 11 00 00 00 00 00 00 00 00 00 00 00          
+ConditionValueC = a34: 04 00 fb 00 11 00 2a 00 05 00 00 00 06 00 c9 00 05 00 34 00 05 00 00 00 19 00 30 00 05 00 34 00 05 00          
                                       
 [FPA 001 End]                         
 Mode = 3                              
 Type = 1                              
 Address = 0x7813a                 
 ConditionType = 0                     
-ConditionValueA = a12: 4a cf 4b cf 4c cf 4d cf 4f cf 7b d0          
-ConditionValueB = a12: 00 00 00 00 00 00 00 00 00 00 00 00          
-ConditionValueC = a12: 8c 00 84 00 86 00 80 00 8f 00 05 00   
+ConditionValueA = a10: 4a cf 4b cf 4c cf 4d cf 7b d0          
+ConditionValueB = a10: 00 00 00 00 00 00 00 00 00 00          
+ConditionValueC = a10: 04 00 fb 00 11 00 2a 00 05 00   
 
 ;rsm103725   
 ;Mem Write: pc32 = 0x781c5 addr = 0xd086 value = 0x3  
@@ -325,7 +325,7 @@ MotionBlur0 = 7
 ConditionType = 0                     
 ConditionValueA = a10: 4a cf 4b cf 4c cf 4d cf 7b d0           
 ConditionValueB = a10: 00 00 00 00 00 00 00 00 00 00           
-ConditionValueC = a10: 86 00 94 00 88 00 8b 00 0c 00           
+ConditionValueC = a10: 07 00 7f 00 10 00 e7 00 0c 00           
                                       
 [FPA 002 End]                         
 Mode = 3                              
@@ -334,7 +334,7 @@ Address = 0x781b1
 ConditionType = 0                     
 ConditionValueA = a10: 4a cf 4b cf 4c cf 4d cf 7b d0           
 ConditionValueB = a10: 00 00 00 00 00 00 00 00 00 00           
-ConditionValueC = a10: 86 00 94 00 88 00 8b 00 0c 00      
+ConditionValueC = a10: 07 00 7f 00 10 00 e7 00 0c 00      
 
 
 ;rsm142438   
@@ -347,18 +347,18 @@ Address = 0x781c2
 MotionBEnable0 = 3                    
 MotionBlur0 = 10                      
 ConditionType = 0                     
-ConditionValueA = a12: 4a cf 4b cf 4c cf 4d cf 4f cf 7b d0         
-ConditionValueB = a12: 00 00 00 00 00 00 00 00 00 00 00 00         
-ConditionValueC = a12: 8c 00 84 00 86 00 80 00 8a 00 19 00         
+ConditionValueA = a10: 4a cf 4b cf 4c cf 4d cf 7b d0         
+ConditionValueB = a10: 00 00 00 00 00 00 00 00 00 00         
+ConditionValueC = a10: 04 00 fb 00 11 00 2a 00 19 00         
                                       
 [FPA 003 End]                         
 Mode = 3                              
 Type = 1                              
 Address = 0x781b2               
 ConditionType = 0                     
-ConditionValueA = a12: 4a cf 4b cf 4c cf 4d cf 4f cf 7b d0            
-ConditionValueB = a12: 00 00 00 00 00 00 00 00 00 00 00 00            
-ConditionValueC = a12: 8c 00 84 00 86 00 80 00 8a 00 19 00    
+ConditionValueA = a10: 4a cf 4b cf 4c cf 4d cf 7b d0            
+ConditionValueB = a10: 00 00 00 00 00 00 00 00 00 00            
+ConditionValueC = a10: 04 00 fb 00 11 00 2a 00 19 00    
 
 ;rsm154217   blizzard   
 ;No131                     
@@ -371,7 +371,7 @@ MotionBlur0 = 11
 ConditionType = 0                         
 ConditionValueA = a10: 4a cf 4b cf 4c cf 4d cf 7b d0                 
 ConditionValueB = a10: 00 00 00 00 00 00 00 00 00 00                 
-ConditionValueC = a10: 81 00 8b 00 88 00 99 00 3b 00                 
+ConditionValueC = a10: 05 00 31 00 07 00 f5 00 3b 00                 
                                           
 [FPA 004 End]                             
 Mode = 3                                  
@@ -380,7 +380,7 @@ Address = 0x781b4
 ConditionType = 0                         
 ConditionValueA = a10: 4a cf 4b cf 4c cf 4d cf 7b d0          
 ConditionValueB = a10: 00 00 00 00 00 00 00 00 00 00          
-ConditionValueC = a10: 81 00 8b 00 88 00 99 00 3b 00          
+ConditionValueC = a10: 05 00 31 00 07 00 f5 00 3b 00          
 
 
 
@@ -395,7 +395,7 @@ MotionBlur0 = 15
 ConditionType = 0                     
 ConditionValueA = a10: 4a cf 4b cf 4c cf 4d cf 7b d0         
 ConditionValueB = a10: 00 00 00 00 00 00 00 00 00 00         
-ConditionValueC = a10: 81 00 94 00 81 00 81 00 3d 00         
+ConditionValueC = a10: 0d 00 c3 00 0d 00 1e 00 3d 00         
                                       
 [FPA 005 End]                         
 Mode = 3                              
@@ -404,7 +404,7 @@ Address = 0x78139
 ConditionType = 0                     
 ConditionValueA = a10: 4a cf 4b cf 4c cf 4d cf 7b d0          
 ConditionValueB = a10: 00 00 00 00 00 00 00 00 00 00          
-ConditionValueC = a10: 81 00 94 00 81 00 81 00 3d 00    
+ConditionValueC = a10: 0d 00 c3 00 0d 00 1e 00 3d 00    
 
 ;Mem Write: pc32 = 0xc2 addr = 0xcfd1 value = 0x3f
 ;Pallte Write: pc32 =00078e79 00000048 e4         
@@ -416,9 +416,9 @@ Address = 0x78e79
 MotionBEnable0 = 3                         
 MotionBlur0 = 6                            
 ConditionType = 0                          
-ConditionValueA = a8: 4a cf 4b cf 4c cf 7b d0           
-ConditionValueB = a8: 00 00 00 00 00 00 00 00                
-ConditionValueC = a8: 87 00 98 00 8f 00 3f 00   
+ConditionValueA = a10: 4a cf 4b cf 4c cf 4d cf 7b d0           
+ConditionValueB = a10: 00 00 00 00 00 00 00 00 00 00                
+ConditionValueC = a10: 0e 00 0e 00 09 00 77 00 3f 00   
 
 ;rsm112921       thunderbolt   
 ;15 -- 13  
@@ -432,7 +432,7 @@ MotionBlur0 = 13
 ConditionType = 0                              
 ConditionValueA = a10: 4a cf 4b cf 4c cf 4d cf 7b d0                
 ConditionValueB = a10: 00 00 00 00 00 00 00 00 00 00                    
-ConditionValueC = a10: 93 00 87 00 94 00 8d 00 55 00                    
+ConditionValueC = a10: 0f 00 a6 00 11 00 2a 00 55 00                    
                                               
 [FPA 007 End]                                  
 Mode = 3                                       
@@ -441,7 +441,7 @@ Address = 0x781ac
 ConditionType = 0                  
 ConditionValueA = a10: 4a cf 4b cf 4c cf 4d cf 7b d0  
 ConditionValueB = a10: 00 00 00 00 00 00 00 00 00 00  
-ConditionValueC = a10: 93 00 87 00 94 00 8d 00 55 00  
+ConditionValueC = a10: 0f 00 a6 00 11 00 2a 00 55 00  
 ;
 ;rsm130806      haze   
 ;No40 haze                   
@@ -454,16 +454,16 @@ MotionBlur0 = 28
 ConditionType = 0                       
 ConditionValueA =  a10: 4a cf 4b cf 4c cf 4d cf 7b d0            
 ConditionValueB =  a10: 00 00 00 00 00 00 00 00 00 00            
-ConditionValueC =  a10: 87 00 80 00 99 00 84 00 72 00            
+ConditionValueC =  a10: 09 00 28 00 11 00 99 00 72 00            
                                         
 [FPA 008 End]                           
 Mode = 3                                
 Type = 1                                
 Address = 0x78dcd                      
 ConditionType = 11                       
-ConditionValueA = a20: 4a cf 4b cf 4c cf 4d cf 7b d0 00 00 4a cf 4b cf 4c cf 7b d0          
-ConditionValueB = a20: 00 00 00 00 00 00 00 00 00 00 11 00 00 00 00 00 00 00 00 00     
-ConditionValueC = a20: 87 00 80 00 99 00 84 00 72 00 00 00 87 00 98 00 8f 00 3f 00 
+ConditionValueA = a22: 4a cf 4b cf 4c cf 4d cf 7b d0 00 00 4a cf 4b cf 4c cf 4d cf 7b d0          
+ConditionValueB = a22: 00 00 00 00 00 00 00 00 00 00 11 00 00 00 00 00 00 00 00 00 00 00     
+ConditionValueC = a22: 09 00 28 00 11 00 99 00 72 00 00 00 0e 00 0e 00 09 00 77 00 3f 00 
 
 
 ;rsm131656       reflect  
@@ -477,7 +477,7 @@ MotionBlur0 = 6
 ConditionType = 0                         
 ConditionValueA = a10: 4a cf 4b cf 4c cf 4d cf 7b d0                
 ConditionValueB = a10: 00 00 00 00 00 00 00 00 00 00               
-ConditionValueC = a10: 91 00 84 00 85 00 8b 00 73 00               
+ConditionValueC = a10: 07 00 c2 00 0f 00 7e 00 73 00               
                                           
 [FPA 009 End]                             
 Mode = 3                                  
@@ -486,7 +486,7 @@ Address = 0x78dc6
 ConditionType = 0                         
 ConditionValueA =  a10: 4a cf 4b cf 4c cf 4d cf 7b d0       
 ConditionValueB =  a10: 00 00 00 00 00 00 00 00 00 00       
-ConditionValueC =  a10: 91 00 84 00 85 00 8b 00 73 00  
+ConditionValueC =  a10: 07 00 c2 00 0f 00 7e 00 73 00  
 
 ;rsm132935       selfdestruct  
 ;No56                  
@@ -499,7 +499,7 @@ MotionBlur0 = 11
 ConditionType = 0                      
 ConditionValueA = a10: 4a cf 4b cf 4c cf 4d cf 7b d0               
 ConditionValueB = a10: 00 00 00 00 00 00 00 00 00 00              
-ConditionValueC = a10: 92 00 84 00 8b 00 85 00 78 00              
+ConditionValueC = a10: 19 00 30 00 05 00 34 00 78 00              
                                         
 [FPA 010 End]                          
 Mode = 3                               
@@ -508,7 +508,7 @@ Address = 0x78df6
 ConditionType = 11                      
 ConditionValueA = a22: 4a cf 4b cf 4c cf 4d cf 7b d0 00 00 4a cf 4b cf 4c cf 4d cf 7b d0         
 ConditionValueB = a22: 00 00 00 00 00 00 00 00 00 00 11 00 00 00 00 00 00 00 00 00 00 00       
-ConditionValueC = a22: 92 00 84 00 8b 00 85 00 05 00 00 00 92 00 84 00 8b 00 85 00 78 00      
+ConditionValueC = a22: 19 00 30 00 05 00 34 00 05 00 00 00 19 00 30 00 05 00 34 00 78 00      
 
 ;rsm013740       explosion  
 ;No76               
@@ -521,7 +521,7 @@ MotionBlur0 = 11
 ConditionType = 0                     
 ConditionValueA = a10: 4a cf 4b cf 4c cf 4d cf 7b d0            
 ConditionValueB = a10: 00 00 00 00 00 00 00 00 00 00            
-ConditionValueC = a10: 84 00 97 00 8f 00 8b 00 99 00            
+ConditionValueC = a10: 06 00 c9 00 05 00 34 00 99 00            
                                       
 [FPA 011 End]                         
 Mode = 3                              
@@ -530,4 +530,4 @@ Address = 0x781ae
 ConditionType = 11                     
 ConditionValueA = a22: 4a cf 4b cf 4c cf 4d cf 7b d0 00 00 4a cf 4b cf 4c cf 4d cf 7b d0             
 ConditionValueB = a22: 00 00 00 00 00 00 00 00 00 00 11 00 00 00 00 00 00 00 00 00 00 00            
-ConditionValueC = a22: 84 00 97 00 8f 00 8b 00 05 00 00 00 84 00 97 00 8f 00 8b 00 99 00      
+ConditionValueC = a22: 06 00 c9 00 05 00 34 00 05 00 00 00 06 00 c9 00 05 00 34 00 99 00      

@@ -31,12 +31,12 @@
 
 [send_send_buf2]
 Mode = 2
-Address = 0x0815
+Address = 0x0818
 Type = 29
 
 [send_send_buf2_ret]
 Mode = 2
-Address = 0x0858
+Address = 0x085B
 Type = 30
 
 [send_byt2]
@@ -71,12 +71,12 @@ Type = 34
 
 [Network10]
 Mode = 1
-Address = 0x083D
+Address = 0x0840
 Fixcode = 0x1A
 
 [Network11]
 Mode = 1
-Address = 0x0848
+Address = 0x084B
 Fixcode = 0x1A
 
 [NetworkDelay1]
@@ -251,9 +251,9 @@ Dark0 = 4
 MotionBEnable0 = 3                                            
 MotionBlur0 = 10                                                                                                        
 ConditionType = 0                                                 
-ConditionValueA = a12: 7e cf 7f cf 80 cf 81 cf 82 cf 83 cf        
-ConditionValueB = a12: 00 00 00 00 00 00 00 00 00 00 00 00        
-ConditionValueC = a12: 85 00 88 00 92 00 92 00 94 00 91 00        
+ConditionValueA = a8: 7e cf 7f cf 80 cf 81 cf        
+ConditionValueB = a8: 00 00 00 00 00 00 00 00        
+ConditionValueC = a8: 07 00 10 00 0c 00 07 00        
  
 ;******0xcccccccccffffffff8***********---------------   Mem Write: pc32 = 0x3180 addr = 0xcf7e value = 0x92 
 ;******0xcccccccccffffffff8***********---------------   Mem Write: pc32 = 0x3180 addr = 0xcf7f value = 0x84 
@@ -274,9 +274,9 @@ Dark0 = 4
 MotionBEnable0 = 3                                                         
 MotionBlur0 = 10                                                           
 ConditionType = 0                                                          
-ConditionValueA = a12: 7e cf 7f cf 80 cf 81 cf 82 cf 83 cf                 
-ConditionValueB = a12: 00 00 00 00 00 00 00 00 00 00 00 00                 
-ConditionValueC = a12: 92 00 84 00 8b 00 85 00 83 00 84 00  
+ConditionValueA = a8: 7e cf 7f cf 80 cf 81 cf                 
+ConditionValueB = a8: 00 00 00 00 00 00 00 00                 
+ConditionValueC = a8: 19 00 30 00 05 00 34 00  
 
 ;******0xcccccccccffffffff8***********---------------   Mem Write: pc32 = 0x3180 addr = 0xcf7e value = 0x93
 ;******0xcccccccccffffffff8***********---------------   Mem Write: pc32 = 0x3180 addr = 0xcf7f value = 0x87
@@ -295,10 +295,10 @@ DarkEnable0 = 1
 Dark0 = 4                                                              
 MotionBEnable0 = 3                                                     
 MotionBlur0 = 10                                                       
-ConditionType = 0                                                      
-ConditionValueA = a12: 7e cf 7f cf 80 cf 81 cf 82 cf 83 cf             
-ConditionValueB = a12: 00 00 00 00 00 00 00 00 00 00 00 00             
-ConditionValueC = a12: 93 00 87 00 94 00 8d 00 83 00 84 00   
+ConditionType = 11                                                      
+ConditionValueA = a50: 7e cf 7f cf 80 cf 81 cf 00 00 7e cf 7f cf 80 cf 81 cf 00 00 7e cf 7f cf 80 cf 81 cf 00 00 7e cf 7f cf 80 cf 81 cf 82 cf 00 00 7e cf 7f cf 80 cf 81 cf             
+ConditionValueB = a50: 00 00 00 00 00 00 00 00 11 00 00 00 00 00 00 00 00 00 11 00 00 00 00 00 00 00 00 00 11 00 00 00 00 00 00 00 00 00 00 00 11 00 00 00 00 00 00 00 00 00             
+ConditionValueC = a50: 0b 00 ab 00 07 00 23 00 00 00 07 00 23 00 09 00 b9 00 00 00 0f 00 a6 00 11 00 2a 00 00 00 07 00 23 00 06 00 9b 00 05 00 00 00 06 00 c8 00 0b 00 ab 00   
 
 ;******0xcccccccccffffffff8***********---------------   Mem Write: pc32 = 0x3180 addr = 0xcf7e value = 0x87
 ;******0xcccccccccffffffff8***********---------------   Mem Write: pc32 = 0x3180 addr = 0xcf7f value = 0x98
@@ -319,10 +319,10 @@ DarkEnable0 = 1
 Dark0 = 5                                                               
 MotionBEnable0 = 3                                                      
 MotionBlur0 = 16                                                        
-ConditionType = 0                                                                                
-ConditionValueA = a12: 7e cf 7f cf 80 cf 81 cf 82 cf 83 cf              
-ConditionValueB = a12: 00 00 00 00 00 00 00 00 00 00 00 00              
-ConditionValueC = a12: 87 00 98 00 8f 00 84 00 91 00 7f 00              
+ConditionType = 11                                                                                
+ConditionValueA = a18: 7e cf 7f cf 80 cf 81 cf 00 00 7e cf 7f cf 80 cf 81 cf              
+ConditionValueB = a18: 00 00 00 00 00 00 00 00 11 00 00 00 00 00 00 00 00 00              
+ConditionValueC = a18: 0e 00 0e 00 09 00 77 00 00 00 05 00 76 00 0f 00 35 00              
  
 
 
@@ -346,9 +346,9 @@ Dark0 = 4
 MotionBEnable0 = 3                                                      
 MotionBlur0 = 11                                                        
 ConditionType = 0                                                                                
-ConditionValueA = a12: 7e cf 7f cf 80 cf 81 cf 82 cf 83 cf              
-ConditionValueB = a12: 00 00 00 00 00 00 00 00 00 00 00 00              
-ConditionValueC = a12: 87 00 8e 00 91 00 8d 00 7f 00 83 00    
+ConditionValueA = a8: 7e cf 7f cf 80 cf 81 cf              
+ConditionValueB = a8: 00 00 00 00 00 00 00 00              
+ConditionValueC = a8: 0a 00 63 00 19 00 47 00    
 
 ;******0xcccccccccffffffff8***********---------------   Mem Write: pc32 = 0x3180 addr = 0xcf7e value = 0x84
 ;******0xcccccccccffffffff8***********---------------   Mem Write: pc32 = 0x3180 addr = 0xcf7f value = 0x97
@@ -369,9 +369,9 @@ Dark0 = 5
 MotionBEnable0 = 3                                                      
 MotionBlur0 = 11                                                        
 ConditionType = 0                                                                                
-ConditionValueA = a12: 7e cf 7f cf 80 cf 81 cf 82 cf 83 cf              
-ConditionValueB = a12: 00 00 00 00 00 00 00 00 00 00 00 00              
-ConditionValueC = a12: 84 00 97 00 8f 00 8b 00 8e 00 92 00   
+ConditionValueA = a8: 7e cf 7f cf 80 cf 81 cf              
+ConditionValueB = a8: 00 00 00 00 00 00 00 00              
+ConditionValueC = a8: 06 00 c9 00 05 00 34 00   
 
 ;******0xcccccccccffffffff8***********---------------   Mem Write: pc32 = 0x3180 addr = 0xcf7e value = 0x85
 ;******0xcccccccccffffffff8***********---------------   Mem Write: pc32 = 0x3180 addr = 0xcf7f value = 0x8b
@@ -389,9 +389,9 @@ Dark0 = 4
 MotionBEnable0 = 3                                                      
 MotionBlur0 = 11                                                        
 ConditionType = 0                                                                                
-ConditionValueA = a12: 7e cf 7f cf 80 cf 81 cf 82 cf 83 cf              
-ConditionValueB = a12: 00 00 00 00 00 00 00 00 00 00 00 00              
-ConditionValueC = a12: 85 00 8b 00 80 00 92 00 87 00 50 00   
+ConditionValueA = a8: 7e cf 7f cf 80 cf 81 cf              
+ConditionValueB = a8: 00 00 00 00 00 00 00 00              
+ConditionValueC = a8: 0f 00 46 00 08 00 ca 00   
 
 
 
@@ -423,9 +423,9 @@ Dark0 = 5
 MotionBEnable0 = 3                                                                                                                               
 MotionBlur0 = 11                                                                                                                                 
 ConditionType = 0                                                                                                                                
-ConditionValueA = a14: 7e cf 7f cf 80 cf 81 cf 82 cf 83 cf 02 c9                                                                              
-ConditionValueB = a14: 00 00 00 00 00 00 00 00 00 00 00 00 00 00                                                                                 
-ConditionValueC = a14: 8f 00 91 00 84 00 92 00 84 00 8d 00 0d 00                                                                                 
+ConditionValueA = a10: 7e cf 7f cf 80 cf 81 cf 02 c9                                                                              
+ConditionValueB = a10: 00 00 00 00 00 00 00 00 00 00                                                                                 
+ConditionValueC = a10: 0b 00 c5 00 11 00 9b 00 0d 00                                                                                 
 
                                                    
 
@@ -546,7 +546,7 @@ Fixcode=a1:90
 ;00016ecch: E6 01 20 08                                 
 [print forbid 1]                                                   
 Mode = 1                                                                                                                  
-Address = 0x16f10
+Address = 0x16f29
 Fixcode=a2:e6 00     
 
 ;ROM:1A29                 ld      a, [byte_FFAB]
@@ -590,7 +590,8 @@ Fixcode=a1:00
 ConditionType = 0                                                                              
 ConditionValueA = a20: a8 ce a9 ce aa ce ab ce ab ce e0 ce a9 ff a9 ff a9 ff a9 ff                   
 ConditionValueB = a20: 00 00 00 00 00 00 03 00 04 00 00 00 05 00 05 00 05 00 05 00                   
-ConditionValueC = a20: b7 00 b9 00 01 00 00 00 0f 00 03 00 80 00 40 00 02 00 00 00                   
+ConditionValueC = a20: f7 00 d2 00 01 00 00 00 0f 00 03 00 80 00 40 00 02 00 00 00                   
+; CHS: window stack pointer at this menu, measured in the Chinese build
     
 ; -----ddddfffffff99999ccccc77777----0xd9c7 no ..............Mem Write: pc32 = 0x230b addr = 0xd9c7 value = 0x8
 ; 0xd9c7 is the room number.
@@ -605,7 +606,8 @@ Fixcode=a1:00
 ConditionType = 0                                                                                    
 ConditionValueA = a24: a8 ce a9 ce aa ce ab ce e0 ce a9 ff a9 ff a9 ff a9 ff ff d9 00 da 01 da        
 ConditionValueB = a24: 00 00 00 00 00 00 00 00 00 00 05 00 05 00 05 00 05 00 00 00 00 00 00 00       
-ConditionValueC = a24: cd 00 bf 00 00 00 00 00 01 00 80 00 40 00 02 00 00 00 01 00 16 00 08 00       
+ConditionValueC = a24: a3 00 de 00 00 00 00 00 01 00 80 00 40 00 02 00 00 00 01 00 16 00 08 00       
+; CHS: window stack pointer at this menu, measured in the Chinese build
                                                 
 ;ROM:BB29C                 call    unk_934       
 ;ROM:BB29F                 ld      a, [byte_FFA9]                                                                                                                                                                         
@@ -618,7 +620,7 @@ ConditionValueC = a24: cd 00 bf 00 00 00 00 00 01 00 80 00 40 00 02 00 00 00 01 
 ; change "and 1" to "and 0"                                                      
 [print forbid 4]                                                  
 Mode = 1                                                          
-Address = 0xbaf47                                               
+Address = 0xbaf3b                                               
 Fixcode=a2:e6 00            
 
 
@@ -646,7 +648,8 @@ Fixcode=a1:00
 ConditionType = 0                                                                                 
 ConditionValueA = a18: a8 ce a9 ce aa ce ab ce d8 c6 a9 ff a9 ff a9 ff a9 ff                      
 ConditionValueB = a18: 00 00 00 00 00 00 00 00 00 00 05 00 05 00 05 00 05 00                      
-ConditionValueC = a18: bd 00 bd 00 01 00 00 00 03 00 80 00 40 00 02 00 00 00                      
+ConditionValueC = a18: a1 00 da 00 01 00 00 00 03 00 80 00 40 00 02 00 00 00                      
+; CHS: window stack pointer at this menu, measured in the Chinese build
 
 
 

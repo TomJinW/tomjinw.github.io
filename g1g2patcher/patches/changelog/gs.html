@@ -1,3 +1,36 @@
+<h3>2026.12.29 v2.0.0 版更新内容</h3>
+<p>【精灵宝可梦 金·银】：</p>
+<ul>
+<li><span class="n">1.</span> 修复宝可梦名称中英文设置保存位置错误的问题。之前登入名人堂达到 28 次后，名人堂第 28 条记录里一只宝可梦的个体值会被这项设置覆盖（回看时闪光、性别可能显示不对），设置本身也可能被重置。更新后，之前设置为英文名称的存档需要重新设置一次；已经被覆盖的名人堂记录无法恢复。</li>
+<li><span class="n">2.</span> 修复在起名画面切换到英文输入之后，写信时无法输入拼音的问题。</li>
+<li><span class="n">3.</span> 改善和英文版及法、德、西、意文版互换存档的兼容性。</li>
+<li class="lvl2"><span class="n">·</span> 在标题画面同时按住 ←+SELECT+B，可以设定存档对应哪个版本：英文版（默认）、法文版、德文版、西班牙文版、意大利文版。要把存档拿到哪个版本使用，请先设定好再存档。</li>
+<li class="lvl2"><span class="n">·</span> 这些版本的存档都可以直接在汉化版中读取。</li>
+<li class="lvl2"><span class="n">·</span> 旧汉化版的存档要拿到这些版本使用，请先在本版里重新存档一次。</li>
+<li class="lvl2"><span class="n">·</span> 对应关系：汉化版金银 ↔ 各语言的金银。</li>
+<li class="lvl2"><span class="n">·</span> 鲤鱼王的最大纪录不会换算：汉化版和法、德、西、意文版以毫米记录，英文版以英尺和英寸记录，所以和英文版互换存档后，这项纪录会显示不对。</li>
+<li><span class="n">4.</span> 湛蓝市狂热迷寄放的壶壶，从英、法、德、西、意文原版和 v1.5.1 及之前的汉化版中得到的，现在也可以归还。</li>
+<li><span class="n">5.</span> 31号道路送信的剧情，可以识别英、法、德、西、意文原版得到的烈雀所带的信件。</li>
+<li><span class="n">6.</span> 修正 NPC 交换宝可梦的初训家名：尼比市的“电磁”和14号道路的“清美”之前写反。</li>
+<li><span class="n">7.</span> 在英文宝可梦名称设置的情况下，寄放的壶壶和送信用的烈雀现在会使用英文的昵称和初训家名。</li>
+<li><span class="n">8.</span> 修复在黑白 Game Boy 上关闭菜单时可能读取到错误数据的隐患。</li>
+<li><span class="n">9.</span> 修复湛蓝市照相馆打印照片后打印机不走纸的问题；修复打印肖像信件时，宝可梦的肖像被文字盖住一部分的问题。</li>
+<li><span class="n">10.</span> 使用 3DS VC 的 .patch 补丁时，恢复原版 VC 对打印功能（图鉴、电脑盒子、湛蓝市照相馆）的屏蔽。之前在汉化版中没有生效。</li>
+<li><span class="n">11.</span> 使用 3DS VC 的 .patch 补丁时，恢复原版 VC 对部分招式动画的减少闪烁处理。之前补丁按英文招式名判断，在汉化版中没有生效。</li>
+<li><span class="n">12.</span> 修正多处错别字和病句。</li>
+<li><span class="n">13.</span> 更新部分译名：“圆形竞技场”（与初代统一）、“野餐女孩”、“台长”。</li>
+<li><span class="n">14.</span> 烟墨市招式遗忘屋的告示牌改为“啥都能忘记？大叔的家”，与城里“遗忘大叔”的称呼统一。</li>
+<li><span class="n">15.</span> 修复 v161 中背包界面口袋标题“道具”二字的字形修改没有生效的问题。</li>
+<li><span class="n">16.</span> 修正若干不影响正常游戏的程序问题（收听电台节目“通俗易懂的宝可梦图鉴”时多写入内存、能力页和队伍界面的调色板设置等）。</li>
+<li><span class="n">17.</span> 【供自行修改 ROM 的玩家参考】使用 MBC5 烧录卡，或烧录卡不支持 MBC30 时，可以自行把文件头改成 MBC5。只适用于 v200 及之后的版本，旧版本这样改会写坏存档。</li>
+<li class="lvl2"><span class="n">·</span> 用十六进制编辑器修改以下字节（均为十六进制）：</li>
+<li class="lvl2"><table><tr><th>改自</th><th>改成</th><th><code>0x147</code></th><th><code>0x149</code></th><th><code>0x14D</code>（金）</th><th><code>0x14D</code>（银）</th></tr><tr><td>GB 共通汉化版</td><td>MBC5 + 128KB 存档</td><td><code>10</code> → <code>1B</code></td><td><code>05</code> → <code>04</code></td><td><code>49</code> → <code>3F</code></td><td><code>28</code> → <code>1E</code></td></tr><tr><td>GBC 专用汉化版</td><td>MBC5 + 32KB 存档</td><td><code>10</code> → <code>1B</code></td><td><code>03</code> 不变</td><td><code>4B</code> → <code>40</code></td><td><code>2A</code> → <code>1F</code></td></tr></table></li>
+<li class="lvl2"><span class="n">·</span> 改过之后，GB 共通汉化版仍可在 GBC、黑白 GB 和 SGB 上运行，GBC 专用汉化版仍然只支持 GBC。</li>
+<li class="lvl2"><span class="n">·</span> GB 共通汉化版实际只使用 64KB 存档。写成 128KB，是因为 MBC5 没有 64KB 这种标准容量。</li>
+<li class="lvl2"><span class="n">·</span> MBC5 没有时钟，改过之后游戏会自己计时：每游玩 1 秒，游戏内的时间走 3 秒，关机后不走。</li>
+<li class="lvl2"><span class="n">·</span> 换用旧存档时，时间可能和原来对不上，请在游戏内重新设定。</li>
+<li><span class="n">18.</span> 游戏设置内的版本号改为v200。</li>
+</ul>
 <h3>2026.12.07 v1.6.1 版修正内容</h3>
 <p>【精灵宝可梦 金·银】：</p>
 <ul>
