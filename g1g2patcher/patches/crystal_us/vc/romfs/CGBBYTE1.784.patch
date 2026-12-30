@@ -254,7 +254,7 @@ Type = 60
 ;00016c76h: E6 01 20 08 CD A0 6C CD 5A 04 18 E9 FA 63 CF F5 ; ? .蜖l蚙..辁c硝
 [print forbid 1]                                                   
 Mode = 1                                                                                                                  
-Address = 0x16d62
+Address = 0x16d70
 Fixcode=a2:e6 00      
 
 

@@ -538,7 +538,7 @@ Fixcode=a1:90
 ;00016ecch: E6 01 20 08                                 
 [print forbid 1]                                                   
 Mode = 1                                                                                                                  
-Address = 0x16f29
+Address = 0x16f2f
 Fixcode=a2:e6 00     
 
 ;ROM:1A29                 ld      a, [byte_FFAB]

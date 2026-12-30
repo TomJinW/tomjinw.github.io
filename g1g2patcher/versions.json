@@ -1,6 +1,12 @@
 {
- "updated": "2026-12-29T14:47-07:00",
+ "updated": "2026-12-30T01:33-07:00",
  "updates": [
+  {
+   "time": "2026-12-30T01:33:00-07:00",
+   "items": [
+    "美版金、银、水晶的汉化更新到 v2.0.1：修正从培育屋领回宝可梦时的台词；修复读取备份存档时，宝可梦名称的英文设置会变回中文的问题。"
+   ]
+  },
   {
    "time": "2026-12-29T14:45:00-07:00",
    "items": [
@@ -154,37 +160,37 @@
        "logo": "00",
        "file": "patches/gold_us/bps/pokegold_chs_us.bps",
        "name": "pokegold_chs_us.bps",
-       "md5": "17956ac71f25cf79ad2844b10a9c335f",
-       "size": 476144
+       "md5": "b442c2b8a2994fdb6e405f22f2bdfe0b",
+       "size": 476148
       },
       {
        "variant": "mbc3",
        "logo": "a0",
        "file": "patches/gold_us/bps/pokegold_chs_us_pokemon-logo.bps",
        "name": "pokegold_chs_us_pokemon-logo.bps",
-       "md5": "b6c3cbcf55ac271df141101110c7af43",
-       "size": 476148
+       "md5": "d18dc0c527030d5e0fe24fe41488804b",
+       "size": 476152
       },
       {
        "variant": "mbc30",
        "logo": "00",
        "file": "patches/gold_us/bps/pokegold_chs_us_64KB.bps",
        "name": "pokegold_chs_us_64KB.bps",
-       "md5": "bb9fcbb66cbae50cf685c4b615c439a0",
-       "size": 476148
+       "md5": "368187c7d5701c88e900dfed39e5eddf",
+       "size": 476152
       },
       {
        "variant": "mbc30",
        "logo": "a0",
        "file": "patches/gold_us/bps/pokegold_chs_us_64KB_pokemon-logo.bps",
        "name": "pokegold_chs_us_64KB_pokemon-logo.bps",
-       "md5": "1a912b4c2a184ee3addf533289abfc2f",
-       "size": 476152
+       "md5": "6b6567c30a1623c57338a48a44a82d22",
+       "size": 476156
       }
      ],
      "ips": "patches/gold_us/chs.ips",
-     "dstMd5": "17956ac71f25cf79ad2844b10a9c335f",
-     "dstSha1": "016c26b9cca183e65db9152087244fb8699362dd",
+     "dstMd5": "b442c2b8a2994fdb6e405f22f2bdfe0b",
+     "dstSha1": "44ca931f1d8361bc43199c1dee02423286174dd9",
      "dstSize": 2097152,
      "variants": [
       {
@@ -192,7 +198,7 @@
        "label": "GBC 专用版（MBC3，32KB 存档）",
        "romName": "pokegold_chs_us.gbc",
        "note": "推荐。GBC、GBA、模拟器和 3DS VC 都用这个版本；不支持黑白 GB 和 SGB。",
-       "md5": "17956ac71f25cf79ad2844b10a9c335f"
+       "md5": "b442c2b8a2994fdb6e405f22f2bdfe0b"
       },
       {
        "key": "mbc30",
@@ -200,7 +206,7 @@
        "romName": "pokegold_chs_us_64KB.gbc",
        "note": "只在需要用黑白 GB / SGB 实机游玩时选择，卡带必须支持 MBC30（64KB 存档）。",
        "ramSize": 5,
-       "md5": "bb9fcbb66cbae50cf685c4b615c439a0"
+       "md5": "368187c7d5701c88e900dfed39e5eddf"
       }
      ],
      "vcVariant": "mbc3",
@@ -212,7 +218,7 @@
      "vcFiles": [
       "romfs/DMGAAUP0.J56.patch"
      ],
-     "chsVersion": "v2.0.0",
+     "chsVersion": "v2.0.1",
      "changelog": "gs",
      "logo": {
       "crystal": false,
@@ -246,37 +252,37 @@
        "logo": "00",
        "file": "patches/silver_us/bps/pokesilver_chs_us.bps",
        "name": "pokesilver_chs_us.bps",
-       "md5": "b276370eae1b5a8e1e2623c00586e18a",
-       "size": 477035
+       "md5": "65780f86bd8e0be842fdd347b00da777",
+       "size": 477041
       },
       {
        "variant": "mbc3",
        "logo": "a0",
        "file": "patches/silver_us/bps/pokesilver_chs_us_pokemon-logo.bps",
        "name": "pokesilver_chs_us_pokemon-logo.bps",
-       "md5": "3c42bf7576afb3f639a28c24bc5074d6",
-       "size": 477039
+       "md5": "483d23dfa359357212dcb3bc12c1acd1",
+       "size": 477045
       },
       {
        "variant": "mbc30",
        "logo": "00",
        "file": "patches/silver_us/bps/pokesilver_chs_us_64KB.bps",
        "name": "pokesilver_chs_us_64KB.bps",
-       "md5": "13fb97952bd4c38664f31894d71825ce",
-       "size": 477039
+       "md5": "b2b15c8275b7a46ae1c012ade4da0b60",
+       "size": 477045
       },
       {
        "variant": "mbc30",
        "logo": "a0",
        "file": "patches/silver_us/bps/pokesilver_chs_us_64KB_pokemon-logo.bps",
        "name": "pokesilver_chs_us_64KB_pokemon-logo.bps",
-       "md5": "ab8b8b8a00558eb1d46c59622973814e",
-       "size": 477043
+       "md5": "d471328328f4f302ce8cfca60d241288",
+       "size": 477049
       }
      ],
      "ips": "patches/silver_us/chs.ips",
-     "dstMd5": "b276370eae1b5a8e1e2623c00586e18a",
-     "dstSha1": "6bf0e12b74ab1002180e7d458fc24120150d20c4",
+     "dstMd5": "65780f86bd8e0be842fdd347b00da777",
+     "dstSha1": "ca271ae73daf1dc22da412af4e50d54b65371fe4",
      "dstSize": 2097152,
      "variants": [
       {
@@ -284,7 +290,7 @@
        "label": "GBC 专用版（MBC3，32KB 存档）",
        "romName": "pokesilver_chs_us.gbc",
        "note": "推荐。GBC、GBA、模拟器和 3DS VC 都用这个版本；不支持黑白 GB 和 SGB。",
-       "md5": "b276370eae1b5a8e1e2623c00586e18a"
+       "md5": "65780f86bd8e0be842fdd347b00da777"
       },
       {
        "key": "mbc30",
@@ -292,7 +298,7 @@
        "romName": "pokesilver_chs_us_64KB.gbc",
        "note": "只在需要用黑白 GB / SGB 实机游玩时选择，卡带必须支持 MBC30（64KB 存档）。",
        "ramSize": 5,
-       "md5": "13fb97952bd4c38664f31894d71825ce"
+       "md5": "b2b15c8275b7a46ae1c012ade4da0b60"
       }
      ],
      "vcVariant": "mbc3",
@@ -304,7 +310,7 @@
      "vcFiles": [
       "romfs/DMGAAXP0.J57.patch"
      ],
-     "chsVersion": "v2.0.0",
+     "chsVersion": "v2.0.1",
      "changelog": "gs",
      "logo": {
       "crystal": false,
@@ -338,28 +344,28 @@
        "logo": "00",
        "file": "patches/crystal_us/bps/pokecrystal_chs_us.bps",
        "name": "pokecrystal_chs_us.bps",
-       "md5": "3240c679ba15cd1f31339e576deac079",
-       "size": 554523
+       "md5": "e391fc78ef9b64b848ff5c4d0696b071",
+       "size": 554554
       },
       {
        "variant": "main",
        "logo": "a0",
        "file": "patches/crystal_us/bps/pokecrystal_chs_us_pokemon-logo.bps",
        "name": "pokecrystal_chs_us_pokemon-logo.bps",
-       "md5": "1b84d748d2eaf7eeceddc5c3873151fc",
-       "size": 554524
+       "md5": "8e0d1dd1adb69098d4d1fb1af397daf7",
+       "size": 554555
       }
      ],
      "ips": "patches/crystal_us/chs.ips",
-     "dstMd5": "3240c679ba15cd1f31339e576deac079",
-     "dstSha1": "92d3b6d7307905a98a9aaf4a1b8d7b1fb8e23045",
+     "dstMd5": "e391fc78ef9b64b848ff5c4d0696b071",
+     "dstSha1": "01e0c1bf7d342db058ebeb568706cae4bfddd9e2",
      "dstSize": 2097152,
      "variants": [
       {
        "key": "main",
        "label": null,
        "romName": "pokecrystal_chs_us.gbc",
-       "md5": "3240c679ba15cd1f31339e576deac079"
+       "md5": "e391fc78ef9b64b848ff5c4d0696b071"
       }
      ],
      "vcVariant": "main",
@@ -373,7 +379,7 @@
       "romfs/CGBBYTE1.784.patch",
       "romfs/config.ini"
      ],
-     "chsVersion": "v2.0.0",
+     "chsVersion": "v2.0.1",
      "changelog": "crystal",
      "logo": {
       "crystal": true,
