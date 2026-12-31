@@ -1,6 +1,12 @@
 {
- "updated": "2026-12-30T01:33-07:00",
+ "updated": "2026-12-31T09:52-07:00",
  "updates": [
+  {
+   "time": "2026-12-31T09:52:00-07:00",
+   "items": [
+    "美版水晶的汉化更新到 v2.0.2：修复在 GBC 上播放片尾制作人员名单时，有三页下半部分的文字没有显示的问题。"
+   ]
+  },
   {
    "time": "2026-12-30T01:33:00-07:00",
    "items": [
@@ -344,28 +350,28 @@
        "logo": "00",
        "file": "patches/crystal_us/bps/pokecrystal_chs_us.bps",
        "name": "pokecrystal_chs_us.bps",
-       "md5": "e391fc78ef9b64b848ff5c4d0696b071",
-       "size": 554554
+       "md5": "7c37cfb203e97b0518f0480a102ec591",
+       "size": 554567
       },
       {
        "variant": "main",
        "logo": "a0",
        "file": "patches/crystal_us/bps/pokecrystal_chs_us_pokemon-logo.bps",
        "name": "pokecrystal_chs_us_pokemon-logo.bps",
-       "md5": "8e0d1dd1adb69098d4d1fb1af397daf7",
-       "size": 554555
+       "md5": "a6f9cffd2762b07c0c63aab5596b615f",
+       "size": 554568
       }
      ],
      "ips": "patches/crystal_us/chs.ips",
-     "dstMd5": "e391fc78ef9b64b848ff5c4d0696b071",
-     "dstSha1": "01e0c1bf7d342db058ebeb568706cae4bfddd9e2",
+     "dstMd5": "7c37cfb203e97b0518f0480a102ec591",
+     "dstSha1": "a5ea61ee1a3d61d503a1bc865827e973cbf90721",
      "dstSize": 2097152,
      "variants": [
       {
        "key": "main",
        "label": null,
        "romName": "pokecrystal_chs_us.gbc",
-       "md5": "e391fc78ef9b64b848ff5c4d0696b071"
+       "md5": "7c37cfb203e97b0518f0480a102ec591"
       }
      ],
      "vcVariant": "main",
@@ -379,7 +385,7 @@
       "romfs/CGBBYTE1.784.patch",
       "romfs/config.ini"
      ],
-     "chsVersion": "v2.0.1",
+     "chsVersion": "v2.0.2",
      "changelog": "crystal",
      "logo": {
       "crystal": true,
