@@ -1,0 +1,447 @@
+;Format Sample
+;[xxxx]			;User-defined Name (Max:31 chars)
+;Mode = 1		;1:Fixcode; 2:Fixvalue; 3:Mask; 4:Palette; 5:Double Frame Buffer
+;Type = 0		;0:Begin 1:End
+;Index = 0		;Index
+;Address = x1F8000	;ROM Address
+;MemAddress = x2000	;RAM Address
+;Fixcode = 0		;Mode1: Fixed Rom Code; Mode2: Fixed Value
+;DelayFrame = 0		;Delay Frame
+;FadeFrame = 0		;Fade Frame 0:Off
+;DarkEnable0 = 0	;0:Off, 1:On (for Normal Mode)
+;ReduceEnable0 = 0	;0:Off, 1:On (for Normal Mode)
+;MotionBEnable0 = 0	;0:Off, 1:Black Fade, 2:, 3:Frame Blend (for Normal Mode)
+;Dark0 = 10		;0~10 (for Normal Mode)
+;ReduceColorR0 = 0	;0~31 (for Normal Mode)
+;ReduceColorG0 = 0	;0~31 (for Normal Mode)
+;ReduceColorB0 = 0	;0~31 (for Normal Mode)
+;MotionBlur0 = 31	;0~31 (for Normal Mode)
+;DarkEnable1 = 0	;0:Off, 1:On (for Green Mode)
+;ReduceEnable1 = 0	;0:Off, 1:On (for Green Mode)
+;MotionBEnable1 = 0	;0:Off, 1:Black Fade, 2:, 3:Frame Blend (for Green Mode)
+;Dark1 = 10		;0~10 (for Green Mode)
+;ReduceColorR1 = 0	;0~31 (for Green Mode)
+;ReduceColorG1 = 0	;0~31 (for Green Mode)
+;ReduceColorB1 = 0	;0~31 (for Green Mode)
+;MotionBlur1 = 31	;0~31 (for Green Mode)
+;PaletteX = c31,31,31	;X:0~15, cR,G,B (0~31)
+[SaveLimit]
+Mode = 12
+Type = 1
+Index = 0x2598
+Address = 0x3594
+
+;[FPA BG Flash Begin]
+;Mode = 3
+;Type = 0
+;Address = 0x78D39
+;MotionBEnable0 = 3
+;MotionBlur0 = 7
+
+;[FPA BG Flash End]
+;Mode = 3
+;Type = 1
+;Address = 0x78D3C
+
+[send_send_buf2]
+Mode = 2
+Address = 0x216E
+Type = 29
+
+[send_send_buf2_ret]
+Mode = 2
+Address = 0x21B1
+Type = 30
+
+[send_byt2]
+Mode = 2
+Address = 0x3D6AB
+Type = 31
+
+[send_byt2_ret]
+Mode = 2
+Address = 0x3D6BA
+Type = 32
+
+[send_dummy]
+Mode = 2
+Address = 0x3D6C5
+Type = 33
+
+[send_dummy_end]
+Mode = 2
+Address = 0x3D6D0
+Type = 34
+
+[FIGHT]
+Mode = 1
+Address = 0x3D6BB
+Fixcode = 0x1A
+
+[FIGHT2]
+Mode = 1
+Address = 0x3D6C6
+Fixcode = 0x1A
+
+[Network10]
+Mode = 1
+Address = 0x2196
+Fixcode = 0x1A
+
+[Network11]
+Mode = 1
+Address = 0x21A1
+Fixcode = 0x1A
+
+[Network17]
+Mode = 2
+Address = 0x5009
+Type = 5
+
+[Network359]
+Mode = 2
+Address = 0x5026
+Type = 4
+
+[Network200]
+Mode = 2
+Address = 0x5035
+Type = 4
+
+[Network_RECHECK]
+Mode = 2
+Address = 0x7150
+Type = 7
+
+[Network_STOP]
+Mode = 2
+Address = 0x5966
+Type = 8
+
+[Network_END]
+Mode = 2
+Address = 0x5977
+Type = 9
+
+[Network_RESET]
+Mode = 2
+Address = 0x7254F
+Type = 10
+
+[linkCable fake begin]
+Mode = 2
+Address = 0x70E9
+Type = 16
+
+[linkCable fake end]
+Mode = 2
+Address = 0x714D
+Type = 17  
+
+[linkCable block input]
+Mode = 2
+Address = 0x712F
+Type = 18
+
+;[save game start]
+;Mode = 2
+;Address = 0x591F
+;Type = 19
+
+[save game end]
+Mode = 2
+Address = 0x5633
+Type = 20
+
+[Link_overseas_active]
+Mode = 1
+Address = 0x21F6
+Fixcode = a2: 64 CD
+
+[Change_MSG]
+Mode = 1
+Address = 0x7223
+Fixcode = a17: 03 C0 18 3D 1D ED 17 6D 02 18 18 A5 04 E3 01 08 57
+
+[fight_ret]
+Mode = 1
+Address = 0x3eF2B
+Fixcode = 0xC9
+
+[fight_ret_c]
+Mode = 2
+Address = 0x3eF2B
+Type = 98
+
+; The effect_no decide which animation will be played.
+; So we use it as a condition value. The address of effect_no is 0xd059
+; a7 c0 3e 05 ea
+;	and	a                                A7                 
+;	ret	nz                               C0
+;                             
+;	ld	a,5                              3E 05
+;	ld	(anime_buf),a                    EA
+;     
+;	                           
+;effect_select_rdy:           
+;	ld	(effect_no),a          						
+;                             
+;	call	put_wait             
+;                             
+;	ld	a,B_EFFECT_SELECT     
+
+
+
+;rsm141023  
+;No151
+[FPA 001 Begin]               
+Mode = 3                      
+Type = 0                      
+Address = 0x78192           
+MotionBEnable0 = 3            
+MotionBlur0 = 26              
+ConditionType = 11             
+ConditionValueA = a32: 45 cf 46 cf 47 cf 48 cf 49 cf 4a cf 4b cf 4c cf 4d cf 59 d0 00 00 45 cf 46 cf 47 cf 48 cf 59 d0 
+ConditionValueB = a32: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 11 00 00 00 00 00 00 00 00 00 00 00
+ConditionValueC = a32: 01 00 2d 00 17 00 02 00 02 00 a2 00 20 00 13 00 24 00 05 00 00 00 20 00 41 00 01 00 61 00 05 00
+
+                              
+[FPA 001 End]                 
+Mode = 3                      
+Type = 1                      
+Address = 0x78175      
+ConditionType = 0             
+ConditionValueA = a20: 45 cf 46 cf 47 cf 48 cf 49 cf 4a cf 4b cf 4c cf 4d cf 59 d0      
+ConditionValueB = a20: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00      
+ConditionValueC = a20: 01 00 2d 00 17 00 02 00 02 00 a2 00 20 00 13 00 24 00 05 00                                
+
+
+
+;rsm143854 
+;No117                  
+[FPA 002 Begin]               
+Mode = 3                      
+Type = 0                      
+Address = 0x7818F            
+MotionBEnable0 = 3            
+MotionBlur0 = 9  
+MotionBEnable1 = 3            
+MotionBlur1 = 8              
+ConditionType = 0             
+ConditionValueA = a10: 45 cf 46 cf 47 cf 48 cf 59 d0  
+ConditionValueB = a10: 00 00 00 00 00 00 00 00 00 00  
+ConditionValueC = a10: 02 00 9d 00 25 00 e0 00 0c 00  
+                              
+[FPA 002 End]                 
+Mode = 3                      
+Type = 1                      
+Address = 0x78176            
+ConditionType = 11             
+ConditionValueA = a32: 45 cf 46 cf 47 cf 48 cf 59 d0 00 00 45 cf 46 cf 47 cf 48 cf 49 cf 4a cf 4b cf 4c cf 4d cf 59 d0  
+ConditionValueB = a32: 00 00 00 00 00 00 00 00 00 00 11 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+ConditionValueC = a32: 02 00 9d 00 25 00 e0 00 0c 00 00 00 01 00 2d 00 17 00 02 00 02 00 a2 00 20 00 13 00 25 00 19 00   
+
+
+
+;rsm151240 
+;No150
+[FPA 003 Begin]               
+Mode = 3                      
+Type = 0                      
+Address = 0x78190            
+MotionBEnable0 = 3            
+MotionBlur0 = 27               
+ConditionType = 0             
+ConditionValueA = a20: 45 cf 46 cf 47 cf 48 cf 49 cf 4a cf 4b cf 4c cf 4d cf 59 d0  
+ConditionValueB = a20: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  
+ConditionValueC = a20: 01 00 2d 00 17 00 02 00 02 00 a2 00 20 00 13 00 25 00 19 00  
+
+
+
+;rsm145010   
+;No116                             
+[FPA 004 Begin]                                 
+Mode = 3                                        
+Type = 0                                        
+Address = 0x7818c                           
+MotionBEnable0 = 1                              
+MotionBlur0 = 5                                 
+MotionBEnable1 = 1            
+MotionBlur1 = 5 
+ConditionType = 0                               
+ConditionValueA = a10: 45 cf 46 cf 47 cf 48 cf 59 d0                   
+ConditionValueB = a10: 00 00 00 00 00 00 00 00 00 00                   
+ConditionValueC = a10: 24 00 42 00 03 00 bf 00 3f 00                   
+                                                
+[FPA 004 End]                                   
+Mode = 3                                        
+Type = 1                                        
+Address = 0x78178                             
+ConditionType = 0                               
+ConditionValueA = a10: 45 cf 46 cf 47 cf 48 cf 59 d0          
+ConditionValueB = a10: 00 00 00 00 00 00 00 00 00 00          
+ConditionValueC = a10: 24 00 42 00 03 00 bf 00 3f 00    
+
+;rsm151313
+;No57
+[FPA 005 Begin]                                                 
+Mode = 3               
+Type = 0               
+Address = 0x78194         
+MotionBEnable0 = 3        
+MotionBlur0 = 8    
+MotionBEnable1 = 3            
+MotionBlur1 = 6 
+ConditionType = 0                                     
+ConditionValueA = a10: 45 cf 46 cf 47 cf 48 cf 59 d0 
+ConditionValueB = a10: 00 00 00 00 00 00 00 00 00 00 
+ConditionValueC = a10: 25 00 1c 00 17 00 02 00 55 00 
+                       
+[FPA 005 End]       
+Mode = 3                 
+Type = 1                 
+Address = 0x78106
+ConditionType = 0                     
+ConditionValueA = a10: 45 cf 46 cf 47 cf 48 cf 59 d0     
+ConditionValueB = a10: 00 00 00 00 00 00 00 00 00 00     
+ConditionValueC = a10: 25 00 1c 00 17 00 02 00 55 00  
+
+;rsm155434 
+;No159                                       
+[FPA 006 Begin]                                                   
+Mode = 3                 
+Type = 0                 
+Address = 0x7819b      
+MotionBEnable0 = 1       
+MotionBlur0 = 5 
+MotionBEnable1 = 1       
+MotionBlur1 = 5
+ConditionType = 0               
+ConditionValueA = a10: 45 cf 46 cf 47 cf 48 cf 59 d0     
+ConditionValueB = a10: 00 00 00 00 00 00 00 00 00 00     
+ConditionValueC = a10: 02 00 c1 00 24 00 fc 00 73 00              
+                         
+[FPA 006 End]       
+Mode = 3                 
+Type = 1                 
+Address = 0x78179
+ConditionType = 0               
+ConditionValueA = a10: 45 cf 46 cf 47 cf 48 cf 59 d0  
+ConditionValueB = a10: 00 00 00 00 00 00 00 00 00 00  
+ConditionValueC = a10: 02 00 c1 00 24 00 fc 00 73 00  
+
+
+;rsm160929 
+;No56                   
+[FPA 007 Begin]                  
+Mode = 3                         
+Type = 0                         
+Address = 0x7816a              
+MotionBEnable0 = 3               
+MotionBlur0 = 8    
+MotionBEnable1 = 3            
+MotionBlur1 = 8               
+ConditionType = 0                
+ConditionValueA = a10: 45 cf 46 cf 47 cf 48 cf 59 d0    
+ConditionValueB = a10: 00 00 00 00 00 00 00 00 00 00    
+ConditionValueC = a10: 20 00 41 00 01 00 61 00 78 00    
+                                 
+                                 
+[FPA 007 End]                    
+Mode = 3                         
+Type = 1                         
+Address = 0x7817b            
+ConditionType = 11                
+ConditionValueA = a34: 45 cf 46 cf 47 cf 48 cf 59 d0 00 00 45 cf 46 cf 47 cf 48 cf 59 d0 00 00 45 cf 46 cf 47 cf 48 cf 59 d0  
+ConditionValueB = a34: 00 00 00 00 00 00 00 00 00 00 11 00 00 00 00 00 00 00 00 00 00 00 11 00 00 00 00 00 00 00 00 00 00 00
+ConditionValueC = a34: 20 00 41 00 01 00 61 00 05 00 00 00 1d 00 b6 00 03 00 33 00 93 00 00 00 20 00 41 00 01 00 61 00 78 00
+
+
+                                 
+;rsm132108 
+;No36                                                
+[FPA 008 Begin]               
+Mode = 3                      
+Type = 0                      
+Address = 0x781c2         
+MotionBEnable0 = 3            
+MotionBlur0 = 8
+MotionBEnable1 = 3            
+MotionBlur1 = 8                 
+ConditionType = 0             
+ConditionValueA = a10: 45 cf 46 cf 47 cf 48 cf 59 d0      
+ConditionValueB = a10: 00 00 00 00 00 00 00 00 00 00     
+ConditionValueC = a10: 1d 00 b6 00 03 00 33 00 93 00     
+
+;rsm132108  
+;No76                       
+[FPA 009 Begin]                                                   
+Mode = 3                                                          
+Type = 0                            
+Address = 0x7819e                 
+MotionBEnable0 = 3                  
+MotionBlur0 = 8    
+MotionBEnable1 = 3            
+MotionBlur1 = 8                  
+ConditionType = 0                   
+ConditionValueA = a10: 45 cf 46 cf 47 cf 48 cf 59 d0          
+ConditionValueB = a10: 00 00 00 00 00 00 00 00 00 00          
+ConditionValueC = a10: 02 00 2a 00 01 00 61 00 99 00      
+
+
+[FPA 009 End]                                                                          
+Mode = 3                                                                               
+Type = 1                                                                               
+Address = 0x78109                                                                     
+ConditionType = 0                                                                      
+ConditionValueA = a10: 45 cf 46 cf 47 cf 48 cf 59 d0             
+ConditionValueB = a10: 00 00 00 00 00 00 00 00 00 00             
+ConditionValueC = a10: 02 00 2a 00 01 00 61 00 99 00            
+
+
+;rsm134554
+;No12 
+[FPA 010 Begin]                   
+Mode = 3                          
+Type = 0                          
+Address = 0x781a0                
+MotionBEnable0 = 3                
+MotionBlur0 = 27                  
+ConditionType = 0                 
+ConditionValueA = a10: 45 cf 46 cf 47 cf 48 cf 59 d0       
+ConditionValueB = a10: 00 00 00 00 00 00 00 00 00 00       
+ConditionValueC = a10: 17 00 e6 00 01 00 6d 00 9d 00       
+
+[FPA 010 End]                                                                                 
+Mode = 3                                                                               
+Type = 1                                                                               
+Address = 0x78dd1                                                                 
+ConditionType = 11                                                                      
+ConditionValueA = a38: 45 cf 46 cf 47 cf 48 cf 73 d0 59 d0 00 00 45 cf 46 cf 47 cf 48 cf 59 d0 00 00 45 cf 46 cf 47 cf 48 cf 49 cf 59 d0                                                   
+ConditionValueB = a38: 00 00 00 00 00 00 00 00 00 00 00 00 11 00 00 00 00 00 00 00 00 00 00 00 11 00 00 00 00 00 00 00 00 00 00 00 00 00                                                 
+ConditionValueC = a38: 17 00 e6 00 01 00 6d 00 5a 00 9d 00 00 00 01 00 60 00 02 00 de 00 3b 00 00 00 24 00 19 00 1d 00 c0 00 03 00 3d 00                                                 
+                                                                                       
+;blizzard                                                                                                                                                                                                                                                                                                                                                                                                
+;No131                                                 
+[FPA 131 Begin]                                    
+Mode = 3                                           
+Type = 0                                           
+Address = 0x781a2                                  
+MotionBEnable0 = 3                                 
+MotionBlur0 = 28                                   
+ConditionType = 0                                  
+ConditionValueA = a10: 45 cf 46 cf 47 cf 48 cf 59 d0       
+ConditionValueB = a10: 00 00 00 00 00 00 00 00 00 00       
+ConditionValueC = a10: 01 00 60 00 02 00 de 00 3b 00   
+
+;No123
+[FPA 123 Begin]                          
+Mode = 3                                   
+Type = 0                                   
+Address = 0x781a5                     
+MotionBEnable0 = 3                         
+MotionBlur0 = 30                             
+ConditionType = 0                          
+ConditionValueA = a12: 45 cf 46 cf 47 cf 48 cf 49 cf 59 d0                                                 
+ConditionValueB = a12: 00 00 00 00 00 00 00 00 00 00 00 00      
+ConditionValueC = a12: 24 00 19 00 1d 00 c0 00 03 00 3d 00          

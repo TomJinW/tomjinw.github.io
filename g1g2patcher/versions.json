@@ -1,6 +1,12 @@
 {
- "updated": "2026-12-31T09:52-07:00",
+ "updated": "2026-12-31T10:18-07:00",
  "updates": [
+  {
+   "time": "2026-12-31T10:18:00-07:00",
+   "items": [
+    "推出日版汉化 v0.9.0 预览版：支持日版红 1.1、绿 1.1、蓝、黄 1.3、金 1.1、银 1.1、水晶，提供汉化 ROM、BPS 补丁和 3DS VC 补丁包。请先备份存档。"
+   ]
+  },
   {
    "time": "2026-12-31T09:52:00-07:00",
    "items": [
@@ -70,7 +76,48 @@
    "noIntro": "Pocket Monsters - Aka (Japan) (Rev 1) (SGB Enhanced).gb",
    "srcCrc32": "B77BE1E0",
    "srcSha1": "ef74c79cded14204ac79e77f4964d9cb25003120",
-   "released": false
+   "editions": [
+    {
+     "key": "main",
+     "title": null,
+     "style": null,
+     "notes": [],
+     "bps": [
+      {
+       "variant": "main",
+       "logo": null,
+       "file": "patches/red/bps/pokered11_chs.bps",
+       "name": "pokered11_chs.bps",
+       "md5": "f795cbf4e5d95757afb183d62a292495",
+       "size": 219521
+      }
+     ],
+     "ips": "patches/red/chs.ips",
+     "dstMd5": "f795cbf4e5d95757afb183d62a292495",
+     "dstSha1": "a4d02de7d69a801c9dd14ea81770c873bced71b6",
+     "dstSize": 1048576,
+     "variants": [
+      {
+       "key": "main",
+       "label": null,
+       "romName": "pokered11_chs.gb",
+       "md5": "f795cbf4e5d95757afb183d62a292495"
+      }
+     ],
+     "vcVariant": "main",
+     "titleId": "0004000000170C00",
+     "vcRom": "DMGAPAJ1.B90",
+     "vcRegion": "日版",
+     "vcTitle": "ポケットモンスター 赤",
+     "vcDir": "patches/red/vc",
+     "vcFiles": [
+      "code.ips",
+      "romfs/DMGAPAJ1.B90.patch"
+     ],
+     "chsVersion": "v0.9.0",
+     "beta": true
+    }
+   ]
   },
   {
    "id": "green",
@@ -82,7 +129,48 @@
    "noIntro": "Pocket Monsters - Midori (Japan) (Rev 1) (SGB Enhanced).gb",
    "srcCrc32": "37AE8DC4",
    "srcSha1": "4b97cd44aa3f0dd290bfe7b3ac17b7bd8270897b",
-   "released": false
+   "editions": [
+    {
+     "key": "main",
+     "title": null,
+     "style": null,
+     "notes": [],
+     "bps": [
+      {
+       "variant": "main",
+       "logo": null,
+       "file": "patches/green/bps/pokegreen11_chs.bps",
+       "name": "pokegreen11_chs.bps",
+       "md5": "eaf1edadd7a158ca5c41de572ec4753c",
+       "size": 219525
+      }
+     ],
+     "ips": "patches/green/chs.ips",
+     "dstMd5": "eaf1edadd7a158ca5c41de572ec4753c",
+     "dstSha1": "d7792e6a38287c5d0f0df59637a1720e3e2f1ae7",
+     "dstSize": 1048576,
+     "variants": [
+      {
+       "key": "main",
+       "label": null,
+       "romName": "pokegreen11_chs.gb",
+       "md5": "eaf1edadd7a158ca5c41de572ec4753c"
+      }
+     ],
+     "vcVariant": "main",
+     "titleId": "0004000000170D00",
+     "vcRom": "DMGAPBJ1.B91",
+     "vcRegion": "日版",
+     "vcTitle": "ポケットモンスター 緑",
+     "vcDir": "patches/green/vc",
+     "vcFiles": [
+      "code.ips",
+      "romfs/DMGAPBJ1.B91.patch"
+     ],
+     "chsVersion": "v0.9.0",
+     "beta": true
+    }
+   ]
   },
   {
    "id": "blue",
@@ -94,7 +182,48 @@
    "noIntro": "Pocket Monsters - Ao (Japan) (SGB Enhanced).gb",
    "srcCrc32": "E4468D14",
    "srcSha1": "0da501e3e5c51ab8fef55b092dcdd7e6b050e424",
-   "released": false
+   "editions": [
+    {
+     "key": "main",
+     "title": null,
+     "style": null,
+     "notes": [],
+     "bps": [
+      {
+       "variant": "main",
+       "logo": null,
+       "file": "patches/blue/bps/pokeblue_chs.bps",
+       "name": "pokeblue_chs.bps",
+       "md5": "4c2df38a165b9638a0923a3c300dd68e",
+       "size": 218975
+      }
+     ],
+     "ips": "patches/blue/chs.ips",
+     "dstMd5": "4c2df38a165b9638a0923a3c300dd68e",
+     "dstSha1": "c8dd07fa2a5a4cc6e67032547c81a8ff1af5738e",
+     "dstSize": 1048576,
+     "variants": [
+      {
+       "key": "main",
+       "label": null,
+       "romName": "pokeblue_chs.gb",
+       "md5": "4c2df38a165b9638a0923a3c300dd68e"
+      }
+     ],
+     "vcVariant": "main",
+     "titleId": "0004000000170E00",
+     "vcRom": "DMGAPEJ0.C62",
+     "vcRegion": "日版",
+     "vcTitle": "ポケットモンスター 青",
+     "vcDir": "patches/blue/vc",
+     "vcFiles": [
+      "code.ips",
+      "romfs/DMGAPEJ0.C62.patch"
+     ],
+     "chsVersion": "v0.9.0",
+     "beta": true
+    }
+   ]
   },
   {
    "id": "yellow",
@@ -106,7 +235,48 @@
    "noIntro": "Pocket Monsters - Pikachu (Japan) (Rev 3) (SGB Enhanced).gb",
    "srcCrc32": "E9E6483A",
    "srcSha1": "a40298a8123613ee60cd7aab204d788b8425976e",
-   "released": false
+   "editions": [
+    {
+     "key": "main",
+     "title": null,
+     "style": null,
+     "notes": [],
+     "bps": [
+      {
+       "variant": "main",
+       "logo": null,
+       "file": "patches/yellow/bps/pokeyellow13_chs.bps",
+       "name": "pokeyellow13_chs.bps",
+       "md5": "a1ffd53e9f5d1991994607c05babacc2",
+       "size": 230561
+      }
+     ],
+     "ips": "patches/yellow/chs.ips",
+     "dstMd5": "a1ffd53e9f5d1991994607c05babacc2",
+     "dstSha1": "9af70e1a80f958e5f2eb7f6f154d8e1f59e18084",
+     "dstSize": 2097152,
+     "variants": [
+      {
+       "key": "main",
+       "label": null,
+       "romName": "pokeyellow13_chs.gb",
+       "md5": "a1ffd53e9f5d1991994607c05babacc2"
+      }
+     ],
+     "vcVariant": "main",
+     "titleId": "0004000000170F00",
+     "vcRom": "DMGAPSJ3.E58",
+     "vcRegion": "日版",
+     "vcTitle": "ポケットモンスター ピカチュウ",
+     "vcDir": "patches/yellow/vc",
+     "vcFiles": [
+      "code.ips",
+      "romfs/DMGAPSJ3.E58.patch"
+     ],
+     "chsVersion": "v0.9.0",
+     "beta": true
+    }
+   ]
   },
   {
    "id": "gold",
@@ -118,7 +288,48 @@
    "noIntro": "Pocket Monsters Kin (Japan) (Rev 1) (SGB Enhanced) (GB Compatible).gbc",
    "srcCrc32": "4EF7F2A5",
    "srcSha1": "a222402235d484ee8e39f3f31bae57cf13daf585",
-   "released": false
+   "editions": [
+    {
+     "key": "main",
+     "title": null,
+     "style": null,
+     "notes": [],
+     "bps": [
+      {
+       "variant": "main",
+       "logo": null,
+       "file": "patches/gold/bps/pokegold_chs.bps",
+       "name": "pokegold_chs.bps",
+       "md5": "6158d582ba572a01176e7fde83732bbc",
+       "size": 345567
+      }
+     ],
+     "ips": "patches/gold/chs.ips",
+     "dstMd5": "6158d582ba572a01176e7fde83732bbc",
+     "dstSha1": "6a23d9627216dc03d5e644f4fa1b1398be0cb03d",
+     "dstSize": 2097152,
+     "variants": [
+      {
+       "key": "main",
+       "label": null,
+       "romName": "pokegold_chs.gbc",
+       "md5": "6158d582ba572a01176e7fde83732bbc"
+      }
+     ],
+     "vcVariant": "main",
+     "titleId": "0004000000172300",
+     "vcRom": "DMGAAUJ1.H98",
+     "vcRegion": "日版",
+     "vcTitle": "ポケットモンスター 金",
+     "vcDir": "patches/gold/vc",
+     "vcFiles": [
+      "code.ips",
+      "romfs/DMGAAUJ1.H98.patch"
+     ],
+     "chsVersion": "v0.9.0",
+     "beta": true
+    }
+   ]
   },
   {
    "id": "silver",
@@ -130,7 +341,48 @@
    "noIntro": "Pocket Monsters Gin (Japan) (Rev 1) (SGB Enhanced) (GB Compatible).gbc",
    "srcCrc32": "0AEA5383",
    "srcSha1": "a11d5ddc26eb826086593f82370b15d16404d33e",
-   "released": false
+   "editions": [
+    {
+     "key": "main",
+     "title": null,
+     "style": null,
+     "notes": [],
+     "bps": [
+      {
+       "variant": "main",
+       "logo": null,
+       "file": "patches/silver/bps/pokesilver_chs.bps",
+       "name": "pokesilver_chs.bps",
+       "md5": "af4a892eb8314176c56389674e7be82d",
+       "size": 345710
+      }
+     ],
+     "ips": "patches/silver/chs.ips",
+     "dstMd5": "af4a892eb8314176c56389674e7be82d",
+     "dstSha1": "4214a3446df152bb96b5d13653c35cce8f5a5507",
+     "dstSize": 2097152,
+     "variants": [
+      {
+       "key": "main",
+       "label": null,
+       "romName": "pokesilver_chs.gbc",
+       "md5": "af4a892eb8314176c56389674e7be82d"
+      }
+     ],
+     "vcVariant": "main",
+     "titleId": "0004000000172400",
+     "vcRom": "DMGAAXJ1.H99",
+     "vcRegion": "日版",
+     "vcTitle": "ポケットモンスター 銀",
+     "vcDir": "patches/silver/vc",
+     "vcFiles": [
+      "code.ips",
+      "romfs/DMGAAXJ1.H99.patch"
+     ],
+     "chsVersion": "v0.9.0",
+     "beta": true
+    }
+   ]
   },
   {
    "id": "crystal",
@@ -142,7 +394,65 @@
    "noIntro": "Pocket Monsters - Crystal Version (Japan).gbc",
    "srcCrc32": "270C4ECC",
    "srcSha1": "95127b901bbce2407daf43cce9f45d4c27ef635d",
-   "released": false
+   "editions": [
+    {
+     "key": "main",
+     "title": null,
+     "style": null,
+     "notes": [],
+     "bps": [
+      {
+       "variant": "mbc30",
+       "logo": null,
+       "file": "patches/crystal/bps/pokecrystal_chs.bps",
+       "name": "pokecrystal_chs.bps",
+       "md5": "6a7f68d6cb465c1773f61699fb06448c",
+       "size": 469084
+      },
+      {
+       "variant": "mbc3",
+       "logo": null,
+       "file": "patches/crystal/bps/pokecrystal_chs_32KB.bps",
+       "name": "pokecrystal_chs_32KB.bps",
+       "md5": "36bfb972e85c183020d8e134b2debfcb",
+       "size": 469089
+      }
+     ],
+     "ips": "patches/crystal/chs.ips",
+     "dstMd5": "6a7f68d6cb465c1773f61699fb06448c",
+     "dstSha1": "e323716bb7b379b0050868d3b591ae2e8a43ff3a",
+     "dstSize": 2097152,
+     "variants": [
+      {
+       "key": "mbc30",
+       "label": "64KB 存档版（MBC30）",
+       "romName": "pokecrystal_chs.gbc",
+       "note": "完整功能，3DS VC 使用此版本。存档可以和日文原版直接互换。烧录卡需要支持 MBC30（64KB 存档）。",
+       "md5": "6a7f68d6cb465c1773f61699fb06448c"
+      },
+      {
+       "key": "mbc3",
+       "label": "32KB 存档版（MBC3）",
+       "romName": "pokecrystal_chs_32KB.gbc",
+       "note": "去除了除 GS 球事件以外的所有手机联动功能，适合只支持 32KB 存档的烧录卡。存档不能直接给日文原版用，要先用[存档转换工具](https://tomjinw.github.io/pmsc/)转换。",
+       "ramSize": 3,
+       "md5": "36bfb972e85c183020d8e134b2debfcb"
+      }
+     ],
+     "vcVariant": "mbc30",
+     "titleId": "0004000000172500",
+     "vcRom": "CGBBXTJ0.534",
+     "vcRegion": "日版",
+     "vcTitle": "ポケットモンスター クリスタルバージョン",
+     "vcDir": "patches/crystal/vc",
+     "vcFiles": [
+      "code.ips",
+      "romfs/CGBBXTJ0.534.patch"
+     ],
+     "chsVersion": "v0.9.0",
+     "beta": true
+    }
+   ]
   },
   {
    "id": "gold_us",

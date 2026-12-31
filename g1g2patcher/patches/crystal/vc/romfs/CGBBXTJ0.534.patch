@@ -1,0 +1,1126 @@
+﻿;Format Sample
+;[xxxx]			;User-defined Name (Max:31 chars)
+;Mode = 1		;1:Fixcode; 2:Fixvalue; 3:Mask; 4:Palette; 5:Double Frame Buffer
+;Type = 0		;0:Begin 1:End
+;Index = 0		;Index
+;Address = x1F8000	;ROM Address
+;MemAddress = x2000	;RAM Address
+;Fixcode = 0		;Mode1: Fixed Rom Code; Mode2: Fixed Value
+;DelayFrame = 0		;Delay Frame
+;FadeFrame = 0		;Fade Frame 0:Off
+;DarkEnable0 = 0	;0:Off, 1:On (for Normal Mode)
+;ReduceEnable0 = 0	;0:Off, 1:On (for Normal Mode)
+;MotionBEnable0 = 0	;0:Off, 1:Black Fade, 2:, 3:Frame Blend (for Normal Mode)
+;Dark0 = 10		;0~10 (for Normal Mode)
+;ReduceColorR0 = 0	;0~31 (for Normal Mode)
+;ReduceColorG0 = 0	;0~31 (for Normal Mode)
+;ReduceColorB0 = 0	;0~31 (for Normal Mode)
+;MotionBlur0 = 31	;0~31 (for Normal Mode)
+;DarkEnable1 = 0	;0:Off, 1:On (for Green Mode)
+;ReduceEnable1 = 0	;0:Off, 1:On (for Green Mode)
+;MotionBEnable1 = 0	;0:Off, 1:Black Fade, 2:, 3:Frame Blend (for Green Mode)
+;Dark1 = 10		;0~10 (for Green Mode)
+;ReduceColorR1 = 0	;0~31 (for Green Mode)
+;ReduceColorG1 = 0	;0~31 (for Green Mode)
+;ReduceColorB1 = 0	;0~31 (for Green Mode)
+;MotionBlur1 = 31	;0~31 (for Green Mode)
+;PaletteX = c31,31,31	;X:0~15, cR,G,B (0~31)
+
+[MAcheck]
+Mode = 1
+Address = 0x16C000
+Fixcode = 0xC9
+
+[Network10]
+Mode = 1
+Address = 0x08E8
+Fixcode = 0x1A
+
+[Network11]
+Mode = 1
+Address = 0x08F3
+Fixcode = 0x1A
+
+[send_send_buf2]
+Mode = 2
+Address = 0x08C0
+Type = 29
+
+[send_send_buf2_ret]
+Mode = 2
+Address = 0x0903
+Type = 30
+
+[Network358]
+Mode = 2
+Address = 0x280B7
+Type = 4
+
+[Network359]
+Mode = 2
+Address = 0x280C9
+Type = 4
+
+[Network364]
+Mode = 2
+Address = 0x280D8
+;fix pokemon ?? in name
+Type = 26
+
+[Network360]
+Mode = 2
+Address = 0x2820E
+Type = 4
+
+[Network361]
+Mode = 2
+Address = 0x28220
+Type = 4
+
+[Network362]
+Mode = 2
+Address = 0x2822F
+Type = 4
+
+[Network363]
+Mode = 2
+Address = 0x28245
+Type = 4
+
+[Network_RECHECK]
+Mode = 2
+Address = 0x29EC9
+Type = 7
+
+[send_byt2]
+Mode = 2
+Address = 0x100A26
+Type = 31
+
+[send_byt2_ret]
+Mode = 2
+Address = 0x100A7C
+Type = 32
+
+[send_byt2_wait]
+Mode = 1
+Address = 0x100A7D
+Fixcode = 0x1A
+
+[send_dummy]
+Mode = 2
+Address = 0x100A87
+Type = 33
+
+[send_dummy_wait]
+Mode = 1
+Address = 0x100A88
+Fixcode = 0x1A 
+
+[send_dummy_end]
+Mode = 2
+Address = 0x100A92
+Type = 34
+
+[NetworkDelay1]
+Mode = 1
+Address = 0x280A3
+Fixcode = 0x1A
+
+[NetworkDelay2]
+Mode = 1
+Address = 0x29D04
+Fixcode = 0x1A
+
+[NetworkDelay3]
+Mode = 1
+Address = 0x29ED0
+Fixcode = 0x1A
+
+[NetworkDelay4]
+Mode = 1
+Address = 0x281FA
+Fixcode = 0x1A
+
+[NetworkDelay6]
+Mode = 1
+Address = 0x29E7D
+Fixcode = 0x03
+
+;no use[Network_STOP]
+;Mode = 2
+;Address = 0xF4D34
+;Type = 8
+
+;no use[Network_END]
+;Mode = 2
+;Address = 0xF4D3C
+;Type = 9
+
+[Network_RESET]
+Mode = 2
+Address = 0x099A7
+Type = 10
+
+[E_YESNO]
+Mode = 2
+Address = 0x96ED3
+Type = 15
+
+[linkCable fake begin]
+Mode = 2
+Address = 0x29DDC
+Type = 16
+
+[linkCable fake end]
+Mode = 2
+Address = 0x29E97
+Type = 17  
+
+;MURIYARI
+[linkCable block input]
+Mode = 2
+Address = 0x29EF8
+Type = 18
+[linkCable block input2]
+Mode = 2
+Address = 0x29EFC
+Type = 24
+[save game end]
+Mode = 2
+Address = 0x28E93
+Type = 20
+[term_exit]
+Mode = 2
+Address = 0x29D6F
+Type = 25
+[room_check]
+Mode = 2
+Address = 0x29F7F
+Type = 27
+[to_play2_mons1]
+Mode = 2
+Address = 0x29F37
+Type = 11
+[to_play2_trade]
+Mode = 2
+Address = 0x29F4C
+Type = 12
+[to_play2_battle]
+Mode = 2
+Address = 0x29F61
+Type = 13
+[ret_heya]
+Mode = 2
+Address = 0x28B44
+Type = 14
+;CHS: the receptionist asks about the other game, then goes on at the address the VC reads
+[Link receptionist trade]
+Mode = 1
+Address = 0x7792B
+Fixcode = a3:03 3E 7A
+;CHS: the receptionist asks about the other game, then goes on at the address the VC reads
+[Link receptionist battle]
+Mode = 1
+Address = 0x77983
+Fixcode = a3:03 4B 7A
+;CHS: the receptionist asks about the other game, then goes on at the address the VC reads
+[Link receptionist capsule]
+Mode = 1
+Address = 0x779DB
+Fixcode = a3:03 58 7A
+;CHS: links convert European/American data only once code.ips opened their room
+[Link overseas active]
+Mode = 1
+Address = 0x28782
+Fixcode = a3:FA E9 C7
+
+
+
+
+;ROM:3FBCD                 ld      b, $3E ; '>'
+;ROM:3FBCF                 inc     de
+;ROM:3FBD0                 call    unk_2D55
+;ROM:3FBD3                 xor     a
+;ROM:3FBD4                 ld      [byte_FFD2], a
+;ROM:3FBD6                 ld      [byte_FF4A], a
+;ROM:3FBD8                 call    unk_31C2
+;ROM:3FBDB                 call    unk_2FE2
+;
+;ROM:3FBCD:  06 3E 13 CD
+
+
+[fight begin]                        
+Mode = 11                       
+Type = 0                        
+Index = 1                       
+Address = 0x3FCEA             
+Fixcode=a1:90        
+              
+
+; vram tiles bank0 purple
+;000000a0h: 00 00 00 00 00 00 00 00 60 20 50 70 50 70 9D E3 
+;000000b0h: BF 4F F0 18 FE 0E F9 07 F6 06 E8 38 D8 58 C0 C0 
+;000000c0h: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+;000000d0h: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+;000000e0h: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+;000000f0h: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 80 80 
+;00000100h: 00 40 40 40 00 20 20 20 00 10 10 10 10 10 00 08 
+;00000110h: 08 08 08 08 08 08 08 08 04 04 04 04 04 14 05 15 
+;00000120h: 17 16 1F 1C 13 12 13 12 15 17 1B 3B 22 22 02 2A 
+;00000130h: 02 4A 04 4C 84 94 94 94 68 E8 40 40 30 B0 10 F0 
+;00000140h: 10 D0 20 E0 C0 C0 80 80 80 80 00 00 00 00 00 00 
+;00000150h: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+;00000160h: 00 00 00 00 00 00 E0 F0 08 0C 02 02 01 01 C0 C0 
+;00000170h: 20 20 10 10 F0 10 F8 38 C8 48 84 84 94 94 84 84 
+;00000180h: CC CC 1C F4 CE FA CE FA 1E F2 3E EE F2 F2 C6 4E 
+;00000190h: A2 B2 02 32 42 7E 42 7E 04 3C 04 1C CC CC 30 F9 
+;000001a0h: 29 F9 32 F2 2C BC 25 3D 26 3F 24 3D 44 7E 44 FF 
+;000001b0h: 42 FF 42 F7 81 F9 80 F4 80 FA C3 FF 3C 3C 00 00 
+;000001c0h: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+;000001d0h: 00 00 00 00 00 00 00 00 E3 F3 0C 0C 00 04 30 30 
+;000001e0h: 49 49 85 85 9E 82 BF 81 FF D8 67 64 43 42 4B 4A 
+;000001f0h: 43 43 64 67 38 3F 38 2F 38 2F 3C 37 2F 2F 33 32 
+;00000200h: 45 4D 40 74 F0 FE F9 0F FD 07 FE 06 FC 44 BF E3 
+;00000210h: BD E7 AB FF 38 FD 08 FA 08 FD 08 FA 10 FD 10 FF 
+;00000220h: 10 FF 20 FF 20 FF 40 FF 80 FF 80 FF 7F 7F 00 00 
+;00000230h: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+;00000240h: 00 00 00 00 00 00 00 00 00 01 06 06 08 08 10 10 
+;00000250h: 00 20 20 20 40 40 40 40 00 80 80 80 80 80 00 00 
+;00000260h: 00 00 00 00 00 10 10 10 10 10 20 20 20 20 20 20 
+;00000270h: 00 40 40 40 46 46 49 4E 2F 2C 2B 2A 11 10 13 12 
+;00000280h: 32 33 4B 7B CF FF 00 FF 00 FF 20 FF 20 FF 40 FF 
+;00000290h: 40 FF 80 D7 00 AB 00 57 00 AF 07 FF F8 F8 00 00 
+;000002a0h: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+;000002b0h: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+;000002c0h: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 
+;000002d0h: 01 01 01 01 01 01 02 02 02 02 02 02 02 02 04 04 
+;000002e0h: 04 04 04 04 04 04 04 04 04 04 04 04 02 02 02 02 
+;000002f0h: 02 02 01 01 01 01 03 03 0C 0F 10 1F 10 1F 08 0F 
+;00000300h: 30 3F 40 7F 33 3F 0C 0F 10 1F 1C 1F 03 03 00 00   
+
+
+
+;00051367h: C9 0E 70 AF                                     ; ?p?
+[Jynx color1]
+Mode = 6                                                                        
+Type = 0                                                                        
+Address = 0x51419                                                           
+MemAddress=0xd0a0 
+Fixcode = a176:00 00 00 00 00 00 00 00 60 20 50 70 50 70 9D E3 BF 4F F0 18 FE 0E F9 07 F6 06 E8 38 D8 58 C0 C0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 80 80 00 40 40 40 00 20 20 20 00 10 10 10 10 10 00 08 08 08 08 08 08 08 08 08 04 04 04 04 04 14 05 15 17 16 1F 1C 13 12 13 12 15 17 1B 3B 22 22 02 2A 02 4A 04 4C 84 94 94 94 68 E8 40 40 30 B0 10 F0 10 D0 20 E0 C0 C0 80 80 80 80 00 00 00 00 00 00 
+ConditionType = 0                                         
+ConditionValueA = a8: 54 cf 00 d3 01 d3 02 d3       
+ConditionValueB = a8: 00 00 00 00 00 00 00 00       
+ConditionValueC = a8: 7c 00 30 00 3f 00 40 00       
+
+;PC:20-516B=E1 0005116B  LY:010 AF:0020 BC:1401 DE:D000 HL:FFD3 SP:C0AD       
+;PC:20-516C=C9 0005116C  LY:010 AF:0020 BC:1401 DE:D000 HL:9000 SP:C0AF       
+;PC:20-5134=CD 00051134  LY:010 AF:0020 BC:1401 DE:D000 HL:9000 SP:C0B1       
+;PC:20-5199=3E 00051199  LY:010 AF:0020 BC:1401 DE:D000 HL:9000 SP:C0AF       
+;PC:20-519B=E0 0005119B  LY:010 AF:0120 BC:1401 DE:D000 HL:9000 SP:C0AF       
+;PC:20-519D=E5 0005119D  LY:010 AF:0120 BC:1401 DE:D000 HL:9000 SP:C0AF       
+;PC:20-519E=11 0005119E  LY:010 AF:0120 BC:1401 DE:D000 HL:9000 SP:C0AD       
+;PC:20-51A1=0E 000511A1  LY:010 AF:0120 BC:1401 DE:D000 HL:9000 SP:C0AD       
+;PC:20-51A3=F0 000511A3  LY:010 AF:0120 BC:1431 DE:D000 HL:9000 SP:C0AD       
+;PC:20-51A5=47 000511A5  LY:010 AF:1420 BC:1431 DE:D000 HL:9000 SP:C0AD       
+;PC:20-51A6=CD 000511A6  LY:010 AF:1420 BC:1431 DE:D000 HL:9000 SP:C0AD       
+;
+
+;ROM:5119E                 ld      de, $D000
+;ROM:511A1                 ld      c, $31 ; '1'
+;ROM:511A3                 ld      a, [byte_FF9D]
+;ROM:511A5                 ld      b, a
+;ROM:511A6                 call    unk_F6C
+;ROM:511A9                 pop     hl
+;ROM:511AA                 ld      de, $310
+;ROM:511AD                 add     hl, de
+;ROM:511AE                 push    hl
+
+[Jynx color2]
+Mode = 6                                                                        
+Type = 0                                                                        
+Address = 0x51210                                                        
+MemAddress=0xd160 
+Fixcode = a208:00 00 00 00 00 00 E0 F0 08 0C 02 02 01 01 C0 C0 20 20 10 10 F0 10 F8 38 C8 48 84 84 94 94 84 84 CC CC 1C F4 CE FA CE FA 1E F2 3E EE F2 F2 C6 4E A2 B2 02 32 42 7E 42 7E 04 3C 04 1C CC CC 30 F9 29 F9 32 F2 2C BC 25 3D 26 3F 24 3D 44 7E 44 FF 42 FF 42 F7 81 F9 80 F4 80 FA C3 FF 3C 3C 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 E3 F3 0C 0C 00 04 30 30 49 49 85 85 9E 82 BF 81 FF D8 67 64 43 42 4B 4A 43 43 64 67 38 3F 38 2F 38 2F 3C 37 2F 2F 33 32 45 4D 40 74 F0 FE F9 0F FD 07 FE 06 FC 44 BF E3 BD E7 AB FF 38 FD 08 FA 08 FD 08 FA 10 FD 10 FF 10 FF 20 FF 20 FF 40 FF 80 FF 80 FF 7F 7F 00 00 
+ConditionType = 0                                   
+ConditionValueA = a8: 54 cf 00 d3 01 d3 02 d3       
+ConditionValueB = a8: 00 00 00 00 00 00 00 00       
+ConditionValueC = a8: 7c 00 30 00 3f 00 40 00       
+
+     
+[Jynx color3]
+Mode = 6                                                                        
+Type = 0                                                                        
+Address = 0x51211                                                       
+MemAddress=0xd240 
+Fixcode = a208:00 00 00 00 00 00 00 00 00 01 06 06 08 08 10 10 00 20 20 20 40 40 40 40 00 80 80 80 80 80 00 00 00 00 00 00 00 10 10 10 10 10 20 20 20 20 20 20 00 40 40 40 46 46 49 4E 2F 2C 2B 2A 11 10 13 12 32 33 4B 7B CF FF 00 FF 00 FF 20 FF 20 FF 40 FF 40 FF 80 D7 00 AB 00 57 00 AF 07 FF F8 F8 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 01 01 01 01 01 01 02 02 02 02 02 02 02 02 04 04 04 04 04 04 04 04 04 04 04 04 04 04 02 02 02 02 02 02 01 01 01 01 03 03 0C 0F 10 1F 10 1F 08 0F 30 3F 40 7F 33 3F 0C 0F 10 1F 1C 1F 03 03 00 00 
+ConditionType = 0                      
+ConditionValueA = a8: 54 cf 00 d3 01 d3 02 d3  
+ConditionValueB = a8: 00 00 00 00 00 00 00 00  
+ConditionValueC = a8: 7c 00 30 00 3f 00 40 00
+
+
+
+
+ 
+ 
+;vram tiles bank2 9310----9420 black                           ;vram title bank2 9310--9420 purple
+;0x05BB689A  b6 4a b6 4a ec 94 fc 94 78 f8 30 d0 18 e8 18 e8   0x061F5470  02 4a 02 4a 84 94 94 94 78 f8 10 d0 08 e8 08 e8 
+;0x05BB68AA  cc cc 1d fc cf fe cf fe 9f fe 3f fa fb e6 e3 d2   0x061F5480  cc cc 1c f4 ce fa ce fa 9e f6 3a fa e2 e6 c2 52 
+;0x05BB68BA  e3 b2 c3 3e e3 3e e2 3e f6 1c ff 0c ff ec 36 f9   0x061F5490  a2 b2 02 3e 22 3e 22 3e 14 1c 0c 0c ec ec 30 f9 
+;0x05BB68CA  2f f9 7f b2 bf 5c 77 9d b2 5f 72 9f b1 5f 53 bd   0x061F54A0  29 f9 32 b2 1c 5c 15 9d 12 5f 12 9f 11 5f 11 bd 
+;0x05BB68DA  17 f9 2b f4 27 f8 6b f4 45 fa c3 ff 3c 3c 00 00   0x061F54B0  11 f9 20 f4 20 f8 60 f4 40 fa c3 ff 3c 3c 00 00 
+;0x05BB68EA  43 43 64 67 f8 3f f9 3f f9 3f fc 3f ff 3f ff 27   0x061F54C0  43 43 64 67 38 3f 39 2f 39 2f 3c 27 3f 3b 27 26 
+;0x05BB68FA  bd ff af ff 36 fd 04 ff 04 ff 04 ff 08 ff 08 ff   0x061F54D0  bd e7 af ff 34 fd 04 ff 04 ff 04 ff 08 ff 08 ff 
+;0x05BB690A  40 ff a8 d7 50 af a0 5f 40 bf 81 ff 3e 3e 00 00   0x061F54E0  40 ff 80 d7 00 af 00 5f 00 bf 81 ff 3e 3e 00 00 
+;0x05BB691A  03 02 01 01 00 00 00 00 01 01 01 01 02 03 02 03   0x061F54F0  02 02 01 01 00 00 00 00 01 01 01 01 02 03 02 03 
+;0x05BB692A  04 07 08 0f 11 1f 11 1f 0c 0f 01 01 00 00 00 00   0x061F5500  04 07 08 0f 11 1f 11 1f 0c 0f 01 01 00 00 00 00 
+;0x05BB693A  cc cc 1d fc cf fe ef fe ef fe df fe 3f fe fb f6   0x061F5510  cc cc 1c f4 ce fa ee fa ee fa de f2 3e ee f2 f6 
+;0x05BB694A  43 43 64 67 f8 3f f9 3f f9 3f f8 3f ec 37 e7 3b   0x061F5520  43 43 64 67 38 3f 39 2f 39 2f 38 3f 24 37 23 3b 
+;0x05BB695A  f2 33 cb 7b cf ff 00 ff 00 ff 80 ff 80 ff 00 ff   0x061F5530  32 33 4b 7b cf ff 00 ff 00 ff 80 ff 80 ff 00 ff 
+;0x05BB696A  03 02 03 03 02 03 04 07 04 07 08 0f 10 1f 11 1f   0x061F5540  02 02 03 03 02 03 04 07 04 07 08 0f 10 1f 11 1f 
+;0x05BB697A  20 3f 42 7f 41 7e 62 7d 1d 1e 02 03 01 01 00 00   0x061F5550  20 3f 42 7f 40 7e 60 7d 1c 1e 02 03 01 01 00 00 
+;0x05BB698A  f5 20 fb 10 ff f0 ff f8 ff f8 ff fc ff fc b5 b4   0x061F5560  20 20 10 10 f0 10 f8 08 f8 08 fc 04 fc 4c fc 34 
+;0x05BB699A  7f 49 ff 85 ff 9e ff bf ff ff ff 7f ff 7f 7f 7f   0x061F5570  fc c4 1c f4 ce fa ce fa 1e f2 3e ee f2 f2 c6 4e 
+;0x05BB69AA  5b 5b 64 67 f8 3f f8 3f f8 3f fc 3f ff 2f ff 33   0x061F5580  49 49 85 85 9e 82 bf 81 ff 80 7f 40 7f 40 7f 64 
+
+;PC:20-5201=C9 00051201  LY:105 AF:EFC0 BC:0040 DE:DC80 HL:D240 SP:C0A9
+;PC:20-51D6=C1 000511D6  LY:105 AF:EFC0 BC:0040 DE:DC80 HL:D240 SP:C0AB
+;PC:20-51D7=E1 000511D7  LY:106 AF:EFC0 BC:1424 DE:DC80 HL:D240 SP:C0AD
+;PC:20-51D8=11 000511D8  LY:106 AF:EFC0 BC:1424 DE:DC80 HL:9310 SP:C0AF
+;PC:20-51DB=F0 000511DB  LY:106 AF:EFC0 BC:1424 DE:D000 HL:9310 SP:C0AF
+;PC:20-51DD=47 000511DD  LY:106 AF:14C0 BC:1424 DE:D000 HL:9310 SP:C0AF
+;PC:20-51DE=CD 000511DE  LY:106 AF:14C0 BC:1424 DE:D000 HL:9310 SP:C0AF
+
+[Jynx color b1 1]
+Mode = 6                                                                        
+Type = 0                                                                        
+Address = 0x512B3                                                          
+MemAddress=0xd000 
+Fixcode = a176:02 4a 02 4a 84 94 94 94 78 f8 10 d0 08 e8 08 e8 cc cc 1c f4 ce fa ce fa 9e f6 3a fa e2 e6 c2 52 a2 b2 02 3e 22 3e 22 3e 14 1c 0c 0c ec ec 30 f9 29 f9 32 b2 1c 5c 15 9d 12 5f 12 9f 11 5f 11 bd 11 f9 20 f4 20 f8 60 f4 40 fa c3 ff 3c 3c 00 00 43 43 64 67 38 3f 39 2f 39 2f 3c 27 3f 3b 27 26 bd e7 af ff 34 fd 04 ff 04 ff 04 ff 08 ff 08 ff 40 ff 80 d7 00 af 00 5f 00 bf 81 ff 3e 3e 00 00 02 02 01 01 00 00 00 00 01 01 01 01 02 03 02 03 04 07 08 0f 11 1f 11 1f 0c 0f 01 01 00 00 00 00 cc cc 1c f4 ce fa ee fa ee fa de f2 3e ee f2 f6 
+ConditionType = 0                                       
+ConditionValueA = a8: 54 cf 10 d1 11 d1 12 d1   
+ConditionValueB = a8: 00 00 00 00 00 00 00 00   
+ConditionValueC = a8: 7c 00 5b 00 5b 00 64 00     
+
+
+
+
+
+;fc c4 1c f4 ce fa ce fa 1e f2 3e ee f2 f2 c6 4e 
+;49 49 85 85 9e 82 bf 81 ff 80 7f 40 7f 40 7f 64 
+;ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+;
+ 
+[Jynx color b1 2]
+Mode = 6                                                                        
+Type = 0                                                                        
+Address = 0x51288                                                         
+MemAddress=0xd0b0 
+Fixcode = a160:43 43 64 67 38 3f 39 2f 39 2f 38 3f 24 37 23 3b 32 33 4b 7b cf ff 00 ff 00 ff 80 ff 80 ff 00 ff 02 02 03 03 02 03 04 07 04 07 08 0f 10 1f 11 1f 20 3f 42 7f 40 7e 60 7d 1c 1e 02 03 01 01 00 00 20 20 10 10 f0 10 f8 08 f8 08 fc 04 fc 4c fc 34 49 49 85 85 9e 82 bf 81 ff 80 7f 40 7f 40 7f 64 7f 5b 7c 47 38 2f 38 2f 38 2f 3c 37 2f 2f 33 32 73 8f 13 fc 2b ec 2f e8 17 f7 98 e8 9f e7 55 e0 3a f0 0d fc 03 e3 61 81 d6 06 f8 d8 e0 60 00 80 00 00 00 00 00 00 01 01 01 01 02 03 03 02 03 02
+ConditionType = 0                                       
+ConditionValueA = a8: 54 cf 10 d1 11 d1 12 d1   
+ConditionValueB = a8: 00 00 00 00 00 00 00 00   
+ConditionValueC = a8: 7c 00 5b 00 5b 00 64 00             
+          
+         
+            
+            
+
+
+;0000ac6bh: 7F 13 DD 2C                                 
+[Jynx palette]
+Mode = 1
+Address = 0xaca4
+Fixcode = a4:4e 3c dd 4c
+
+
+;0000ac6fh: 98 5A 3F 6D                            
+[Jynx palette]
+Mode = 1
+Address = 0xaca8
+Fixcode = a4:4e 3c 3f 6d  
+
+
+
+;purple box card
+;000000a0h: 00 00 00 00 00 00 00 00 06 04 0A 0E 0A 0E B9 C7 ;      
+;000000b0h: FD F2 0F 18 7F 70 9F E0 6F 60 17 1C 1B 1A 03 03 ;      
+;000000c0h: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 ;      
+;000000d0h: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 ;      
+;000000e0h: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 ;      
+;000000f0h: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 01 ;      
+;00000100h: 00 02 02 02 00 04 04 04 00 08 08 08 08 08 00 10 ;      
+;00000110h: 10 10 10 10 10 10 10 10 20 20 20 20 20 28 A0 A8 ;      
+;00000120h: E8 68 F8 38 C8 48 C8 48 A8 E8 D8 DC 44 44 40 54 ;      
+;00000130h: 40 52 20 32 21 29 29 29 16 17 02 02 0C 0D 08 0F ;      
+;00000140h: 08 0B 04 07 03 03 01 01 01 01 00 00 00 00 00 00 ;      
+;00000150h: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 ;
+;00000160h: 00 00 00 00 00 00 07 0F 10 30 40 40 80 80 03 03 ;
+;00000170h: 04 04 08 08 0F 08 1F 1C 13 12 21 21 29 29 21 21 ;
+;00000180h: 33 33 38 2F 73 5F 73 5F 78 4F 7C 77 4F 4F 63 72 ;
+;00000190h: 45 4D 40 4C 42 7E 42 7E 20 3C 20 38 33 33 0C 9F ;
+;000001a0h: 94 9F 4C 4F 34 3D A4 BC 64 FC 24 BC 22 7E 22 FF ;
+;000001b0h: 42 FF 42 EF 81 9F 01 2F 01 5F C3 FF 3C 3C 00 00 ;
+;000001c0h: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 ;
+;000001d0h: 00 00 00 00 00 00 00 00 C7 CF 30 30 00 20 0C 0C ;
+;000001e0h: 92 92 A1 A1 79 41 FD 81 FF 1B E6 26 C2 42 D2 52 ;      
+;000001f0h: C2 C2 26 E6 1C FC 1C F4 1C F4 3C EC F4 F4 CC 4C ;      
+;00000200h: A2 B2 02 2E 0F 7F 9F F0 BF E0 7F 60 3F 22 FD C7 ;      
+;00000210h: BD E7 D5 FF 1C BF 10 5F 10 BF 10 5F 08 BF 08 FF ;      
+;00000220h: 08 FF 04 FF 04 FF 02 FF 01 FF 01 FF FE FE 00 00 ;      
+;00000230h: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 ;      
+;00000240h: 00 00 00 00 00 00 00 00 00 80 60 60 10 10 08 08 ;      
+;00000250h: 00 04 04 04 02 02 02 02 00 01 01 01 01 01 00 00 ;      
+;00000260h: 00 00 00 00 00 08 08 08 08 08 04 04 04 04 04 04 ;      
+;00000270h: 00 02 02 02 62 62 92 72 F4 34 D4 54 88 08 C8 48 ;      
+;00000280h: 4C CC D2 DE F3 FF 00 FF 00 FF 04 FF 04 FF 02 FF ;      
+;00000290h: 02 FF 01 EB 00 D5 00 EA 00 F5 E0 FF 1F 1F 00 00 ;      
+;000002a0h: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 ;      
+;000002b0h: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 ;      
+;000002c0h: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 80 ;      
+;000002d0h: 80 80 80 80 80 80 40 40 40 40 40 40 40 40 20 20 ;      
+;000002e0h: 20 20 20 20 20 20 20 20 20 20 20 20 40 40 40 40 ;      
+;000002f0h: 40 40 80 80 80 80 C0 C0 30 F0 08 F8 08 F8 10 F0 ;
+;00000300h: 0C FC 02 FE CC FC 30 F0 08 F8 38 F8 C0 C0 00 00 ;
+
+;PC:20-515E=FC 0005115E  LY:115 AF:00C0 BC:0060 DE:DA40 HL:D310 SP:C0AD
+;PC:20-515F=FC 0005115F  LY:115 AF:00C0 BC:0060 DE:DA40 HL:9000 SP:C0AF
+;PC:20-5160=11 00051160  LY:115 AF:00C0 BC:0060 DE:DA40 HL:9000 SP:C0AD
+;PC:20-5163=0E 00051163  LY:116 AF:00C0 BC:0060 DE:D000 HL:9000 SP:C0AD
+;PC:20-5165=F0 00051165  LY:116 AF:00C0 BC:0031 DE:D000 HL:9000 SP:C0AD
+;PC:20-5167=47 00051167  LY:116 AF:14C0 BC:0031 DE:D000 HL:9000 SP:C0AD
+;PC:20-5168=CD 00051168  LY:116 AF:14C0 BC:1431 DE:D000 HL:9000 SP:C0AD
+;
+[Jynx c color1]
+Mode = 6                                                                        
+Type = 0                                                                        
+Address = 0x51212                                                      
+MemAddress=0xd0a0 
+Fixcode = a176:00 00 00 00 00 00 00 00 06 04 0A 0E 0A 0E B9 C7 FD F2 0F 18 7F 70 9F E0 6F 60 17 1C 1B 1A 03 03 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 01 00 02 02 02 00 04 04 04 00 08 08 08 08 08 00 10 10 10 10 10 10 10 10 10 20 20 20 20 20 28 A0 A8 E8 68 F8 38 C8 48 C8 48 A8 E8 D8 DC 44 44 40 54 40 52 20 32 21 29 29 29 16 17 02 02 0C 0D 08 0F 08 0B 04 07 03 03 01 01 01 01 00 00 00 00 00 00                  
+ConditionType = 0         
+ConditionValueA = a8: 54 cf 00 d3 01 d3 02 d3  
+ConditionValueB = a8: 00 00 00 00 00 00 00 00  
+ConditionValueC = a8: 7c 00 0c 00 fc 00 02 00  
+            
+
+[Jynx c color2]                                                
+Mode = 6                                                    
+Type = 0                                                    
+Address = 0x51215                                          
+MemAddress=0xd160                                           
+Fixcode = a208:00 00 00 00 00 00 07 0F 10 30 40 40 80 80 03 03 04 04 08 08 0F 08 1F 1C 13 12 21 21 29 29 21 2133 33 38 2F 73 5F 73 5F 78 4F 7C 77 4F 4F 63 72 45 4D 40 4C 42 7E 42 7E 20 3C 20 38 33 33 0C 9F 94 9F 4C 4F 34 3D A4 BC 64 FC 24 BC 22 7E 22 FF 42 FF 42 EF 81 9F 01 2F 01 5F C3 FF 3C 3C 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 C7 CF 30 30 00 20 0C 0C 92 92 A1 A1 79 41 FD 81 FF 1B E6 26 C2 42 D2 52 C2 C2 26 E6 1C FC 1C F4 1C F4 3C EC F4 F4 CC 4C A2 B2 02 2E 0F 7F 9F F0 BF E0 7F 60 3F 22 FD C7 BD E7 D5 FF 1C BF 10 5F 10 BF 10 5F 08 BF 08 FF 08 FF 04 FF 04 FF 02 FF 01 FF 01 FF FE FE 00 00 
+ConditionType = 0                                           
+ConditionValueA = a8: 54 cf 00 d3 01 d3 02 d3               
+ConditionValueB = a8: 00 00 00 00 00 00 00 00               
+ConditionValueC = a8: 7c 00 0c 00 fc 00 02 00     
+
+[Jynx c color3]                                          
+Mode = 6                                                
+Type = 0                                                
+Address = 0x51217                                       
+MemAddress=0xd240                                      
+Fixcode = a208:00 00 00 00 00 00 00 00 00 80 60 60 10 10 08 08 00 04 04 04 02 02 02 02 00 01 01 01 01 01 00 00 00 00 00 00 00 08 08 08 08 08 04 04 04 04 04 04 00 02 02 02 62 62 92 72 F4 34 D4 54 88 08 C8 48 4C CC D2 DE F3 FF 00 FF 00 FF 04 FF 04 FF 02 FF 02 FF 01 EB 00 D5 00 EA 00 F5 E0 FF 1F 1F 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 80 80 80 80 80 80 80 40 40 40 40 40 40 40 40 20 20 20 20 20 20 20 20 20 20 20 20 20 20 40 40 40 40 40 40 80 80 80 80 C0 C0 30 F0 08 F8 08 F8 10 F0 0C FC 02 FE CC FC 30 F0 08 F8 38 F8 C0 C0 00 00 
+ConditionType = 0                                       
+ConditionValueA = a8: 54 cf 00 d3 01 d3 02 d3           
+ConditionValueB = a8: 00 00 00 00 00 00 00 00           
+ConditionValueC = a8: 7c 00 0c 00 fc 00 02 00  
+   
+; vram bank1 black                                                   vram bank1 purple 
+;0x06504336  6d 52 6d 52 37 29 3f 29 1e 1f 0c 0b 18 17 18 17         0x0615F898  40 52 40 52 21 29 29 29 1e 1f 08 0b 10 17 10 17                                        
+;0x06504346  33 33 b8 3f f3 7f f3 7f f9 7f fc 5f df 67 c7 4b         0x0615F8A8  33 33 38 2f 73 5f 73 5f 79 6f 5c 5f 47 67 43 4a                                                                           
+;0x06504356  c7 4d c3 7c c7 7c 47 7c 6f 38 ff 30 ff 37 6c 9f         0x0615F8B8  45 4d 40 7c 44 7c 44 7c 28 38 30 30 37 37 0c 9f                                        
+;0x06504366  f4 9f fe 4d fd 3a ee b9 4d fa 4e f9 8d fa ca bd         0x0615F8C8  94 9f 4c 4d 38 3a a8 b9 48 fa 48 f9 88 fa 88 bd                                        
+;0x06504376  e8 9f d4 2f e4 1f d6 2f a2 5f c3 ff 3c 3c 00 00         0x0615F8D8  88 9f 04 2f 04 1f 06 2f 02 5f c3 ff 3c 3c 00 00                                        
+;0x06504386  c2 c2 26 e6 1f fc 9f fc 9f fc 3f fc ff fc ff e4         0x0615F8E8  c2 c2 26 e6 1c fc 9c f4 9c f4 3c e4 fc dc e4 64                                        
+;0x06504396  bd ff f5 ff 6c bf 20 ff 20 ff 20 ff 10 ff 10 ff         0x0615F8F8  bd e7 f5 ff 2c bf 20 ff 20 ff 20 ff 10 ff 10 ff                                        
+;0x065043A6  02 ff 15 eb 0a f5 05 fa 02 fd 81 ff 7c 7c 00 00         0x0615F908  02 ff 01 eb 00 f5 00 fa 00 fd 81 ff 7c 7c 00 00                                        
+;0x065043B6  c0 40 80 80 00 00 00 00 80 80 80 80 40 c0 40 c0         0x0615F918  40 40 80 80 00 00 00 00 80 80 80 80 40 c0 40 c0                                        
+;0x065043C6  20 e0 10 f0 88 f8 88 f8 30 f0 80 80 00 00 00 00         0x0615F928  20 e0 10 f0 88 f8 88 f8 30 f0 80 80 00 00 00 00                                        
+;0x065043D6  33 33 b8 3f f3 7f f7 7f f7 7f fb 7f fc 7f df 6f         0x0615F938  33 33 38 2f 73 5f 77 5f 77 5f 7b 4f 7c 77 4f 6f                                        
+;0x065043E6  c2 c2 26 e6 1f fc 9f fc 9f fc 1f fc 37 ec e7 dc         0x0615F948  c2 c2 26 e6 1c fc 9c f4 9c f4 1c fc 24 ec c4 dc                                        
+;0x065043F6  4f cc d3 de f3 ff 00 ff 00 ff 01 ff 01 ff 00 ff         0x0615F958  4c cc d2 de f3 ff 00 ff 00 ff 01 ff 01 ff 00 ff                                        
+;0x06504406  c0 40 c0 c0 40 c0 20 e0 20 e0 10 f0 08 f8 88 f8         0x0615F968  40 40 c0 c0 40 c0 20 e0 20 e0 10 f0 08 f8 88 f8                                        
+;0x06504416  04 fc 42 fe 82 7e 46 be b8 78 40 c0 80 80 00 00         0x0615F978  04 fc 42 fe 02 7e 06 be 38 78 40 c0 80 80 00 00                                        
+;0x06504426  af 04 df 08 ff 0f ff 1f ff 1f ff 3f ff 3f ad 2d         0x0615F988  04 04 08 08 0f 08 1f 10 1f 10 3f 20 3f 32 3f 2c                                        
+;0x06504436  fe 92 ff a1 ff 79 ff fd ff ff ff fe ff fe fe fe         0x0615F998  3f 23 38 2f 73 5f 73 5f 78 4f 7c 77 4f 4f 63 72                                        
+;0x06504446  da da 26 e6 1f fc 1f fc 1f fc 3f fc ff f4 ff cc         0x0615F9A8  92 92 a1 a1 79 41 fd 81 ff 01 fe 02 fe 02 fe 26                                        
+;                                                                    0x0615F9B8  fe da 3e e2 1c f4 1c f4 1c f4 3c ec f4 f4 cc 4c                                        
+
+
+[Jynx color b1 1]                                                            
+Mode = 6                                                                     
+Type = 0                                                                     
+Address = 0x51289                                                           
+MemAddress=0xd000                                                            
+Fixcode = a176:40 52 40 52 21 29 29 29 1e 1f 08 0b 10 17 10 17 33 33 38 2f 73 5f 73 5f 79 6f 5c 5f 47 67 43 4a 45 4d 40 7c 44 7c 44 7c 28 38 30 30 37 37 0c 9f 94 9f 4c 4d 38 3a a8 b9 48 fa 48 f9 88 fa 88 bd 88 9f 04 2f 04 1f 06 2f 02 5f c3 ff 3c 3c 00 00 c2 c2 26 e6 1c fc 9c f4 9c f4 3c e4 fc dc e4 64 bd e7 f5 ff 2c bf 20 ff 20 ff 20 ff 10 ff 10 ff 02 ff 01 eb 00 f5 00 fa 00 fd 81 ff 7c 7c 00 00 40 40 80 80 00 00 00 00 80 80 80 80 40 c0 40 c0 20 e0 10 f0 88 f8 88 f8 30 f0 80 80 00 00 00 00 33 33 38 2f 73 5f 77 5f 77 5f 7b 4f 7c 77 4f 6f                           
+ConditionType = 0                                                            
+ConditionValueA = a8: 54 cf 10 d1 11 d1 12 d1                                
+ConditionValueB = a8: 00 00 00 00 00 00 00 00                                
+ConditionValueC = a8: 7c 00 da 00 da 00 26 00      
+
+                                                                             
+[Jynx color b1 2]                                                            
+Mode = 6                                                                     
+Type = 0                                                                     
+Address = 0x5128a                                                            
+MemAddress=0xd0b0                                                            
+Fixcode = a112:c2 c2 26 e6 1c fc 9c f4 9c f4 1c fc 24 ec c4 dc 4c cc d2 de f3 ff 00 ff 00 ff 01 ff 01 ff 00 ff 40 40 c0 c0 40 c0 20 e0 20 e0 10 f0 08 f8 88 f8 04 fc 42 fe 02 7e 06 be 38 78 40 c0 80 80 00 00 04 04 08 08 0f 08 1f 10 1f 10 3f 20 3f 32 3f 2c 92 92 a1 a1 79 41 fd 81 ff 01 fe 02 fe 02 fe 26 fe da 3e e2 1c f4 1c f4 1c f4 3c ec f4 f4 cc 4c        
+ConditionType = 0                                                            
+ConditionValueA = a8: 54 cf 10 d1 11 d1 12 d1                                
+ConditionValueB = a8: 00 00 00 00 00 00 00 00                                
+ConditionValueC = a8: 7c 00 da 00 da 00 26 00  
+
+;purple  
+;00000000h: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+;00000010h: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+;00000020h: 00 00 00 00 00 00 01 01 02 02 00 04 04 04 08 08 
+;00000030h: 00 08 10 10 10 10 00 10 20 20 20 20 20 20 00 20 
+;00000040h: 40 40 40 40 40 40 40 40 00 40 00 80 80 80 80 80 
+;00000050h: 80 81 81 91 91 91 91 91 91 91 A2 A2 A2 A2 A2 A2 
+;00000060h: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+;00000070h: 00 00 00 00 00 00 00 00 00 00 01 01 06 06 18 18 
+;00000080h: 20 20 40 40 80 80 00 00 00 00 00 00 00 00 00 00 
+;00000090h: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+;000000a0h: 00 00 00 00 00 00 00 00 00 80 80 80 80 80 00 80 
+;000000b0h: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+;000000c0h: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+;000000d0h: 00 00 00 00 00 00 00 00 00 00 E7 E7 18 18 20 20 
+;000000e0h: 40 40 00 40 80 80 00 80 00 00 00 00 00 00 00 00 
+;000000f0h: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+;00000100h: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+;00000110h: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+;00000120h: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+;00000130h: 00 00 00 00 00 00 00 00 00 00 80 80 30 70 0C 0C 
+;00000140h: 02 02 01 01 00 00 00 00 00 00 00 00 00 00 00 00 
+;00000150h: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+;00000160h: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+;00000170h: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 01 
+;00000180h: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+;00000190h: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+;000001a0h: 00 00 00 00 80 80 40 40 20 20 20 20 10 10 10 10 
+;000001b0h: 08 08 08 08 08 08 04 04 04 04 04 04 04 04 05 05 
+;000001c0h: 06 06 47 46 06 47 05 26 27 24 2F 28 2F 28 0F 28 
+;000001d0h: 1F 50 5F 50 5F 5E 51 53 A6 AE FC FC 82 FF 01 FF 
+;000001e0h: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+;000001f0h: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+;00000200h: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+;00000210h: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 80 80 
+;00000220h: 40 40 40 40 C0 40 46 C6 91 99 EB 75 FE 06 F8 08
+;00000230h: F0 10 F8 08 FE 06 FD 03 FF F1 6E 6E 40 C0 80 80
+
+
+;PC:20-5245=21 00051245  LY:060 AF:1400 BC:0000 DE:D240 HL:42D8 SP:C0A5
+;PC:20-5248=0E 00051248  LY:060 AF:1400 BC:0000 DE:D240 HL:D000 SP:C0A5
+;PC:20-524A=CD 0005124A  LY:060 AF:1400 BC:0024 DE:D240 HL:D000 SP:C0A5
+;PC:20-5312=D5 00051312  LY:060 AF:1400 BC:0024 DE:D240 HL:D000 SP:C0A3
+;PC:20-5313=C5 00051313  LY:060 AF:1400 BC:0024 DE:D240 HL:D000 SP:C0A1
+;PC:20-5314=FA 00051314  LY:060 AF:1400 BC:0024 DE:D240 HL:D000 SP:C09F
+;PC:20-5317=A7 00051317  LY:060 AF:0000 BC:0024 DE:D240 HL:D000 SP:C09F
+;PC:20-5318=28 00051318  LY:060 AF:00A0 BC:0024 DE:D240 HL:D000 SP:C09F
+;PC:20-533E=C1 0005133E  LY:060 AF:00A0 BC:0024 DE:D240 HL:D000 SP:C09F
+;PC:20-533F=D1 0005133F  LY:060 AF:00A0 BC:0024 DE:D240 HL:D000 SP:C0A1
+;PC:20-5340=C9 00051340  LY:060 AF:00A0 BC:0024 DE:D240 HL:D000 SP:C0A3
+;PC:20-524D=E1 0005124D  LY:060 AF:00A0 BC:0024 DE:D240 HL:D000 SP:C0A5
+;PC:20-524E=11 0005124E  LY:060 AF:00A0 BC:0024 DE:D240 HL:9310 SP:C0A7
+;PC:20-5251=F0 00051251  LY:060 AF:00A0 BC:0024 DE:D000 HL:9310 SP:C0A7
+;PC:20-5253=47 00051253  LY:060 AF:14A0 BC:0024 DE:D000 HL:9310 SP:C0A7      
+
+
+[Jynx back1]                                       
+Mode = 6                                                
+Type = 0                                                
+Address = 0x512F7                                                                           
+MemAddress=0xd000                                                                                                                    
+Fixcode = a208:00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 01 02 02 00 04 04 04 08 08 00 08 10 10 10 10 00 10 20 20 20 20 20 20 00 20 40 40 40 40 40 40 40 40 00 40 00 80 80 80 80 80 80 81 81 91 91 91 91 91 91 91 A2 A2 A2 A2 A2 A2 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 01 06 06 18 18 20 20 40 40 80 80 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 80 80 80 80 80 00 80 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+ConditionType = 0                                   
+ConditionValueA = a12: 2e d2 2f d2 30 d2 31 d2 32 d2 33 d2 
+ConditionValueB = a12: 00 00 00 00 00 00 00 00 00 00 00 00 
+ConditionValueC = a12: f8 00 f8 00 f0 00 f0 00 f8 00 f8 00 
+;ConditionType = 0                                    
+;ConditionValueA = a8: 54 cf 30 d2 31 d2 32 d2        
+;ConditionValueB = a8: 00 00 00 00 00 00 00 00        
+;ConditionValueC = a8: 7c 00 f0 00 f0 00 f8 00     
+;
+
+[Jynx back2]                                                                                       
+Mode = 6                                                                                           
+Type = 0                                                                                           
+Address = 0x512FA                                                                                 
+MemAddress=0xd0d0                                                                                  
+Fixcode = a272:00 00 00 00 00 00 00 00 00 00 E7 E7 18 18 20 20 40 40 00 40 80 80 00 80 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 80 80 30 70 0C 0C 02 02 01 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 80 80 40 40 20 20 20 20 10 10 10 10 08 08 08 08 08 08 04 04 04 04 04 04 04 04 05 05 06 06 47 46 06 47 05 26 27 24 2F 28 2F 28 0F 28 1F 50 5F 50 5F 5E 51 53 A6 AE FC FC 82 FF 01 FF 
+ConditionType = 0      
+ConditionValueA = a12: 2e d2 2f d2 30 d2 31 d2 32 d2 33 d2              
+ConditionValueB = a12: 00 00 00 00 00 00 00 00 00 00 00 00              
+ConditionValueC = a12: f8 00 f8 00 f0 00 f0 00 f8 00 f8 00                                                                                          
+;ConditionValueA = a8: 54 cf 30 d2 31 d2 32 d2                                                 
+;ConditionValueB = a8: 00 00 00 00 00 00 00 00                                                 
+;ConditionValueC = a8: 7c 00 f0 00 f0 00 f8 00     
+                                                                                                   
+                                                                                                   
+[Jynx back2]                                                                                                                                                                   
+Mode = 6                                                                    
+Type = 0                                                                    
+Address = 0x512fc                                                           
+MemAddress=0xd1e0                                                        
+Fixcode = a96:00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 80 80 40 40 40 40 C0 40 46 C6 91 99 EB 75 FE 06 F8 08 F0 10 F8 08 FE 06 FD 03 FF F1 6E 6E 40 C0 80 80   
+ConditionType = 0 
+ConditionValueA = a12: 2e d2 2f d2 30 d2 31 d2 32 d2 33 d2              
+ConditionValueB = a12: 00 00 00 00 00 00 00 00 00 00 00 00              
+ConditionValueC = a12: f8 00 f8 00 f0 00 f0 00 f8 00 f8 00              
+                                               
+;ConditionValueA = a8: 54 cf 30 d2 31 d2 32 d2                              
+;ConditionValueB = a8: 00 00 00 00 00 00 00 00                              
+;ConditionValueC = a8: 7c 00 f0 00 f0 00 f8 00                              
+
+
+;12 1b 0b 79 b0  find next C9
+[BiographySave_ret]
+Mode = 2
+Address = 0x14C4E
+Type = 60
+
+; print forbid 1
+;ROM:1758D                 ld      a, [byte_FFA9]
+;ROM:1758F                 and     2
+;ROM:17591                 jr      nz, unk_75B4
+;ROM:17593                 ld      a, [byte_FFA9]
+;ROM:17595                 and     1                      ;e6 01
+;ROM:17597                 jr      nz, unk_75A1
+;    
+; change "and 1" to "and 0"
+;00017595h: E6 01 20 08 CD BF 75 CD 2E 03 18 E9 FA 57 CE F5 ; ? .涂u?..辁W熙
+;00017477h: E6 01 20 08 CD A1 74 CD 5A 04 18 E9 FA 57 CF F5 ; ? .汀t蚙..辁W硝
+[print forbid 1]                                                   
+Mode = 1                                                                                                                  
+Address = 0x174D2
+Fixcode=a2:e6 00     
+
+
+                            
+[print forbid 2]                                                                           
+Mode = 6                                                                                       
+Type = 0                                                                                       
+Address = 0x2426f                                                                        
+MemAddress=0xffa7                                                                           
+Fixcode=a1:00                                                                                  
+ConditionType = 0                                                                              
+ConditionValueA = a20: 65 cf 66 cf 67 cf 68 cf 68 cf 9d cf a7 ff a7 ff a7 ff a7 ff                   
+ConditionValueB = a20: 00 00 00 00 00 00 03 00 04 00 00 00 05 00 05 00 05 00 05 00                   
+ConditionValueC = a20: f7 00 d3 00 01 00 00 00 0a 00 03 00 80 00 40 00 02 00 00 00                   
+    
+; -----ddddfffffff99999ccccc77777----0xd9c7 no ..............Mem Write: pc32 = 0x230b addr = 0xd9c7 value = 0x8
+;******0xdc7a0xdc7a0xdc7a0xdc7a0xdc7a---------------   Mem Write: pc32 = 0x1046db addr = 0xdc7c value = 0x8
+;  0xdc7c  is the room number.
+
+
+[print forbid 3]                                                          
+Mode = 6                                                                      
+Type = 0                                                                      
+Address = 0x2426e                                                           
+MemAddress=0xffa7                                                            
+Fixcode=a1:00                                                                 
+ConditionType = 0                                                             
+ConditionValueA = a26: 65 cf 66 cf 67 cf 68 cf 9d cf 7b dc 7c dc 7d dc 7e dc a7 ff a7 ff a7 ff a7 ff  
+ConditionValueB = a26: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 05 00 05 00 05 00 05 00  
+ConditionValueC = a26: a3 00 df 00 00 00 00 00 01 00 16 00 08 00 04 00 02 00 80 00 40 00 02 00 00 00  
+; CHS: window stack pointer at this menu, measured in the Chinese build
+
+                                                
+;ROM:BB29C                 call    unk_934       
+;ROM:BB29F                 ld      a, [byte_FFA9]                                                                                                                                                                         
+;ROM:BB2A1                 and     $B            
+;ROM:BB2A3                 jr      z, unk_B29C   
+;ROM:BB2A5                 and     8             
+;ROM:BB2A7                 jr      nz, unk_B2AA  
+;ROM:BB2A9                 ret    
+; 000bb2a5h: E6 08 20 01       
+; 000b963ch: E6 08 20 01                                     ; ? .                         
+; change "and 8" to "and 0"                                                      
+[print forbid 4]                                                  
+Mode = 1                                                          
+Address = 0xb975d                                           
+Fixcode=a2:e6 00            
+
+
+;ROM:401D6                 call    unk_50A5                                         
+;ROM:401D9                 ld      hl, $FFA9  
+;ROM:401DC                 ld      a, [hl]    
+;ROM:401DD                 and     2          
+;ROM:401DF                 jr      nz, unk_1F8
+;ROM:401E1                 ld      a, [hl]    
+;ROM:401E2                 and     1          
+;ROM:401E4                 jr      nz, unk_1EE
+;ROM:401E6                 call    unk_4562   
+;ROM:401E9                 ret     nc         
+;ROM:401EA                 call    unk_4114   
+;ROM:401ED                 ret       
+; -----6666666666ddddddddd88888----0xc6d8 no ..............Mem Write: pc32 = 0x4109b addr = 0xc6d8 value = 0x0
+
+;00040266h: 7E E6 01 20 08                                  ; ~? .         
+;000401e1h: 7E E6 01 20 08                                  ; ~? .                        
+[print forbid 5]                                                                                           
+Mode = 6                                                                                          
+Type = 0                                                                                          
+Address = 0x4026e                                                                           
+MemAddress=0xffa7                                                                                 
+Fixcode=a1:00     
+ConditionType = 0                                                             
+ConditionValueA = a18: 65 cf 66 cf 67 cf 68 cf d8 c7 a7 ff a7 ff a7 ff a7 ff  
+ConditionValueB = a18: 00 00 00 00 00 00 00 00 00 00 05 00 05 00 05 00 05 00  
+ConditionValueC = a18: e9 00 db 00 01 00 00 00 02 00 80 00 40 00 02 00 00 00  
+
+
+;0x29e97                                                                                                                                                                                    
+;  call	ir_main                                                                                                                                                                              
+; 	ld	d,a			; IR_STAT                                                                             
+;	xor	a                                                                                                                     
+                                                                                                                            
+                                                                                                                            
+;   _IRcomm_end   0x2a1b9                                                                                                   
+; ld	hl,ir_read_buf                |       21 50 c7                                                    
+;	ld	de,ir_read_buf_stk            |       11 00 c8                                                    
+;	ld	bc,15                         |                                                                                       
+;	call	block_move                  |                                                                                       
+;                                   |                                                                                       
+                                                                                                                            
+;00104befh: FE 03 30 24   
+
+;00104c2bh: FE 03 30 21 CD 43 51 CD 33 51 3E 2B EA 02 CA F0 ; ?0!虲Q?Q>+?署
+;                                                                                                                                                                                                                   
+;the code below is Set_send_data2                                                                                                                                       
+;           3E 41 21 0A 51 CF CD FA 50    
+;           CD 43 51 CD 33 51 3E 2B EA 02 CA F0                                                                                                                                                                                                                                                                                                                                
+; ------->                                                                                                                  
+; BCALL	G_BANK0b,set_send_data2                                                                         
+;	call	read_buf_clr                                                                                                        
+;                                                                                                                           
+                                                                                                                                                                     
+;00029e8fh: 3E 02 EA 01 C9        
+;001048dbh: 3E 02 EA 01 CA 3E 14 EA 02 CA F0 FF F5 CD 94 4A     
+;001048c7h: 3E 02 EA 01 CA 3E 0F EA 02 CA F0 FF F5 CD 1C 4B ; >.??.?署跬.K                             
+[infrared fake 0]                                                                                                           
+Mode = 1                                                                                                                    
+Address = 0x1048cd                                                                               
+Fixcode=a10:CD 5D 51 CD 4D 51 00 00 00 00                                                                                   
+                                                                                                                                           
+;00104a9bh: CD 5D 4D CD 95 4D CD DC 4D F0 BC FE 10 CA CF 4B   
+;00104b1ch: F3 3E 3A 21 E9 4F CF CD 96 4D CD CE 4D CD 15 4E ; ?:!镺贤朚臀M?N
+;00104b23h: CD 96 4D CD CE 4D CD 15 4E F0 BC FE 10          ; 蜄M臀M?N鸺?                                                                  
+
+;[infrared fake -1]        
+;Mode = 1                 
+;Address = 0x1048c7      
+;Fixcode=a7:16 ef 15 7a b7 20 fb  
+
+
+[infrared fake 1]                                                          
+Mode = 1                                                                   
+Address = 0x104b36                                                        
+Fixcode=a18:16 ef 15 7a b7 20 fb 00 fe 10 c8 00 00 fe 6c 20 ef c9
+
+                                         
+[infrared fake 2]          
+Mode = 2                   
+Address = 0x104b36      
+Type = 101   
+
+[infrared fake 3]       
+Mode = 2                
+Address = 0x104b3d    
+Type = 102              
+              
+[infrared fake 4]            
+Mode = 2                     
+Address = 0x1048e0         
+Type = 103           
+                                  
+[infrared fake 30]                                                             
+Mode = 2                      
+Address = 0x104904            
+Type = 104                    
+    
+
+;/////////////
+;////fpa////////
+;/////////rangel zhang ///////////
+
+;PC:51-4118=20 000CC118  LY:012 AF:00A0 BC:E400 DE:E4E4 HL:FFA0 SP:DFC1
+;PC:51-411A=FA 000CC11A  LY:012 AF:00A0 BC:E400 DE:E4E4 HL:FFA0 SP:DFC1
+;PC:51-411D=CB 000CC11D  LY:012 AF:61A0 BC:E400 DE:E4E4 HL:FFA0 SP:DFC1
+;PC:51-411F=20 000CC11F  LY:012 AF:61A0 BC:E400 DE:E4E4 HL:FFA0 SP:DFC1
+;PC:51-4121=CD 000CC121  LY:012 AF:61A0 BC:E400 DE:E4E4 HL:FFA0 SP:DFC1
+;PC:51-417A=CD 000CC17A  LY:012 AF:61A0 BC:E400 DE:E4E4 HL:FFA0 SP:DFBF
+;PC:51-41CA=3E 000CC1CA  LY:012 AF:61A0 BC:E400 DE:E4E4 HL:FFA0 SP:DFBD
+;PC:51-41CC=EA 000CC1CC  LY:012 AF:01A0 BC:E400 DE:E4E4 HL:FFA0 SP:DFBD
+
+;ROM:CC118                 jr      nz, unk_C14D  
+;ROM:CC11A                 ld      a, [byte_D1AB]
+;ROM:CC11D                 bit     7, a          
+;ROM:CC11F                 jr      nz, unk_C138  
+;ROM:CC121                 call    unk_417A      
+;ROM:CC124                 call    unk_415A      
+;ROM:CC127                 call    unk_47F7    
+
+;000cc13eh: 6F 26 00 11                                     ; o&.. 
+;000cc156h: 6F 26 00 11                                     ; o&.. 
+;000cc137h: 38 17 CD 92 41 CD 72 41 CD 95 48 CD D3 41 AF E0 ; 8.蛼A蛂A蜁H陀A
+
+;the 7th bit of the  [byte_D1AB],decide whether the animation should be played.
+;if it's zero , the game code will play fighting animation . otherwise, game code 
+; will jump to unk_C138 and avoiding playing animation.
+; so we can begin out FPA patch right at address 0xcc121 .      
+
+
+;DarkEnable0 = 0	;0:Off, 1:On (for Normal Mode)
+;ReduceEnable0 = 0	;0:Off, 1:On (for Normal Mode)
+;MotionBEnable0 = 0	;0:Off, 1:Black Fade, 2:, 3:Frame Blend (for Normal Mode)
+;Dark0 = 10		;0~10 (for Normal Mode)
+;012532
+;
+[FPA 001 Begin]                                                   
+Mode = 3                                                          
+Type = 0                                                          
+Address = 0xcc17f
+DarkEnable0 = 1
+Dark0 = 4  
+MotionBEnable0 = 3                                            
+MotionBlur0 = 11                                                                                                         
+ConditionType = 0                                                 
+ConditionValueA = a2: b6 cf
+ConditionValueB = a2: 00 00
+ConditionValueC = a2: 5a 00
+
+
+
+;******dc7d---------------   Mem Write: pc32 = 0x30a7 addr = 0xd066 value = 0x2c
+;******dc7d---------------   Mem Write: pc32 = 0x30a7 addr = 0xd067 value = 0x3a
+;******dc7d---------------   Mem Write: pc32 = 0x30a7 addr = 0xd068 value = 0xb8
+;******dc7d---------------   Mem Write: pc32 = 0x30a7 addr = 0xd069 value = 0x50
+; ------------   Mem Write: pc32 = 0x35d09 addr = 0xcfb6 value = 0x78
+;s e l   d e s c  
+;
+
+[FPA 002 Begin]                                                   
+Mode = 3                                                          
+Type = 0      
+Address = 0xcc1d8  
+DarkEnable0 = 1
+Dark0 = 4 
+MotionBEnable0 = 3                                            
+MotionBlur0 = 11                                               
+ConditionType = 0                                                 
+ConditionValueA = a2: b6 cf
+ConditionValueB = a2: 00 00
+ConditionValueC = a2: 78 00
+
+
+; lightening    
+; --------------   Mem Write: pc32 = 0x35d09 addr = 0xcfb6 value = 0x57
+[FPA 003 Begin]                                                   
+Mode = 3                                                          
+Type = 0                                                          
+Address = 0xcc1db   
+DarkEnable0 = 1
+Dark0 = 4  
+MotionBEnable0 = 3                                            
+MotionBlur0 = 15                                               
+ConditionType = 0                                                 
+ConditionValueA = a2: b6 cf
+ConditionValueB = a2: 00 00
+ConditionValueC = a2: 57 00      
+                                             
+
+
+
+;ji wa lei  011800
+
+[FPA 004 Begin]                                                   
+Mode = 3                                                          
+Type = 0                                                          
+Address = 0xcc1de 
+DarkEnable0 = 1
+Dark0 = 4   
+MotionBEnable0 = 3                                            
+MotionBlur0 = 15                                          
+ConditionType = 0                                                 
+ConditionValueA = a2: b6 cf
+ConditionValueB = a2: 00 00
+ConditionValueC = a2: 94 00
+
+
+;skill name 1 : ..............Mem Write: pc32 = 0x30db addr = 0xcf87 value = 0x2c
+;skill name 2 : ..............Mem Write: pc32 = 0x30db addr = 0xcf88 value = 0x3a
+;skill name 3 : ..............Mem Write: pc32 = 0x30db addr = 0xcf89 value = 0xb8
+;skill name 4 : ..............Mem Write: pc32 = 0x30db addr = 0xcf8a value = 0x50
+;skill name 5 : ..............Mem Write: pc32 = 0x30db addr = 0xcf8b value = 0x8f
+;skill name 6 : ..............Mem Write: pc32 = 0x30db addr = 0xcf8c value = 0x9d
+; include 2 pieces of animationl.
+;ji ba lu  011607
+
+[FPA 005 Begin]                                                   
+Mode = 3                                                          
+Type = 0                                                          
+Address = 0xcc1e1   
+DarkEnable0 = 1
+Dark0 = 4  
+MotionBEnable0 = 3                                            
+MotionBlur0 = 15                                                   
+ConditionType = 0                                                 
+ConditionValueA = a2: b6 cf
+ConditionValueB = a2: 00 00
+ConditionValueC = a2: 99 00
+
+
+;skill name 1 : ..............Mem Write: pc32 = 0x30db addr = 0xcf87 value = 0x30
+;skill name 2 : ..............Mem Write: pc32 = 0x30db addr = 0xcf88 value = 0xb2
+;skill name 3 : ..............Mem Write: pc32 = 0x30db addr = 0xcf89 value = 0x3a
+;skill name 4 : ..............Mem Write: pc32 = 0x30db addr = 0xcf8a value = 0xb8
+;skill name 5 : ..............Mem Write: pc32 = 0x30db addr = 0xcf8b value = 0xca
+;skill name 6 : ..............Mem Write: pc32 = 0x30db addr = 0xcf8c value = 0xc2 
+; da yi ba ha ku ci   011441
+    
+[FPA 006 Begin]                                                   
+Mode = 3                                                          
+Type = 0                                                          
+Address = 0xcc1e3   
+DarkEnable0 = 1
+Dark0 = 4  
+MotionBEnable0 = 3                                            
+MotionBlur0 = 11                                              
+ConditionType = 0                                                 
+ConditionValueA = a2: b6 cf
+ConditionValueB = a2: 00 00
+ConditionValueC = a2: 20 00
+
+
+
+;skill name 1 : ..............Mem Write: pc32 = 0x30db addr = 0xcf87 value = 0x9b
+;skill name 2 : ..............Mem Write: pc32 = 0x30db addr = 0xcf88 value = 0xa5
+;skill name 3 : ..............Mem Write: pc32 = 0x30db addr = 0xcf89 value = 0xac
+;skill name 4 : ..............Mem Write: pc32 = 0x30db addr = 0xcf8a value = 0x8b
+;skill name 5 : ..............Mem Write: pc32 = 0x30db addr = 0xcf8b value = 0xae
+;skill name 6 : ..............Mem Write: pc32 = 0x30db addr = 0xcf8c value = 0x50
+;    011251
+;    
+[FPA 007 Begin]                                                   
+Mode = 3                                                          
+Type = 0                                                          
+Address = 0xcc1e5   
+DarkEnable0 = 1
+Dark0 = 5   
+MotionBEnable0 = 3                                            
+MotionBlur0 = 7                                              
+ConditionType = 0                                                 
+ConditionValueA = a2: b6 cf
+ConditionValueB = a2: 00 00
+ConditionValueC = a2: 3f 00                                                          
+
+
+                        
+                                                                                                                            
+;-----111111111111111144444444444444----0xc902 no ..............Mem Write: pc32 = 0xcc46a addr = 0xc902 value = 0xd                              
+                                      
+;000cc473h: FE 4F D0 cd                                        ; 﨩?    
+; -------------0xd4170xd4170xd4170xd417---------------   Mem Write: pc32 = 0x3a89 addr = 0xd417 value = 0xd1
+;000cc486h: FE 4F D0 CD 7D 3A 22 FA 19 D4 22 C5 E5 6F 26 00 ; 﨩型}:"??佩o&.                                                                                                                                                    
+[FPA 042801 Begin]                                                                                                                               
+Mode = 3                                                                                                                                         
+Type = 0                                                                                                                                         
+Address = 0xCC4C9                                                                                                                         
+DarkEnable0 = 1                                                                                                                                  
+Dark0 = 5                                                                                                                                        
+MotionBEnable0 = 3                                                                                                                               
+MotionBlur0 = 11                                                                                                                                 
+ConditionType = 0                                                                                                                                
+ConditionValueA = a4: b6 cf 17 d4                                                                              
+ConditionValueB = a4: 00 00 00 00                                                                                 
+ConditionValueC = a4: d9 00 d1 00                                                                                 
+
+    
+
+
+;ROM:CC1A4                 call    unk_41CA
+;ROM:CC1A7                 call    unk_41CA
+;ROM:CC1AA                 call    unk_41CA
+;ROM:CC1AD                 call    unk_147E
+;ROM:CC1B0                 ret              
+
+;exit point
+
+[FPA 001 End]                                                     
+Mode = 3                                                          
+Type = 1                                                          
+Address = 0xcc18b     
+
+
+;-----ddddff0xff690xff69fffff----0xffa0 no ....-------------..........Mem Write: pc32 = 0x8c352 addr = 0xffa0 value = 0x1
+;-----ddddff0xff690xff69fffff----0xce57 no ....----5555555577777---------..........Mem Write: pc32 = 0x8c483 addr = 0xce57 value = 0x1a
+;0008c352h: 36 01 FA 57 CE CB 7F 20 08                      ; 6.鶺嗡 .
+;0008c229h: 36 01 FA 57 CF CB 7F 20 08 CD 14 43 CD 5A 04 18 ; 6.鶺纤 .?C蚙..
+[FPA link fight begin]
+Mode = 3                                                          
+Type = 0                                                          
+Address = 0x8c229 
+DarkEnable0 = 1
+Dark0 = 5  
+MotionBEnable0 = 3                                            
+MotionBlur0 = 11                              
+
+;-----ddddff0xff690xff69fffff----0xffa0 no ....-------------..........Mem Write: pc32 = 0x8c382 addr = 0xffa0 value = 0x0   
+;0008c382h: E0 A0 CD 2E 03 C9                               ; 酄?.?  
+;******ccccccccccceeeeeeeeeee55555555577777777---------------   Mem Write: pc32 = 0x8c483 addr = 0xce57 value = 0x15
+;******ccccccccccceeeeeeeeeee55555555577777777---------------   Mem Write: pc32 = 0x8c483 addr = 0xce57 value = 0x16
+;******ccccccccccceeeeeeeeeee55555555577777777---------------   Mem Write: pc32 = 0x8c483 addr = 0xce57 value = 0x17
+
+;40 90 e4 01 3E at 3E     
+;0008c3e4h: 40 90 E4 01 3E     at 3E                                ; @愪.>
+[FPA link fight End0]                                                     
+Mode = 3                                                          
+Type = 1                                                          
+Address = 0x8C3e8
+
+;3D 20 EF C9 3E 01 at 3E      
+; 0008c439h: 3D 20 EF C9 3E       at 3e                           ; = 锷>
+[FPA link fight End1]                                                     
+Mode = 3                                                          
+Type = 1                                                          
+Address = 0x8C43d
+
+;01 FF 3E 01 at 3E
+;0008c576h: 01 FF 3E 01                                     ; .>.
+[FPA link fight End2]                                                     
+Mode = 3                                                          
+Type = 1                                                          
+Address = 0x8C578
+
+;32 00 19 00 3e 01 at 3e
+;0008c764h: 32 00 19 00 3E 01                               ; 2...>.
+[FPA link fight End3]                                                     
+Mode = 3                                                          
+Type = 1                                                          
+Address = 0x8C768
+ 
+;ROM:8C25A                 ld      [byte_FFC6], a
+;ROM:8C25C                 ld      [byte_FFC7], a
+;ROM:8C25E                 ld      [byte_FFC8], a
+;ROM:8C260                 ld      [byte_FFD0], a
+;ROM:8C262                 ld      a, 1
+;ROM:8C264                 ld      [byte_FF70], a
+;ROM:8C266                 pop     af
+;ROM:8C267                 ld      [byte_FF9E], a        --------------------at here .
+;ROM:8C269                 call    unk_45A
+;ROM:8C26C                 ret
+ 
+ 
+;ROM:8C298                 xor     a
+;ROM:8C299                 ldi     [hl], a              searching code : AF 22 22 77 CD
+;ROM:8C29A                 ldi     [hl], a
+;ROM:8C29B                 ld      [hl], a
+;ROM:8C29C                 call    unk_46D8
+;ROM:8C29F                 ret
+ 
+[FPA link fight End4]                                                     
+Mode = 3                                                          
+Type = 1                                                          
+Address = 0x8c267                       

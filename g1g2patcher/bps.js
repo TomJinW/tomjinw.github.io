@@ -49,6 +49,7 @@
     U.renderLogo(e, state.logo);
     $('transporter-note').textContent = U.transporterNote(v);
     $('opt-transporter').hidden = false;
+    U.showBeta(v, e);
     U.showChangelog(e);
     $('options').hidden = false;
     $('download').hidden = false;
@@ -67,7 +68,7 @@
       ['版本', (e.title ? U.editionName(v, e) : v.name) + (e.variants.length > 1 ? ` · ${e.variants.find(x => x.key === state.variant).label}` : '') +
         (e.logo ? ` · logo：${U.LOGO_NAMES[state.logo]}` : '')],
       ['补丁', `${b.name}（${Math.round(b.size / 1024)} KB）`], ['打完后 MD5', b.md5],
-      ['汉化版本', `${U.REGION_NAMES[v.region]} ${e.chsVersion}`],
+      ['汉化版本', U.chsLabel(v, e)],
     ];
     for (const [k, val] of rows)
       info.append(el('dt', { textContent: k }), el('dd', {}, /MD5/.test(k) ? el('code', { textContent: val }) : val));
@@ -78,13 +79,14 @@
   function readme(v, e, b) {
     const tr = U.TRANSPORTER[v.region];
     return [
-      `${e.title ? U.editionName(v, e) : '宝可梦 ' + v.name} 汉化 BPS 补丁（${U.REGION_NAMES[v.region]} ${e.chsVersion}）`, '',
+      `${e.title ? U.editionName(v, e) : '宝可梦 ' + v.name} 汉化 BPS 补丁（${U.chsLabel(v, e)}）`, '',
       `1. 准备原版 ROM：${v.noIntro}`, `   MD5 ${v.srcMd5}`,
       `2. 用 Floating IPS、RomPatcher.js 等工具把 ${b.name} 打到原版 ROM 上。原版不对时补丁工具会拒绝。`,
       `3. 打完后的 ROM 的 MD5 应为 ${b.md5}`, '',
       `宝可梦虚拟传送：把 luma 文件夹拷到 SD 卡根目录，luma/titles/${U.TRANSPORTER_TITLE}/locale.txt 让虚拟传送以${tr.env}环境运行，`,
       `${tr.consoles}3DS 需要它，否则传到第七世代的宝可梦会被判定为地区不合法；${tr.skip} 3DS 不需要。`,
       '需要在 Luma3DS 设置中开启 “Enable game patching”。同一台 3DS 上虚拟传送只能设成一个地区。', '',
+      ...(e.beta ? [`${U.chsLabel(v, e)}：`, ...U.betaNotes(v).map(t => '- ' + t), ''] : []),
     ].join('\r\n');
   }
 
@@ -132,7 +134,7 @@
       '每个文件夹对应一个原版，文件夹里的补丁都打在这个原版上。BPS 会核对原版，原版不对时补丁工具会拒绝。',
       '打完后可以核对 ROM 的 MD5。需要 3DS VC 补丁包，请在网页首页拖入原版 ROM。', ''];
     for (const { v, folder, items } of entries) {
-      lines.push(`== ${folder}/  （${U.REGION_NAMES[v.region]} ${v.editions[0].chsVersion}）`,
+      lines.push(`== ${folder}/  （${U.chsLabel(v, v.editions[0])}）`,
         `需要的原版：${v.noIntro}`, `原版 MD5：${v.srcMd5}`, '');
       let last = null;
       for (const { e, b } of items) {

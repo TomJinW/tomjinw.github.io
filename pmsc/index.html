@@ -24,6 +24,7 @@ h2 { font-size: 16px; margin: 0 0 10px; }
 .drop { border: 2px dashed var(--line); border-radius: 10px; padding: 24px; text-align: center; color: var(--muted); cursor: pointer; }
 .drop.over { border-color: var(--accent); color: var(--ink); }
 .ok { color: var(--ok); } .bad { color: var(--bad); } .warn { color: var(--warn); }
+.sub a { color: var(--accent); }
 .row { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin: 6px 0; }
 label { cursor: pointer; }
 select, input[type=text] { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; }
@@ -51,7 +52,8 @@ details summary { cursor: pointer; color: var(--muted); margin: 8px 0; }
 <main>
 <h1>宝可梦存档版本转换</h1>
 <p class="sub">在日版和美版《宝可梦 红/绿/蓝/黄》（含各自的汉化版）之间，日版、美版和韩版《宝可梦 金/银》（含各自的汉化版）之间，以及日版和美版《宝可梦 水晶》（含各自的汉化版）之间转换存档。宝可梦、道具、进度等原样保留，名字按下面的设置重写。全部在浏览器本地处理，不上传任何文件。</p>
-<p class="sub warn">注意：日版汉化（红/绿/黄、金/银、水晶）暂未发布。</p>
+<p class="sub">日版汉化（红/绿/蓝/黄、金/银、水晶）的预览版可以在<a href="../g1g2patcher/">汉化补丁页面</a>下载。它的存档和同一版本的日版原版相同，可以直接互换，不用在这里转换；只有水晶的 32 KB 存档版和 64 KB 存档之间需要转换。</p>
+<p class="sub warn">转换前请先备份原来的存档。</p>
 
 <section>
   <h2>1. 选择存档</h2>
@@ -75,11 +77,11 @@ details summary { cursor: pointer; color: var(--muted); margin: 8px 0; }
   <div class="row"><span>目标游戏：</span><span id="defOpts"></span></div>
   <div class="row hidden" id="jpSizeRow"><span>日版水晶存档：</span>
     <label><input type="radio" name="jpsize" value="64" checked> 64 KB（原版卡带）</label>
-    <label><input type="radio" name="jpsize" value="32"> 32 KB（pokecrystal_32KB 和 MBC30toMBC3 补丁）</label></div>
+    <label><input type="radio" name="jpsize" value="32"> 32 KB（日版汉化的 32KB 存档版和 MBC30toMBC3 补丁）</label></div>
   <p class="hint" id="chsHint">选汉化版时，名字可以写入该汉化版才能显示的汉字，默认名也用汉化版的。</p>
   <div class="hidden" id="g1Warp">
     <div class="row"><label><input type="checkbox" id="g1WarpBox" checked> 继续游戏时传送到真新镇（推荐）</label></div>
-    <p class="hint">红绿蓝黄的存档里保存了当前地图在原游戏 ROM 里的地址，日版、美版和各汉化版的地址都不同，直接继续游戏会死机。勾选后，继续游戏时游戏会自己从名人堂传送到真新镇，重新读取地图。<span class="warn" id="g1WarpHof"></span></p>
+    <p class="hint">红绿蓝黄的存档里保存了当前地图在原游戏 ROM 里的地址，日版和美版的地址不同，有些汉化版也和原版不同，直接继续游戏会死机。勾选后，继续游戏时游戏会自己从名人堂传送到真新镇，重新读取地图。<span class="warn" id="g1WarpHof"></span></p>
     <div class="hint" id="g1NoWarp">不勾选时，建议转换前用下面任一方法存档，如果一种方法死机就换另一种：
       <ol style="margin:4px 0 0; padding-left:1.5em">
         <li>在宝可梦中心门口的垫子处存档，转换完进入游戏后立刻按下键出门。</li>
@@ -1140,8 +1142,8 @@ function load(file) {
     if (SV) {
       G = readGame(buf, SV, !res[SV].main);
       st.innerHTML = `<span class="ok">读取成功：${file.name}，识别为${VNAME[SV]}${CRYSTAL ? '水晶' : '金银'}格式的存档。</span>` + (res[SV].main ? '' : '<br><span class="warn">主存档损坏，改用备份存档。</span>') +
-        (src32() ? (buf.length < 0x10000 ? '<br>这是 32 KB 的日版水晶存档（pokecrystal_32KB 或 MBC30toMBC3 补丁），主角性别等在 bank 3 末尾。'
-          : '<br>这份 64 KB 存档最后是在 32 KB 版（pokecrystal_32KB）上运行的（bank 3 有 CS32 标记）：主角性别等取 bank 3 末尾的，后 32 KB 的手机联动数据已失效。') : '');
+        (src32() ? (buf.length < 0x10000 ? '<br>这是 32 KB 的日版水晶存档（日版汉化的 32KB 存档版或 MBC30toMBC3 补丁），主角性别等在 bank 3 末尾。'
+          : '<br>这份 64 KB 存档最后是在日版汉化的 32KB 存档版上运行的（bank 3 有 CS32 标记）：主角性别等取 bank 3 末尾的，后 32 KB 的手机联动数据已失效。') : '');
     } else {
       setGen(1);
       SV = LAYOUTS1.find(v => check1(buf, v));

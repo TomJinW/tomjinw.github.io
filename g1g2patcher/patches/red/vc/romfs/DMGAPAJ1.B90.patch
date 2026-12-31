@@ -1,0 +1,554 @@
+;Format Sample
+;[xxxx]			;User-defined Name (Max:31 chars)
+;Mode = 1		;1:Fixcode; 2:Fixvalue; 3:Mask; 4:Palette; 5:Double Frame Buffer
+;Type = 0		;0:Begin 1:End
+;Index = 0		;Index
+;Address = x1F8000	;ROM Address
+;MemAddress = x2000	;RAM Address
+;Fixcode = 0		;Mode1: Fixed Rom Code; Mode2: Fixed Value
+;DelayFrame = 0		;Delay Frame
+;FadeFrame = 0		;Fade Frame 0:Off
+;DarkEnable0 = 0	;0:Off, 1:On (for Normal Mode)
+;ReduceEnable0 = 0	;0:Off, 1:On (for Normal Mode)
+;MotionBEnable0 = 0	;0:Off, 1:Black Fade, 2:, 3:Frame Blend (for Normal Mode)
+;Dark0 = 10		;0~10 (for Normal Mode)
+;ReduceColorR0 = 0	;0~31 (for Normal Mode)
+;ReduceColorG0 = 0	;0~31 (for Normal Mode)
+;ReduceColorB0 = 0	;0~31 (for Normal Mode)
+;MotionBlur0 = 31	;0~31 (for Normal Mode)
+;DarkEnable1 = 0	;0:Off, 1:On (for Green Mode)
+;ReduceEnable1 = 0	;0:Off, 1:On (for Green Mode)
+;MotionBEnable1 = 0	;0:Off, 1:Black Fade, 2:, 3:Frame Blend (for Green Mode)
+;Dark1 = 10		;0~10 (for Green Mode)
+;ReduceColorR1 = 0	;0~31 (for Green Mode)
+;ReduceColorG1 = 0	;0~31 (for Green Mode)
+;ReduceColorB1 = 0	;0~31 (for Green Mode)
+;MotionBlur1 = 31	;0~31 (for Green Mode)
+;PaletteX = c31,31,31	;X:0~15, cR,G,B (0~31)
+[SaveLimit]
+Mode = 12
+Type = 1
+Index = 0x2598
+Address = 0x3594
+
+;3e ff ea 3e cc
+;at 1st 3e
+[send_send_buf2]
+Mode = 2
+Address = 0xDD8
+Type = 29
+
+;ea 3d cc c9
+;at c9
+[send_send_buf2_ret]
+Mode = 2
+Address = 0xE1B
+Type = 30
+
+;FA 3E CC 3C 28
+;front 3 CD(call xxxx)
+[send_byt2]
+Mode = 2
+Address = 0x3D6AE
+Type = 31
+
+;06 0A CD
+;at 06
+[send_byt2_ret]
+Mode = 2
+Address = 0x3D6BD
+Type = 32
+
+;06 0A CD
+;at 06
+[send_dummy]
+Mode = 2
+Address = 0x3D6C8
+Type = 33
+
+;C9(ret)
+[send_dummy_end]
+Mode = 2
+Address = 0x3D6D3
+Type = 34
+
+;send_byt2_ret+1
+[FIGHT]
+Mode = 1
+Address = 0x3D6BE
+Fixcode = 0x1A
+
+;send_dummy+1
+[FIGHT2]
+Mode = 1
+Address = 0x3D6C9
+Fixcode = 0x1A
+
+;06 0A CD
+;at 0A
+[Network10]
+Mode = 1
+Address = 0xE00
+Fixcode = 0x1A
+
+;06 0A CD
+;at 0A
+[Network11]
+Mode = 1
+Address = 0xE0B
+Fixcode = 0x1A
+
+[Network17]
+Mode = 2
+Address = 0x4EB7
+Type = 5
+
+[Network359]
+Mode = 2
+Address = 0x4ED4
+Type = 4
+
+[Network200]
+Mode = 2
+Address = 0x4EE3
+Type = 4
+
+;21 47 cc 2a 3c
+;at 21
+[Network_RECHECK]
+Mode = 2
+;Address = 0x5A93
+Address = 0x7001
+Type = 7
+
+;AF EA 34 CC CD
+;1st found at CD
+;specail when yellow:
+;3E AF EA 34 CC CD
+;next CD
+[Network_STOP]
+Mode = 2
+Address = 0x5817
+Type = 8
+
+;Network_STOP+0x11 at c9
+;specail when yellow:
+;next CD
+[Network_END]
+Mode = 2
+Address = 0x5828
+;Address = 0x74fe
+Type = 9
+
+;03 20 05 CD
+;next line c3 in 0x72XXX for yellow
+[Network_RESET]
+Mode = 2
+Address = 0x72561
+Type = 10
+
+;e0 02 fa 47 cc
+;at e0
+[linkCable fake begin]
+Mode = 2
+Address = 0x6f9a
+Type = 16
+
+;e0 a9 ea 42 cc cd
+;at cd
+[linkCable fake end]
+Mode = 2
+Address = 0x6FFE
+Type = 17  
+
+;06 1c cd
+;at cd
+[linkCable block input]
+Mode = 2
+Address = 0x6FE0
+Type = 18
+
+;18 05 3e 2f
+;at 18
+;no need this...
+;[save game start]
+;Mode = 2
+;Address = 0x57B0
+;Type = 19
+
+;0e 32 cd
+;1st found... at 0e
+[save game end]
+Mode = 2
+Address = 0x54E3
+Type = 20
+
+;[MSG_END]
+;Mode = 2
+;Address = 0x40E
+;Type = 18
+
+;E5 1A FE 50
+;put_msg:find next code after 1st C9
+[Link_overseas_active]
+Mode = 1
+Address = 0xE1D
+Fixcode = a2: 64 CD
+
+[Change_MSG]
+Mode = 1
+Address = 0x70D4
+Fixcode = a17: 03 C0 18 3D 1D ED 17 6D 02 18 18 A5 04 E3 01 08 57
+
+;D8 E5 C5 F5 AF EA DE CC 21
+;at D8
+[fight_ret]
+Mode = 1
+Address = 0x3ef2e
+Fixcode = 0xC9
+
+[fight_ret_c]
+Mode = 2
+Address = 0x3ef2e
+Type = 98
+
+;[fight_ret_pop_af]
+;Mode = 2
+;Address = 0x3f1c9
+;Type = 98
+       
+; YES or NO choosing
+;ROM:760F                 ld      a, [byte_CC26]
+;ROM:7612                 ld      [byte_D12D], a
+;ROM:7615                 and     a
+;ROM:7616                 jr      nz, unk_7627
+;ROM:7618                 ld      a, 1
+;ROM:761A                 ld      [byte_D12E], a
+;
+
+;222222222226666666666: pc32 = 0x7910 addr = 0xcc26 value = 0x0
+;[linkCable fake end]
+;Mode = 2
+;Address = 0x7910
+;Type = 17  
+;ConditionType = 0              
+;ConditionValueA = a2: 26 cc
+;ConditionValueB = a2: 00 00    
+;ConditionValueC = a2: 00 00    
+
+;[linkCable fake end]        
+;Mode = 2                    
+;Address = 0x1ff7          
+;Type = 17
+;ConditionType = 0                                     
+;ConditionValueA = a2: 01 ff                                    
+;ConditionValueB = a2: 00 00        
+;ConditionValueC = a2: 00 00        
+
+; The effect_no decide which animation will be played.
+; So we use it as a condition value.  The address of effect_no is 0xd059
+; a7 c0 3e 05 ea
+;	and	a                                A7                 
+;	ret	nz                               C0
+;                             
+;	ld	a,5                              3E 05
+;	ld	(anime_buf),a                    EA
+;     
+;	                           
+;effect_select_rdy:           
+;	ld	(effect_no),a          						
+;                             
+;	call	put_wait             
+;                             
+;	ld	a,B_EFFECT_SELECT     
+
+ 
+;ROM:78D51                 and     $1F
+;ROM:78D53                 ld      [byte_D064], a
+;ROM:78D56                 ld      a, b
+;  move skill FPA  
+; 0001 0002 0003 005 0006 0008 0009 0010 is the same point
+;rsm031400  
+;No159                                      
+[FPA 006 Begin]                                                   
+Mode = 3                 
+Type = 0                 
+Address = 0x78D63        
+MotionBEnable0 = 1       
+MotionBlur0 = 6 
+MotionBEnable1 = 1       
+MotionBlur1 = 5
+ConditionType = 0               
+ConditionValueA = a10: 45 cf 46 cf 47 cf 48 cf 59 d0   
+ConditionValueB = a10: 00 00 00 00 00 00 00 00 00 00   
+ConditionValueC = a10: 02 00 c1 00 24 00 fc 00 73 00            
+                         
+[FPA 006 End]       
+Mode = 3                 
+Type = 1                 
+Address = 0x78D4C
+ConditionType = 0               
+ConditionValueA = a8: 45 cf 46 cf 47 cf 48 cf       
+ConditionValueB = a8: 00 00 00 00 00 00 00 00       
+ConditionValueC = a8: 02 00 c1 00 24 00 fc 00       
+
+;----------------------Mem Write: pc32 = 0x1bc addr = 0xcfb9 value = 0x55
+;Mem Write: pc32 = 0x1bc addr = 0xcfb9 value = 0x55                      
+;Mem Write: pc32 = 0x3861 addr = 0xcf45 value = 0xf7                     
+;Mem Write: pc32 = 0x3861 addr = 0xcf46 value = 0xf6                     
+;Mem Write: pc32 = 0x3861 addr = 0xcf47 value = 0xcf                     
+;Mem Write: pc32 = 0x3861 addr = 0xcf48 value = 0xde                     
+;Mem Write: pc32 = 0x3861 addr = 0xcf49 value = 0x1c                     
+;Mem Write: pc32 = 0x3861 addr = 0xcf4a value = 0xa6                          
+;Mem Write: pc32 = 0x78cbb addr = 0xd068 value = 0x0                     
+;rsm020252
+;No57
+[FPA 005 Begin]                                                 
+Mode = 3               
+Type = 0               
+Address = 0x78D61         
+MotionBEnable0 = 3        
+MotionBlur0 = 8  
+MotionBEnable1 = 3        
+MotionBlur1 = 6    
+ConditionType = 0                                     
+ConditionValueA = a10: 45 cf 46 cf 47 cf 48 cf 59 d0      
+ConditionValueB = a10: 00 00 00 00 00 00 00 00 00 00      
+ConditionValueC = a10: 25 00 1c 00 17 00 02 00 55 00      
+   
+                         
+[FPA 005 End]       
+Mode = 3                 
+Type = 1                 
+Address = 0x78D4d 
+ConditionType = 0                     
+ConditionValueA = a8: 45 cf 46 cf 47 cf 48 cf           
+ConditionValueB = a8: 00 00 00 00 00 00 00 00           
+ConditionValueC = a8: 25 00 1c 00 17 00 02 00       
+
+;rsm014216   
+;No12                 
+[FPA 011 Begin]             
+Mode = 3                    
+Type = 0                    
+Address = 0x78D60           
+MotionBEnable0 = 3          
+MotionBlur0 = 27             
+ConditionType = 0           
+ConditionValueA = a10: 45 cf 46 cf 47 cf 48 cf 59 d0   
+ConditionValueB = a10: 00 00 00 00 00 00 00 00 00 00   
+ConditionValueC = a10: 17 00 e6 00 01 00 6d 00 9d 00      
+
+;Mem Write: pc32 = 0x78efd addr = 0xd073 value = 0x4c
+;Mem Write: pc32 = 0x78dcf addr = 0xd073 value = 0x0
+[FPA 011 End]               
+Mode = 3                    
+Type = 1                    
+Address = 0x78E08          
+ConditionType = 0           
+ConditionValueA = a10: 45 cf 46 cf 47 cf 48 cf 73 d0   
+ConditionValueB = a10: 00 00 00 00 00 00 00 00 00 00  
+ConditionValueC = a10: 17 00 e6 00 01 00 6d 00 5c 00  
+                 
+;No76
+;rsm011835                         
+[FPA 010 Begin]                     
+Mode = 3                            
+Type = 0                            
+Address = 0x78D5f                   
+MotionBEnable0 = 3                  
+MotionBlur0 = 8  
+MotionBEnable1 = 3                  
+MotionBlur1 = 8                    
+ConditionType = 0                   
+ConditionValueA = a10: 45 cf 46 cf 47 cf 48 cf 59 d0        
+ConditionValueB = a10: 00 00 00 00 00 00 00 00 00 00        
+ConditionValueC = a10: 02 00 2a 00 01 00 61 00 99 00   
+
+                            
+[FPA 010 End]               
+Mode = 3                    
+Type = 1                    
+Address = 0x78D4f           
+ConditionType = 11           
+ConditionValueA = a46: 45 cf 46 cf 47 cf 48 cf 59 d0 00 00 45 cf 46 cf 47 cf 48 cf 59 d0 00 00 45 cf 46 cf 47 cf 48 cf 59 d0 00 00 45 cf 46 cf 47 cf 48 cf 59 d0   
+ConditionValueB = a46: 00 00 00 00 00 00 00 00 00 00 11 00 00 00 00 00 00 00 00 00 00 00 11 00 00 00 00 00 00 00 00 00 00 00 11 00 00 00 00 00 00 00 00 00 00 00 
+ConditionValueC = a46: 02 00 2a 00 01 00 61 00 05 00 00 00 20 00 41 00 01 00 61 00 05 00 00 00 02 00 2a 00 01 00 61 00 99 00 00 00 20 00 41 00 01 00 61 00 78 00      
+
+
+
+
+
+                                 
+                                 
+;No116
+;rsm011750
+[FPA 004 Begin]                                                 
+Mode = 3               
+Type = 0               
+Address = 0x78D5e         
+MotionBEnable0 = 1        
+MotionBlur0 = 5    
+MotionBEnable1 = 1        
+MotionBlur1 = 5 
+ConditionType = 0                                     
+ConditionValueA = a10: 45 cf 46 cf 47 cf 48 cf 59 d0     
+ConditionValueB = a10: 00 00 00 00 00 00 00 00 00 00     
+ConditionValueC = a10: 24 00 42 00 03 00 bf 00 3f 00      
+
+[FPA 004 End]                      
+Mode = 3                           
+Type = 1                           
+Address = 0x78D50                 
+ConditionType = 11                  
+ConditionValueA = a18: 45 cf 46 cf 47 cf 48 cf 00 00 45 cf 46 cf 47 cf 48 cf     
+ConditionValueB = a18: 00 00 00 00 00 00 00 00 11 00 00 00 00 00 00 00 00 00     
+ConditionValueC = a18: 01 00 60 00 02 00 de 00 00 00 24 00 42 00 03 00 bf 00 
+
+;rsm184609
+;No123
+[FPA 007 Begin]                           
+Mode = 3                                   
+Type = 0                                   
+Address = 0x78D69                         
+MotionBEnable0 = 3                         
+MotionBlur0 = 27                             
+ConditionType = 0                          
+ConditionValueA = a12: 45 cf 46 cf 47 cf 48 cf 49 cf 59 d0                                               
+ConditionValueB = a12: 00 00 00 00 00 00 00 00 00 00 00 00     
+ConditionValueC = a12: 24 00 19 00 1d 00 c0 00 03 00 3d 00     
+
+ 
+                              
+[FPA 007 End]                 
+Mode = 3                      
+Type = 1                      
+Address = 0x78ce0  
+ConditionType = 0             
+ConditionValueA = a12: 45 cf 46 cf 47 cf 48 cf 49 cf 59 d0    
+ConditionValueB = a12: 00 00 00 00 00 00 00 00 00 00 00 00    
+ConditionValueC = a12: 24 00 19 00 1d 00 c0 00 03 00 3d 00    
+
+   
+
+;No117
+;rsm010810                         
+[FPA 002 Begin]               
+Mode = 3                      
+Type = 0                      
+Address = 0x78D5d            
+MotionBEnable0 = 3            
+MotionBlur0 = 9      
+MotionBEnable1 = 3            
+MotionBlur1 = 8            
+ConditionType = 0             
+ConditionValueA = a10: 45 cf 46 cf 47 cf 48 cf 59 d0       
+ConditionValueB = a10: 00 00 00 00 00 00 00 00 00 00       
+ConditionValueC = a10: 02 00 9d 00 25 00 e0 00 0c 00       
+                              
+                              
+[FPA 002 End]                 
+Mode = 3                      
+Type = 1                      
+Address = 0x78cdd          
+ConditionType = 11             
+ConditionValueA = a18: 45 cf 46 cf 47 cf 48 cf 00 00 45 cf 46 cf 47 cf 48 cf
+ConditionValueB = a18: 00 00 00 00 00 00 00 00 11 00 00 00 00 00 00 00 00 00
+ConditionValueC = a18: 02 00 9d 00 25 00 e0 00 00 00 1d 00 b6 00 03 00 33 00
+
+
+;Mem Write: pc32 = 0x3ffce addr = 0xd059 value = 0x93
+;rsm005448  
+;No36                   
+[FPA 009 Begin]               
+Mode = 3                      
+Type = 0                      
+Address = 0x78D66           
+MotionBEnable0 = 3            
+MotionBlur0 = 8  
+MotionBEnable1 = 3            
+MotionBlur1 = 8               
+ConditionType = 0             
+ConditionValueA = a10: 45 cf 46 cf 47 cf 48 cf 59 d0 
+ConditionValueB = a10: 00 00 00 00 00 00 00 00 00 00 
+ConditionValueC = a10: 1d 00 b6 00 03 00 33 00 93 00 
+                              
+
+;No151
+;rsm001532  0x05
+[FPA 001 Begin]               
+Mode = 3                      
+Type = 0                      
+Address = 0x78D5b            
+MotionBEnable0 = 3            
+MotionBlur0 = 27              
+ConditionType = 11             
+ConditionValueA = a44: 45 cf 46 cf 47 cf 48 cf 49 cf 4a cf 4b cf 4c cf 4d cf 59 d0 00 00 45 cf 46 cf 47 cf 48 cf 59 d0 00 00 45 cf 46 cf 47 cf 48 cf 59 d0        
+ConditionValueB = a44: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 11 00 00 00 00 00 00 00 00 00 00 00 11 00 00 00 00 00 00 00 00 00 00 00  
+ConditionValueC = a44: 01 00 2d 00 17 00 02 00 02 00 a2 00 20 00 13 00 24 00 05 00 00 00 20 00 41 00 01 00 61 00 05 00 00 00 02 00 2a 00 01 00 61 00 05 00  
+                              
+
+
+;No150
+;rsm001508   0x19
+[FPA 003 Begin]               
+Mode = 3                      
+Type = 0                      
+Address = 0x78D5a            
+MotionBEnable0 = 3            
+MotionBlur0 = 27               
+ConditionType = 0             
+ConditionValueA = a20: 45 cf 46 cf 47 cf 48 cf 49 cf 4a cf 4b cf 4c cf 4d cf 59 d0    
+ConditionValueB = a20: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00    
+ConditionValueC = a20: 01 00 2d 00 17 00 02 00 02 00 a2 00 20 00 13 00 25 00 19 00    
+                              
+                              
+[FPA 003 End]                 
+Mode = 3                      
+Type = 1                      
+Address = 0x78cDE             
+ConditionType = 11             
+ConditionValueA = a38: 45 cf 46 cf 47 cf 48 cf 49 cf 4a cf 4b cf 4c cf 4d cf 00 00 45 cf 46 cf 47 cf 48 cf 49 cf 4a cf 4b cf 4c cf 4d cf
+ConditionValueB = a38: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 11 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+ConditionValueC = a38: 01 00 2d 00 17 00 02 00 02 00 a2 00 20 00 13 00 24 00 00 00 01 00 2d 00 17 00 02 00 02 00 a2 00 20 00 13 00 25 00
+
+
+;rsm000355   0x78
+;No56
+[FPA 008 Begin]               
+Mode = 3                      
+Type = 0                      
+Address = 0x78D57            
+MotionBEnable0 = 3            
+MotionBlur0 = 8  
+MotionBEnable1 = 3            
+MotionBlur1 = 8              
+ConditionType = 0             
+ConditionValueA = a10: 45 cf 46 cf 47 cf 48 cf 59 d0  
+ConditionValueB = a10: 00 00 00 00 00 00 00 00 00 00  
+ConditionValueC = a10: 20 00 41 00 01 00 61 00 78 00  
+                              
+
+                
+;----------------------Mem Write: pc32 = 0x1bc addr = 0xcfb9 value = 0x3b 
+;Mem Write: pc32 = 0x1bc addr = 0xcfb9 value = 0x3b                      
+;Mem Write: pc32 = 0x3861 addr = 0xcf45 value = 0xcc                     
+;Mem Write: pc32 = 0x3861 addr = 0xcf46 value = 0x3c                     
+;Mem Write: pc32 = 0x3861 addr = 0xcf47 value = 0xb7                     
+;Mem Write: pc32 = 0x3861 addr = 0xcf48 value = 0x50   
+
+;blizzard 
+;No131                                           
+[FPA 131 Begin]                            
+Mode = 3                                   
+Type = 0                                   
+Address = 0x78D5c                         
+MotionBEnable0 = 3                         
+MotionBlur0 = 27                            
+ConditionType = 0                          
+ConditionValueA = a8: 45 cf 46 cf 47 cf 48 cf                
+ConditionValueB = a8: 00 00 00 00 00 00 00 00                
+ConditionValueC = a8: 01 00 60 00 02 00 de 00                
+                                           
+  
+                                           

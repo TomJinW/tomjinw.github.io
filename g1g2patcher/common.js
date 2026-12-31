@@ -23,6 +23,8 @@ window.ChsUI = (function () {
     us: { file: 'patches/transporter/locale.txt', env: '美版、英文', consoles: '日版、韩版、港台版或神游（国行）', skip: '美版、欧版' },
   };
   const TRANSPORTER_TITLE = '00040000000C9C00';
+  // 日版汉化 v0.9.0 预览版
+  const chsLabel = (v, e) => `${REGION_NAMES[v.region]} ${e.chsVersion}${e.beta ? ' 预览版' : ''}`;
   const isGen1 = v => ['red', 'green', 'blue', 'yellow'].includes(v.game);
   // 精灵宝可梦·绿 · 彩色（Gen2 图像）
   const editionName = (v, e) => (e.title || v.name) + (e.style && e.style !== '原版' ? ` · ${e.style}` : '');
@@ -163,6 +165,28 @@ window.ChsUI = (function () {
     document.querySelectorAll('#opt-logo .logo').forEach(b => b.addEventListener('click', () => pick(b.dataset.logo)));
   }
 
+  // ---------- the preview release's notice (the Japanese-based translation) ----------
+  // plain lines, for the page and for the packages' 说明.txt
+  function betaNotes(v) {
+    return [
+      '游戏可以正常游玩，但可能还有没发现的问题。使用前请备份存档，游戏中也请多留几份存档。',
+      `存档可以和同一版本的日版原版直接互换${v.game === 'crystal' ? '（64KB 存档版）' : ''}。`,
+      v.game === 'yellow' ? '存档默认适用于日版黄 1.3（包括 3DS VC）。要拿到 1.0～1.2 版使用，请在标题画面按住 ↓+SELECT+B 切换。' : null,
+      v.game === 'red' ? '有玩家反映在西尔佛公司和劲敌对战时死机，原因还在确认。打这一场之前请先存档。' : null,
+      '通过虚拟传送把宝可梦传到宝可梦银行还没有完整验证，请先用不重要的宝可梦试。',
+      '反馈问题时，请写明游戏和汉化版本号（在游戏的设置画面里）、使用的设备（模拟器、烧录卡型号或 3DS）、出问题的地点和操作，最好附上截图和存档。',
+    ].filter(Boolean);
+  }
+  function showBeta(v, e) {
+    const box = $('beta');
+    box.hidden = !e || !e.beta;
+    box.textContent = '';
+    if (box.hidden) return;
+    const list = el('ul');
+    for (const t of betaNotes(v)) list.append(el('li', { textContent: t }));
+    box.append(el('h2', { textContent: `${chsLabel(v, e)}：使用前请看` }), list);
+  }
+
   // ---------- changelog of the edition (US-based only), collapsed ----------
   function showChangelog(e) {
     const d = $('changelog');
@@ -223,6 +247,6 @@ window.ChsUI = (function () {
   return {
     $, el, LOGO_NAMES, REGION_NAMES, TRANSPORTER, TRANSPORTER_TITLE, isGen1, editionName, transporterNote,
     transporterLocale, loadData, fetchBytes, download, released, renderEditions, renderVariants, markVariant,
-    renderLogo, markLogo, onLogo, showChangelog, hideChangelog, init, applyJpTexts, renderRomList,
+    renderLogo, markLogo, onLogo, chsLabel, betaNotes, showBeta, showChangelog, hideChangelog, init, applyJpTexts, renderRomList,
   };
 })();

@@ -34,6 +34,8 @@
           'romfs/config.ini 把音频 SoundMultiSample 设为 2。本包不含 GBC 边框（face_cgb.ttp），VC 沿用原有边框。',
           '同一 Title ID 的原版和彩色版二选一：切回原版时换回原版的 ROM 和 .patch，并删除 code.ips 和 romfs/config.ini。');
     }
+    if (e.beta)
+      lines.push('', `${U.chsLabel(v, e)}：`, ...U.betaNotes(v).map(t => '- ' + t));
     if (withTransporter) {
       const tr = U.TRANSPORTER[v.region];
       lines.push('',
@@ -87,11 +89,12 @@
     $('opt-transporter').hidden = false; // every VC package can take it
     $('options').hidden = false;
     $('download').hidden = false;
-    const label = `${U.REGION_NAMES[v.region]} ${e.chsVersion}`;
+    const label = U.chsLabel(v, e);
     $('r-chs').textContent = label;
     $('row-chs').hidden = false;
     show('ok', `${v.name}` + (e.title ? ` → ${U.editionName(v, e)}` : '') +
       `，已打上${label}。` + (current.strippedHeader ? '（已去掉文件开头的 512 字节附加头）' : ''));
+    U.showBeta(v, e);
     U.showChangelog(e);
     refresh();
   }
@@ -144,6 +147,7 @@
     $('r-md5').textContent = '';
     $('row-chs').hidden = true;
     U.hideChangelog();
+    U.showBeta(null, null);
     show('', '正在识别…');
     try {
       if (!data) data = await U.loadData();
