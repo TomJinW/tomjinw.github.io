@@ -956,16 +956,16 @@ function convert() {
     const src = i < LS.numBoxes ? nameBytes(G, gOff(S, 'wBoxNames') + i * bnS, bnS) : null;
     writeName(H, gOff(T, 'wBoxNames') + i * bnT, boxMode === 'default' || !src ? dflt : conv(src, dflt, bnT - 1), bnT);
   }
-  // Magikarp record: feet/inches (English) or millimetres (Japanese, Korean; big-endian)
-  const mmField = V => gOff(V, 'wBestMagikarpLengthMM') ?? gOff(V, 'wBestMagikarpLength');
-  const mmOf = (V, g) => {
-    if (V === 'EN') return Math.round((g[gOff('EN', 'wBestMagikarpLengthFeet')] * 12 + g[gOff('EN', 'wBestMagikarpLengthInches')]) * 25.4);
-    const o = mmField(V); return (g[o] << 8) | g[o + 1];
-  };
-  if (S !== T) {
-    const mm = mmOf(S, G);
-    if (T === 'EN') { const inches = Math.round(mm / 25.4); H[gOff('EN', 'wBestMagikarpLengthFeet')] = Math.floor(inches / 12); H[gOff('EN', 'wBestMagikarpLengthInches')] = inches % 12; }
-    else { const o = mmField(T); H[o] = mm >> 8; H[o + 1] = mm & 0xff; }
+  // Magikarp record: feet and inches (English) or millimetres (Japanese, Korean and the English CHS; big-endian).
+  // In an English layout the bytes mostly tell by themselves: inches stay below 12, and a record in millimetres
+  // starts at 1053 ($041D). Only $05xx/$06xx with a low byte below 12 can be either: go by the chosen variant.
+  const recOff = V => gOff(V, 'wBestMagikarpLengthFeet') ?? gOff(V, 'wBestMagikarpLengthMM') ?? gOff(V, 'wBestMagikarpLength');
+  if (SVAR !== TV) {
+    const o = recOff(S), t = recOff(T), hi = G[o], lo = G[o + 1];
+    const feet = S === 'EN' && lo < 12 && (hi < 5 || SVAR === 'EN');
+    const mm = feet ? Math.round((hi * 12 + lo) * 25.4) : (hi << 8) | lo;
+    const inches = Math.round(mm / 25.4);
+    [H[t], H[t + 1]] = TV === 'EN' ? [Math.floor(inches / 12), inches % 12] : [mm >> 8, mm & 0xff];
   }
   // party, day care
   for (const m of mons) {
